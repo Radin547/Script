@@ -1,0 +1,157 @@
+
+local LIGHT_ALL_PARTS = false
+local GLOBAL_LIGHT_RANGE = 20
+local GLOBAL_LIGHT_BRIGHTNESS = 0.011
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Player = Players.LocalPlayer
+
+-- پیدا کردن سریع ابزار F3X
+local tool
+for _, v in ipairs(Player:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end
+if not tool then for _, v in ipairs(ReplicatedStorage:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end end
+if not tool or not tool:FindFirstChild("SyncAPI") then warn("خطا: ابزار F3X پیدا نشد!") return end
+
+local remote = tool.SyncAPI.ServerEndpoint
+local ActiveSyncs = 0
+
+local function FireMassiveSync(action, dataArray, extraArg)
+    if not dataArray or #dataArray == 0 then return end
+    ActiveSyncs = ActiveSyncs + 1
+    task.spawn(function()
+        pcall(function()
+            if extraArg ~= nil then 
+                remote:InvokeServer(action, dataArray, extraArg)
+            else 
+                remote:InvokeServer(action, dataArray) 
+            end
+        end)
+        ActiveSyncs = ActiveSyncs - 1
+    end)
+end
+
+local function safeNum(val, default) return tonumber(val) or default or 0 end
+
+local function SetFreeze(state)
+    local char = Player.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        char.HumanoidRootPart.Anchored = state
+    end
+end
+
+local RawData = [[
+Part 1:
+ Position: (0.00, -8.00, 0.00)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (2048.00, 16.00, 2048.00)
+ Color: 0.356863, 0.356863, 0.356863
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Top = 6372755229
+
+Part 3:
+ Position: (-27.49, 0.50, 1.82)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (12.00, 1.00, 12.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+ SpawnPoint: True
+ Decal.Top = 217185480
+
+Part 4:
+ Position: (10.01, 15.01, 1.14)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (6.67, 3.34, 3.34)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ MeshType: Head
+ MeshScale: 1.25, 1.25, 1.25
+
+Part 5:
+ Position: (10.01, 10.01, 1.14)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (6.67, 6.67, 3.34)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Front = 14291226854
+
+Part 6:
+ Position: (10.01, 11.67, 7.81)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Block
+ Size: (3.34, 6.67, 3.34)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ CanCollide: False
+
+Part 7:
+ Position: (8.48, 13.34, -3.86)
+ Rotation: (45.00, -90.00, 180.00)
+ Shape: Block
+ Size: (3.34, 6.67, 3.57)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ CanCollide: False
+
+Part 8:
+ Position: (10.01, 3.34, 2.81)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.34, 6.67, 3.34)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ CanCollide: False
+
+Part 9:
+ Position: (10.01, 3.34, -0.53)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.34, 6.67, 3.34)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ CanCollide: False
+
+Part 10:
+ Position: (10.01, 10.01, 1.14)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (6.67, 6.67, 3.34)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 1.00
+ CanCollide: False
+
+Part 11:
+ Position: (9.86, 15.55, 0.77)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.34, 3.34, 3.34)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+ CanCollide: False
+ Mesh: rbxassetid://119147112971507
+ MeshType: FileMesh
+ MeshScale: 3.34, 3.34, 3.34
+
+Part 12:
+ Position: (10.27, 8.73, 33.27)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (31.32, 17.46, 2.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
