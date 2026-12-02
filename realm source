@@ -1,0 +1,27 @@
+Part 19:
+   Position: (9.27, 8.48, 32.46)
+   Rotation: (0.00, 0.00, -90.00)
+   Shape: Block
+   Size: (3.83, 1.00, 1.00)
+   Color: 0.639216, 0.635294, 0.647059
+   Material: Neon
+   Transparency: 0.00
+  
+  Part 20:
+   Position: (9.50, 7.07, 30.64)
+   Rotation: (0.00, 90.00, 0.00)
+   Shape: Block
+   Size: (5.57, 1.00, 1.02)
+   Color: 0.639216, 0.635294, 0.647059
+   Material: Neon
+   Transparency: 0.00
+  
+  Part 21:
+   Position: (10.05, 8.71, -26.29)
+   Rotation: (0.00, 90.00, 0.00)
+   Shape: Block
+   Size: (25.06, 17.43, 2.00)
+   Color: 0.639216, 0.635294, 0.647059
+   Material: Plastic
+   Transparency: 0.00
+   Decal.Front = 124629337393731
