@@ -1,0 +1,243 @@
+
+-- کامند های دستی
+-- CanCollide: False
+-- SpawnPoint: True
+-- Decal.Top,Right... = ID
+-- Light: True
+-- Fire: True
+-- Texture: ID
+-- Mesh: ID
+-- MeshType: FileMesh (یا Head, Sphere, Brick و غیره)
+-- MeshScale: 1.5, 2, 1.5 (با پرانتز یا بدون پرانتز)
+
+local LIGHT_ALL_PARTS = false
+local GLOBAL_LIGHT_RANGE = 20      -- شعاع نور
+local GLOBAL_LIGHT_BRIGHTNESS = 0.011   -- روشنایی
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Player = Players.LocalPlayer
+
+-- پیدا کردن سریع ابزار F3X
+local tool
+for _, v in ipairs(Player:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end
+if not tool then for _, v in ipairs(ReplicatedStorage:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end end
+if not tool or not tool:FindFirstChild("SyncAPI") then warn("خطا: ابزار F3X پیدا نشد!") return end
+
+local remote = tool.SyncAPI.ServerEndpoint
+
+-- ردیاب سبک برای اطمینان از پایان کار سرور (بدون افت سرعت)
+local ActiveSyncs = 0
+
+local function FireMassiveSync(action, dataArray, extraArg)
+    if not dataArray or #dataArray == 0 then return end
+    ActiveSyncs = ActiveSyncs + 1
+    task.spawn(function()
+        pcall(function()
+            if extraArg ~= nil then 
+                remote:InvokeServer(action, dataArray, extraArg)
+            else 
+                remote:InvokeServer(action, dataArray) 
+            end
+        end)
+        ActiveSyncs = ActiveSyncs - 1
+    end)
+end
+
+local function safeNum(val, default) return tonumber(val) or default or 0 end
+
+-- سیستم فریز کردن پلیر
+local function SetFreeze(state)
+    local char = Player.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        char.HumanoidRootPart.Anchored = state
+    end
+end
+
+---------------------------------------------------------
+-- [کدهای خام خود را در کادر زیر کپی کن] ------------------
+---------------------------------------------------------
+local RawData = [[
+  20:15:53.980  Part 19:  -  Edit
+  20:15:53.981   Position: (9.27, 8.48, 32.46)  -  Edit
+  20:15:53.981   Rotation: (0.00, 0.00, -90.00)  -  Edit
+  20:15:53.981   Shape: Block  -  Edit
+  20:15:53.981   Size: (3.83, 1.00, 1.00)  -  Edit
+  20:15:53.982   Color: 0.639216, 0.635294, 0.647059  -  Edit
+  20:15:53.982   Material: Neon  -  Edit
+  20:15:53.982   Transparency: 0.00  -  Edit
+  20:15:53.982    -  Edit
+  20:15:53.983  Part 20:  -  Edit
+  20:15:53.983   Position: (9.50, 7.07, 30.64)  -  Edit
+  20:15:53.984   Rotation: (0.00, 90.00, 0.00)  -  Edit
+  20:15:53.984   Shape: Block  -  Edit
+  20:15:53.984   Size: (5.57, 1.00, 1.02)  -  Edit
+  20:15:53.985   Color: 0.639216, 0.635294, 0.647059  -  Edit
+  20:15:53.985   Material: Neon  -  Edit
+  20:15:53.985   Transparency: 0.00  -  Edit
+  20:15:53.986    -  Edit
+  20:15:53.986  Part 21:  -  Edit
+  20:15:53.986   Position: (10.05, 8.71, -26.29)  -  Edit
+  20:15:53.987   Rotation: (0.00, 90.00, 0.00)  -  Edit
+  20:15:53.987   Shape: Block  -  Edit
+  20:15:53.987   Size: (25.06, 17.43, 2.00)  -  Edit
+  20:15:53.988   Color: 0.639216, 0.635294, 0.647059  -  Edit
+  20:15:53.988   Material: Plastic  -  Edit
+  20:15:53.988   Transparency: 0.00  -  Edit
+  20:15:53.989   Decal.Front = 124629337393731
+  ]]
+---------------------------------------------------------
+
+-- ۱. حذف سریع بقیه پلیرها
+local function RemoveAllPlayers()
+    print("مرحله ۱: پاکسازی سریع پلیرها...")
+    local playerParts = {}
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= Player and p.Character then
+            for _, child in ipairs(p.Character:GetDescendants()) do
+                if child:IsA("BasePart") then table.insert(playerParts, child) end
+            end
+        end
+    end
+    FireMassiveSync("SetLocked", playerParts, false)
+    FireMassiveSync("Remove", playerParts)
+end
+
+-- ۲. پاکسازی آنی مپ
+local function FastClearMap()
+    print("مرحله ۲: پاکسازی مپ...")
+    local mapParts = {}
+    for _, v in ipairs(workspace:GetDescendants()) do
+        if (v:IsA("BasePart") or v:IsA("UnionOperation")) and v.Name ~= "Terrain" then
+            if not (Player.Character and v:IsDescendantOf(Player.Character)) then
+                table.insert(mapParts, v)
+            end
+        end
+    end
+    FireMassiveSync("SetLocked", mapParts, false)
+    FireMassiveSync("Remove", mapParts)
+end
+
+-- ۳. لودینگ بمبی با حداکثر توان F3X
+local function BuildAndVerifyMap(data)
+    print("مرحله ۳: ساخت آنی پارت‌ها (بدون لیمیت)...")
+    local partsToBuild = {}
+    
+    local cleanData = data:gsub("Part %d+:", "|||")
+    for partBlock in cleanData:gmatch("([^|]+)") do
+        local x, y, z = partBlock:match("Position:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+        if x and y and z then
+            local rx, ry, rz = partBlock:match("Rotation:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+            local sx, sy, sz = partBlock:match("Size:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+            local shape = partBlock:match("Shape:%s*([%a%d]+)")
+            local r, g, b = partBlock:match("Color:%s*([^,]+),%s*([^,]+),%s*([^%s\r\n]+)")
+            local mat = partBlock:match("Material:%s*([%a%d]+)")
+            local trans = partBlock:match("Transparency:%s*([%d%.]+)")
+            local decalFace, decalId = partBlock:match("Decal%.(%a+)%s*=%s*(%d+)")
+            
+            local meshType = partBlock:match("MeshType:%s*(%a+)")
+            local meshId = partBlock:match("MeshId:%s*(%S+)") or partBlock:match("Mesh:%s*(%S+)")
+            local textureId = partBlock:match("TextureId:%s*(%S+)") or partBlock:match("Texture:%s*(%S+)")
+            
+            local msStr = partBlock:match("MeshScale:%s*([^\n\r]+)")
+            local msX, msY, msZ = 1, 1, 1
+            if msStr then
+                local ex, ey, ez = msStr:match("([%d%.]+)%s*,%s*([%d%.]+)%s*,%s*([%d%.]+)")
+                if ex and ey and ez then msX, msY, msZ = ex, ey, ez end
+            end
+            
+            local hasLight = partBlock:match("Light:%s*[Tt]rue") and true or false
+            local hasFire = partBlock:match("Fire:%s*[Tt]rue") and true or false
+            
+            local f3xShape = "Normal"
+            if partBlock:match("SpawnPoint:%s*[Tt]rue") then f3xShape = "Spawn"
+            elseif shape == "Cylinder" then f3xShape = "Cylinder"
+            elseif shape == "Ball" or shape == "Sphere" then f3xShape = "Ball"
+            elseif shape == "Wedge" then f3xShape = "Wedge" end
+            
+            local pColor = Color3.new(1, 1, 1)
+            if r and g and b then
+                local rn, gn, bn = safeNum(r), safeNum(g), safeNum(b)
+                if rn > 1 or gn > 1 or bn > 1 then pColor = Color3.fromRGB(rn, gn, bn)
+                else pColor = Color3.new(rn, gn, bn) end
+            end
+            
+            table.insert(partsToBuild, {
+                pos = Vector3.new(safeNum(x), safeNum(y), safeNum(z)),
+                rot = Vector3.new(safeNum(rx), safeNum(ry), safeNum(rz)),
+                shape = f3xShape, size = Vector3.new(safeNum(sx,1), safeNum(sy,1), safeNum(sz,1)),
+                color = pColor, material = mat or "Plastic", transparency = safeNum(trans),
+              decalFace = decalFace, decalId = decalId, 
+                meshType = meshType, meshId = meshId, textureId = textureId, 
+                meshScale = Vector3.new(safeNum(msX, 1), safeNum(msY, 1), safeNum(msZ, 1)),
+                hasLight = hasLight, hasFire = hasFire, collision = not (partBlock:match("CanCollide:%s*[Ff]alse"))
+            })
+        end
+    end
+    
+    local totalParts = #partsToBuild
+    if totalParts == 0 then warn("خطا: پارتی یافت نشد!") return end
+
+    local batches = {
+        resize = {}, color = {}, material = {}, anchor = {}, collision = {},
+        meshCreate = {}, meshSync = {}, decalCreate = {}, decalSync = {},
+        lightCreate = {}, lightSync = {}, decorationCreate = {}
+    }
+    
+    local completed = 0
+
+    for _, pData in ipairs(partsToBuild) do
+        task.spawn(function()
+            local success, p = pcall(function()
+                local baseCFrame = CFrame.new(pData.pos) * CFrame.fromOrientation(math.rad(pData.rot.X), math.rad(pData.rot.Y), math.rad(pData.rot.Z))
+                
+                -- ====== فیکس مربوط به 90 درجه کج بودن MeshType: Cylinder ======
+                if pData.meshType == "Cylinder" then
+                    -- چرخش ۹۰ درجه حول محور Z برای تراز شدن با محور X
+                    baseCFrame = baseCFrame * CFrame.Angles(0, 0, math.rad(90))
+                    
+                    -- جابجایی سایزهای X و Y برای حفظ اندازه و فیزیک درست پارت
+                    pData.size = Vector3.new(pData.size.Y, pData.size.X, pData.size.Z)
+                    pData.meshScale = Vector3.new(pData.meshScale.Y, pData.meshScale.X, pData.meshScale.Z)
+                end
+                -- =============================================================
+                
+                return remote:InvokeServer("CreatePart", pData.shape, baseCFrame, workspace)
+            end)
+            
+            if success and p and typeof(p) == "Instance" then
+                table.insert(batches.resize, {Part = p, CFrame = p.CFrame, Size = pData.size})
+                table.insert(batches.color, {Part = p, Color = pData.color})
+                table.insert(batches.anchor, {Part = p, Anchored = true})
+                table.insert(batches.collision, {Part = p, CanCollide = pData.collision})
+                
+                local matSuccess, matEnum = pcall(function() return Enum.Material[pData.material:gsub("%s+", "")] end)
+                table.insert(batches.material, {Part = p, Material = matSuccess and matEnum or Enum.Material.Plastic, Transparency = pData.transparency})
+                
+                if pData.hasLight or LIGHT_ALL_PARTS then
+                    local targetRange = pData.hasLight and 60 or tonumber(GLOBAL_LIGHT_RANGE) or 15
+                    local targetBright = pData.hasLight and 3 or tonumber(GLOBAL_LIGHT_BRIGHTNESS) or 3
+                    
+                    table.insert(batches.lightCreate, {Part = p, LightType = "PointLight"})
+                    table.insert(batches.lightSync, {
+                        Part = p, 
+                        LightType = "PointLight", 
+                        Range = targetRange, 
+                        Brightness = targetBright,
+                        Color = Color3.new(1, 1, 1),
+                        Shadows = false
+                    })
+                end
+                
+                -- اعمال آتش به پارت
+                if pData.hasFire then
+                    table.insert(batches.decorationCreate, {Part = p, DecorationType = "Fire"})
+                end
+                
+                if pData.meshId or pData.meshType then
+                    table.insert(batches.meshCreate, {Part = p})
+                    local mTypeEnum = Enum.MeshType.FileMesh
+                    if pData.meshType then
+                        local meshTypeMap = {
+                          
