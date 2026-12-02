@@ -37,7 +37,6 @@
    Color: 0.972549, 0.972549, 0.972549
    Material: Plastic
    Transparency: 0.00
-   Mesh: 
    MeshType: Head
    MeshScale: 1.25, 1.25, 1.25
   
