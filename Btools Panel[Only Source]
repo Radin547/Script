@@ -1,0 +1,520 @@
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local CoreGui = game:GetService("CoreGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local LocalPlayer = Players.LocalPlayer
+if not LocalPlayer then
+	Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
+	LocalPlayer = Players.LocalPlayer
+end
+
+local function getParentGui()
+	local ok, res = pcall(function()
+		return CoreGui
+	end)
+	if ok and res then
+		return res
+	end
+	return LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local parentGui = getParentGui()
+local old = parentGui:FindFirstChild("FiveTabSyncPanel")
+if old then
+	old:Destroy()
+end
+
+local function getSyncEndpoint()
+	local roots = {
+		LocalPlayer:FindFirstChild("Backpack"),
+		LocalPlayer.Character,
+		ReplicatedStorage,
+		workspace
+	}
+	for _, root in ipairs(roots) do
+		if root then
+			for _, desc in ipairs(root:GetDescendants()) do
+				if desc.Name == "SyncAPI" and desc:FindFirstChild("ServerEndpoint") then
+					return desc.ServerEndpoint
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function syncCall(...)
+	local ep = getSyncEndpoint()
+	if not ep then
+		warn("[SyncAPI] ServerEndpoint پیدا نشد.")
+		return nil
+	end
+	local args = { ... }
+	local ok, res = pcall(function()
+		return ep:InvokeServer(unpack(args))
+	end)
+	if not ok then
+		warn("[SyncAPI] خطا: " .. tostring(res))
+		return nil
+	end
+	return res
+end
+
+local function getHDInvokeTarget()
+	local roots = {
+		ReplicatedStorage,
+		LocalPlayer:FindFirstChild("PlayerGui"),
+		LocalPlayer:FindFirstChild("Backpack"),
+		LocalPlayer.Character,
+		workspace
+	}
+	for _, root in ipairs(roots) do
+		if root then
+			for _, desc in ipairs(root:GetDescendants()) do
+				if desc:IsA("RemoteFunction") then
+					local full = desc:GetFullName():lower()
+					if full:find("hdadmin") or full:find("hd_admin") or desc.Name:lower():find("command") then
+						return desc
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function invokeHDCommand(rawCmd)
+	local cmd = tostring(rawCmd or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if cmd == "" then
+		warn("[HD Admin] کامند خالی است.")
+		return
+	end
+
+	local target = getHDInvokeTarget()
+	if not target then
+		warn("[HD Admin] RemoteFunction مرتبط با HD Admin پیدا نشد.")
+		return
+	end
+
+	local ok, res = pcall(function()
+		return target:InvokeServer(cmd)
+	end)
+	if not ok then
+		warn("[HD Admin] خطا در InvokeServer: " .. tostring(res))
+		return nil
+	end
+	return res
+end
+
+local function runRawGitHubScript(rawUrl)
+	local url = tostring(rawUrl or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if url == "" then
+		warn("[GitHub] لینک خام وارد نشده است.")
+		return
+	end
+
+	local okFetch, srcOrErr = pcall(function()
+		return game:HttpGet(url)
+	end)
+	if not okFetch or typeof(srcOrErr) ~= "string" or srcOrErr == "" then
+		warn("[GitHub] خطا در دریافت کد از لینک: " .. tostring(srcOrErr))
+		return
+	end
+
+	local fn, loadErr = loadstring(srcOrErr)
+	if not fn then
+		warn("[GitHub] خطا در کامپایل کد: " .. tostring(loadErr))
+		return
+	end
+
+	local okRun, runErr = pcall(fn)
+	if not okRun then
+		warn("[GitHub] خطا در اجرای کد: " .. tostring(runErr))
+	end
+end
+
+local function getCleanAssetId(raw)
+	local digits = tostring(raw or ""):gsub("%D", "")
+	if digits == "" then
+		return nil
+	end
+	return "rbxassetid://" .. digits
+end
+
+local function getTargetParts()
+	local parts = {}
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("BasePart") and obj.Name ~= "Terrain" then
+			local char = obj:FindFirstAncestorOfClass("Model")
+			local isPlr = false
+			if char then
+				for _, plr in ipairs(Players:GetPlayers()) do
+					if plr.Character == char then
+						isPlr = true
+						break
+					end
+				end
+			end
+			if not isPlr then
+				table.insert(parts, obj)
+			end
+		end
+	end
+	return parts
+end
+
+-------------------------------------------------
+-- لیست ۲۰ گزینه کامند HD Admin در تب ۲
+-- فرمت هر خط: { Name = "اسم دکمه", Command = "کامند" }
+-------------------------------------------------
+local HDCommandSlots = {
+	{ Name = "گزینه ۱", Command = "" },
+	{ Name = "گزینه ۲", Command = "" },
+	{ Name = "گزینه ۳", Command = "" },
+	{ Name = "گزینه ۴", Command = "" },
+	{ Name = "گزینه ۵", Command = "" },
+	{ Name = "گزینه ۶", Command = "" },
+	{ Name = "گزینه ۷", Command = "" },
+	{ Name = "گزینه ۸", Command = "" },
+	{ Name = "گزینه ۹", Command = "" },
+	{ Name = "گزینه ۱۰", Command = "" },
+	{ Name = "گزینه ۱۱", Command = "" },
+	{ Name = "گزینه ۱۲", Command = "" },
+	{ Name = "گزینه ۱۳", Command = "" },
+	{ Name = "گزینه ۱۴", Command = "" },
+	{ Name = "گزینه ۱۵", Command = "" },
+	{ Name = "گزینه ۱۶", Command = "" },
+	{ Name = "گزینه ۱۷", Command = "" },
+	{ Name = "گزینه ۱۸", Command = "" },
+	{ Name = "گزینه ۱۹", Command = "" },
+	{ Name = "گزینه ۲۰", Command = "" },
+}
+
+-------------------------------------------------
+-- لیست ۲۰ گزینه لینک خام گیت‌هاب در تب ۳
+-- فرمت هر خط: { Name = "اسم دکمه", Url = "https://raw.githubusercontent.com/..." }
+-------------------------------------------------
+local GitHubRawSlots = {
+	{ Name = "اسکریپت ۱", Url = "" },
+	{ Name = "اسکریپت ۲", Url = "" },
+	{ Name = "اسکریپت ۳", Url = "" },
+	{ Name = "اسکریپت ۴", Url = "" },
+	{ Name = "اسکریپت ۵", Url = "" },
+	{ Name = "اسکریپت ۶", Url = "" },
+	{ Name = "اسکریپت ۷", Url = "" },
+	{ Name = "اسکریپت ۸", Url = "" },
+	{ Name = "اسکریپت ۹", Url = "" },
+	{ Name = "اسکریپت ۱۰", Url = "" },
+	{ Name = "اسکریپت ۱۱", Url = "" },
+	{ Name = "اسکریپت ۱۲", Url = "" },
+	{ Name = "اسکریپت ۱۳", Url = "" },
+	{ Name = "اسکریپت ۱۴", Url = "" },
+	{ Name = "اسکریپت ۱۵", Url = "" },
+	{ Name = "اسکریپت ۱۶", Url = "" },
+	{ Name = "اسکریپت ۱۷", Url = "" },
+	{ Name = "اسکریپت ۱۸", Url = "" },
+	{ Name = "اسکریپت ۱۹", Url = "" },
+	{ Name = "اسکریپت ۲۰", Url = "" },
+}
+
+-- ساخت پنجره اصلی و ۵ تب
+local gui = Instance.new("ScreenGui")
+gui.Name = "FiveTabSyncPanel"
+gui.ResetOnSpawn = false
+gui.Parent = parentGui
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(430, 285)
+main.Position = UDim2.new(0.5, -215, 0.5, -142)
+main.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+main.Parent = gui
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 8)
+
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 32)
+topBar.BackgroundColor3 = Color3.fromRGB(28, 28, 38)
+topBar.BorderSizePixel = 0
+topBar.Parent = main
+Instance.new("UICorner", topBar).CornerRadius = UDim.new(0, 8)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 1, 0)
+title.Position = UDim2.fromOffset(10, 0)
+title.BackgroundTransparency = 1
+title.Text = "5-Tab Panel"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Font = Enum.Font.GothamBold
+title.TextSize = 13
+title.Parent = topBar
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.fromOffset(22, 22)
+closeBtn.Position = UDim2.new(1, -27, 0.5, -11)
+closeBtn.BackgroundColor3 = Color3.fromRGB(205, 55, 55)
+closeBtn.Text = "✕"
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 11
+closeBtn.Parent = topBar
+Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 6)
+closeBtn.MouseButton1Click:Connect(function()
+	gui:Destroy()
+end)
+
+local tabBar = Instance.new("Frame")
+tabBar.Size = UDim2.new(0, 112, 1, -42)
+tabBar.Position = UDim2.fromOffset(8, 36)
+tabBar.BackgroundColor3 = Color3.fromRGB(25, 25, 34)
+tabBar.BorderSizePixel = 0
+tabBar.Parent = main
+Instance.new("UICorner", tabBar).CornerRadius = UDim.new(0, 6)
+
+local tabLayout = Instance.new("UIListLayout", tabBar)
+tabLayout.Padding = UDim.new(0, 5)
+
+local tabPad = Instance.new("UIPadding", tabBar)
+tabPad.PaddingTop = UDim.new(0, 6)
+tabPad.PaddingLeft = UDim.new(0, 6)
+tabPad.PaddingRight = UDim.new(0, 6)
+
+local pageHolder = Instance.new("Frame")
+pageHolder.Size = UDim2.new(1, -132, 1, -42)
+pageHolder.Position = UDim2.fromOffset(126, 36)
+pageHolder.BackgroundTransparency = 1
+pageHolder.Parent = main
+
+local pages = {}
+local tabButtons = {}
+
+local function selectTab(name)
+	for k, p in pairs(pages) do
+		p.Visible = (k == name)
+	end
+	for k, b in pairs(tabButtons) do
+		local active = (k == name)
+		b.BackgroundColor3 = active and Color3.fromRGB(52, 68, 115) or Color3.fromRGB(35, 35, 48)
+		b.TextColor3 = active and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(175, 175, 195)
+	end
+end
+
+local function createTab(name, label)
+	local p = Instance.new("Frame")
+	p.Name = name
+	p.Size = UDim2.new(1, 0, 1, 0)
+	p.BackgroundTransparency = 1
+	p.Visible = false
+	p.Parent = pageHolder
+	pages[name] = p
+
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 34)
+	b.BackgroundColor3 = Color3.fromRGB(35, 35, 48)
+	b.Text = label
+	b.TextColor3 = Color3.fromRGB(175, 175, 195)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 11
+	b.Parent = tabBar
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
+	b.MouseButton1Click:Connect(function()
+		selectTab(name)
+	end)
+	tabButtons[name] = b
+	return p
+end
+
+local function makeBtn(parent, text, yPos, color, cb)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 36)
+	btn.Position = UDim2.fromOffset(0, yPos)
+	btn.BackgroundColor3 = color
+	btn.Text = text
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 12
+	btn.Parent = parent
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+	btn.MouseButton1Click:Connect(function()
+		task.spawn(cb)
+	end)
+	return btn
+end
+
+local function makeComingSoonPage(parent)
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, 0, 1, 0)
+	lbl.BackgroundColor3 = Color3.fromRGB(26, 26, 36)
+	lbl.BorderSizePixel = 0
+	lbl.Text = "Coming Soon"
+	lbl.TextColor3 = Color3.fromRGB(185, 190, 215)
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 18
+	lbl.Parent = parent
+	Instance.new("UICorner", lbl).CornerRadius = UDim.new(0, 8)
+end
+
+-- تب ۱: Decal Spam و Skybox با تکسچر آیدی دلخواه + SyncAPI
+local tab1 = createTab("Tab1", "تب ۱")
+
+local idBox = Instance.new("TextBox")
+idBox.Size = UDim2.new(1, 0, 0, 32)
+idBox.Position = UDim2.fromOffset(0, 0)
+idBox.BackgroundColor3 = Color3.fromRGB(32, 32, 44)
+idBox.PlaceholderText = "Texture / Asset ID..."
+idBox.Text = ""
+idBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+idBox.PlaceholderColor3 = Color3.fromRGB(140, 140, 165)
+idBox.Font = Enum.Font.Gotham
+idBox.TextSize = 12
+idBox.Parent = tab1
+Instance.new("UICorner", idBox).CornerRadius = UDim.new(0, 6)
+
+makeBtn(tab1, "Decal Spam", 42, Color3.fromRGB(50, 105, 185), function()
+	local tex = getCleanAssetId(idBox.Text)
+	if not tex then
+		warn("آیدی معتبر وارد کن.")
+		return
+	end
+	local faces = {
+		Enum.NormalId.Front,
+		Enum.NormalId.Back,
+		Enum.NormalId.Left,
+		Enum.NormalId.Right,
+		Enum.NormalId.Top,
+		Enum.NormalId.Bottom
+	}
+	for _, part in ipairs(getTargetParts()) do
+		for _, face in ipairs(faces) do
+			syncCall("CreateTextures", {
+				{
+					Part = part,
+					Face = face,
+					TextureType = "Decal",
+					Texture = tex
+				}
+			})
+		end
+	end
+end)
+
+makeBtn(tab1, "Skybox", 88, Color3.fromRGB(65, 130, 90), function()
+	local tex = getCleanAssetId(idBox.Text)
+	if not tex then
+		warn("آیدی معتبر وارد کن.")
+		return
+	end
+	local sky = syncCall("CreatePart", "Sky", CFrame.new(), Lighting)
+	if typeof(sky) ~= "Instance" then
+		sky = Lighting:FindFirstChildOfClass("Sky")
+	end
+	if sky then
+		syncCall("SyncSky", {
+			{
+				Sky = sky,
+				SkyboxBk = tex,
+				SkyboxDn = tex,
+				SkyboxFt = tex,
+				SkyboxLf = tex,
+				SkyboxRt = tex,
+				SkyboxUp = tex,
+				SunTextureId = tex,
+				MoonTextureId = tex
+			}
+		})
+	end
+end)
+
+-- تب ۲: ۲۰ گزینه قابل تنظیم برای InvokeServer HD Admin
+local tab2 = createTab("Tab2", "تب ۲: HD")
+
+local hdScroll = Instance.new("ScrollingFrame")
+hdScroll.Size = UDim2.new(1, 0, 1, 0)
+hdScroll.Position = UDim2.fromOffset(0, 0)
+hdScroll.BackgroundTransparency = 1
+hdScroll.BorderSizePixel = 0
+hdScroll.ScrollBarThickness = 4
+hdScroll.Parent = tab2
+
+local hdLayout = Instance.new("UIListLayout", hdScroll)
+hdLayout.Padding = UDim.new(0, 5)
+
+for i = 1, 20 do
+	local slot = HDCommandSlots[i] or { Name = "گزینه " .. i, Command = "" }
+	local btnName = tostring(slot.Name or ("گزینه " .. i))
+	local cmdValue = tostring(slot.Command or "")
+
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, -6, 0, 30)
+	btn.BackgroundColor3 = Color3.fromRGB(36, 44, 68)
+	btn.Text = btnName
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 11
+	btn.Parent = hdScroll
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+	btn.MouseButton1Click:Connect(function()
+		task.spawn(function()
+			invokeHDCommand(cmdValue)
+		end)
+	end)
+end
+
+hdLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+	hdScroll.CanvasSize = UDim2.fromOffset(0, hdLayout.AbsoluteContentSize.Y + 6)
+end)
+hdScroll.CanvasSize = UDim2.fromOffset(0, hdLayout.AbsoluteContentSize.Y + 6)
+
+-- تب ۳: ۲۰ گزینه لینک خام گیت‌هاب
+local tab3 = createTab("Tab3", "تب ۳: GitHub")
+
+local ghScroll = Instance.new("ScrollingFrame")
+ghScroll.Size = UDim2.new(1, 0, 1, 0)
+ghScroll.Position = UDim2.fromOffset(0, 0)
+ghScroll.BackgroundTransparency = 1
+ghScroll.BorderSizePixel = 0
+ghScroll.ScrollBarThickness = 4
+ghScroll.Parent = tab3
+
+local ghLayout = Instance.new("UIListLayout", ghScroll)
+ghLayout.Padding = UDim.new(0, 5)
+
+for i = 1, 20 do
+	local slot = GitHubRawSlots[i] or { Name = "اسکریپت " .. i, Url = "" }
+	local btnName = tostring(slot.Name or ("اسکریپت " .. i))
+	local rawUrl = tostring(slot.Url or "")
+
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, -6, 0, 30)
+	btn.BackgroundColor3 = Color3.fromRGB(42, 58, 48)
+	btn.Text = btnName
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 11
+	btn.Parent = ghScroll
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+	btn.MouseButton1Click:Connect(function()
+		task.spawn(function()
+			runRawGitHubScript(rawUrl)
+		end)
+	end)
+end
+
+ghLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+	ghScroll.CanvasSize = UDim2.fromOffset(0, ghLayout.AbsoluteContentSize.Y + 6)
+end)
+ghScroll.CanvasSize = UDim2.fromOffset(0, ghLayout.AbsoluteContentSize.Y + 6)
+
+-- تب‌های ۴ و ۵: Coming Soon
+local tab4 = createTab("Tab4", "تب ۴")
+makeComingSoonPage(tab4)
+
+local tab5 = createTab("Tab5", "تب ۵")
+makeComingSoonPage(tab5)
+
+selectTab("Tab1")
