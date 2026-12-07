@@ -1,0 +1,523 @@
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local CoreGui = game:GetService("CoreGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local LocalPlayer = Players.LocalPlayer
+if not LocalPlayer then
+	Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
+	LocalPlayer = Players.LocalPlayer
+end
+
+local function getSafeGuiParent()
+	local okCore, core = pcall(function()
+		return CoreGui
+	end)
+	if okCore and core then
+		local okTest = pcall(function()
+			local f = Instance.new("Folder")
+			f.Name = "_NeonCheck"
+			f.Parent = core
+			f:Destroy()
+		end)
+		if okTest then
+			return core
+		end
+	end
+	return LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 10)
+end
+
+local parentGui = getSafeGuiParent()
+if not parentGui then
+	return
+end
+
+local old = parentGui:FindFirstChild("NeonGridPanel")
+if old then
+	old:Destroy()
+end
+
+local RequestCommand
+pcall(function()
+	RequestCommand = ReplicatedStorage
+		:WaitForChild("HDAdminHDClient", 5)
+		:WaitForChild("Signals", 5)
+		:WaitForChild("RequestCommandSilent", 5)
+end)
+
+local function invokeHD(rawCmd)
+	local cmd = tostring(rawCmd or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if cmd == "" or not RequestCommand then
+		return
+	end
+	for part in cmd:gmatch("[^;]+") do
+		local single = part:gsub("^%s+", ""):gsub("%s+$", "")
+		if single ~= "" then
+			if not single:sub(1, 1):match("[%p]") then
+				single = ";" .. single
+			end
+			pcall(function()
+				RequestCommand:InvokeServer(single)
+			end)
+			task.wait(0.1)
+		end
+	end
+end
+
+local function getSyncEndpoint()
+	local roots = {
+		LocalPlayer:FindFirstChild("Backpack"),
+		LocalPlayer.Character,
+		ReplicatedStorage,
+		workspace
+	}
+	for _, root in ipairs(roots) do
+		if root then
+			for _, desc in ipairs(root:GetDescendants()) do
+				if desc.Name == "SyncAPI" and desc:FindFirstChild("ServerEndpoint") then
+					return desc.ServerEndpoint
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function syncCall(...)
+	local ep = getSyncEndpoint()
+	if not ep then
+		warn("[SyncAPI] پیدا نشد.")
+		return nil
+	end
+	local args = { ... }
+	local ok, res = pcall(function()
+		return ep:InvokeServer(unpack(args))
+	end)
+	if not ok then
+		warn("[SyncAPI] " .. tostring(res))
+		return nil
+	end
+	return res
+end
+
+local function cleanId(raw)
+	local d = tostring(raw or ""):gsub("%D", "")
+	if d == "" then
+		return nil
+	end
+	return "rbxassetid://" .. d
+end
+
+local function getMapParts()
+	local list = {}
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("BasePart") and obj.Name ~= "Terrain" then
+			local char = obj:FindFirstAncestorOfClass("Model")
+			local isPlr = false
+			if char then
+				for _, p in ipairs(Players:GetPlayers()) do
+					if p.Character == char then
+						isPlr = true
+						break
+					end
+				end
+			end
+			if not isPlr then
+				table.insert(list, obj)
+			end
+		end
+	end
+	return list
+end
+
+local function applySkybox(assetId)
+	local tex = cleanId(assetId)
+	if not tex then
+		warn("[Skybox] آیدی خالی یا نامعتبر است.")
+		return
+	end
+
+	local sky = Lighting:FindFirstChildOfClass("Sky")
+	if not sky then
+		local created = syncCall("CreatePart", "Sky", CFrame.new(), Lighting)
+		if typeof(created) == "Instance" and created:IsA("Sky") then
+			sky = created
+		else
+			sky = Lighting:FindFirstChildOfClass("Sky")
+		end
+	end
+
+	if sky then
+		syncCall("SyncSky", {
+			{
+				Sky = sky,
+				SkyboxBk = tex,
+				SkyboxDn = tex,
+				SkyboxFt = tex,
+				SkyboxLf = tex,
+				SkyboxRt = tex,
+				SkyboxUp = tex,
+				SunTextureId = tex,
+				MoonTextureId = tex
+			}
+		})
+	else
+		warn("[Skybox] Sky ساخته نشد.")
+	end
+end
+
+local function applyDecalSpam(assetId)
+	local tex = cleanId(assetId)
+	if not tex then
+		warn("[Decal] آیدی خالی یا نامعتبر است.")
+		return
+	end
+
+	local faces = {
+		Enum.NormalId.Front,
+		Enum.NormalId.Back,
+		Enum.NormalId.Left,
+		Enum.NormalId.Right,
+		Enum.NormalId.Top,
+		Enum.NormalId.Bottom
+	}
+	local batch = {}
+	for _, part in ipairs(getMapParts()) do
+		for _, face in ipairs(faces) do
+			table.insert(batch, {
+				Part = part,
+				Face = face,
+				TextureType = "Decal",
+				Texture = tex
+			})
+			if #batch >= 30 then
+				syncCall("CreateTextures", batch)
+				batch = {}
+				task.wait(0.03)
+			end
+		end
+	end
+	if #batch > 0 then
+		syncCall("CreateTextures", batch)
+	end
+end
+
+local function removeSkyboxes()
+	local targets = {}
+	for _, s in ipairs(Lighting:GetChildren()) do
+		if s:IsA("Sky") then
+			table.insert(targets, s)
+		end
+	end
+	if #targets > 0 then
+		syncCall("Remove", targets)
+	end
+end
+
+local function removeDecals()
+	local targets = {}
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("Decal") or obj:IsA("Texture") then
+			table.insert(targets, obj)
+		end
+	end
+	if #targets > 0 then
+		syncCall("Remove", targets)
+	end
+end
+
+local function setPartsAnchored(anchored)
+	local changes = {}
+	for _, part in ipairs(getMapParts()) do
+		table.insert(changes, {
+			Part = part,
+			Anchored = anchored
+		})
+	end
+	if #changes > 0 then
+		syncCall("SyncAnchor", changes)
+	end
+end
+
+local function runRawGitHubScript(rawUrl)
+	local url = tostring(rawUrl or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if url == "" then
+		return
+	end
+	local okFetch, srcOrErr = pcall(function()
+		return game:HttpGet(url)
+	end)
+	if okFetch and typeof(srcOrErr) == "string" and srcOrErr ~= "" then
+		local fn = loadstring(srcOrErr)
+		if fn then
+			pcall(fn)
+		end
+	end
+end
+
+local HDCommandSlots = {
+	{ Name = "Bashar", Command = ";music 136356992500400 ;pitch 0.25" },
+	{ Name = "Bashar Remix", Command = ";music 93786551887066" },
+	{ Name = "34", Command = ";music 101242144095790 ;pitch 0.04" },
+	{ Name = "Beauteful Nashid", Command = ";music 247893371" },
+	{ Name = "Ahhhh", Command = ";music 117909139728666" },
+	{ Name = "Sasy", Command = ";music 100244066599744" },
+	{ Name = "Allah", Command = ";music 125995364970231 ;pitch 0.07" },
+	{ Name = "Gear", Command = ";music 75739933814490" },
+	{ Name = "Grenner", Command = ";music 136268768392339 ;pitch 0.4" },
+	{ Name = "گزینه ۱۰", Command = "" },
+	{ Name = "گزینه ۱۱", Command = "" },
+	{ Name = "گزینه ۱۲", Command = "" },
+	{ Name = "گزینه ۱۳", Command = "" },
+	{ Name = "گزینه ۱۴", Command = "" },
+	{ Name = "گزینه ۱۵", Command = "" },
+	{ Name = "گزینه ۱۶", Command = "" },
+	{ Name = "گزینه ۱۷", Command = "" },
+	{ Name = "گزینه ۱۸", Command = "" },
+	{ Name = "گزینه ۱۹", Command = "" },
+	{ Name = "گزینه ۲۰", Command = "" },
+}
+
+local GitHubRawSlots = {
+	{ Name = "اسکریپت ۱", Url = "" },
+	{ Name = "اسکریپت ۲", Url = "" },
+	{ Name = "اسکریپت ۳", Url = "" },
+	{ Name = "اسکریپت ۴", Url = "" },
+	{ Name = "اسکریپت ۵", Url = "" },
+	{ Name = "اسکریپت ۶", Url = "" },
+	{ Name = "اسکریپت ۷", Url = "" },
+	{ Name = "اسکریپت ۸", Url = "" },
+	{ Name = "اسکریپت ۹", Url = "" },
+	{ Name = "اسکریپت ۱۰", Url = "" },
+	{ Name = "اسکریپت ۱۱", Url = "" },
+	{ Name = "اسکریپت ۱۲", Url = "" },
+	{ Name = "اسکریپت ۱۳", Url = "" },
+	{ Name = "اسکریپت ۱۴", Url = "" },
+	{ Name = "اسکریپت ۱۵", Url = "" },
+	{ Name = "اسکریپت ۱۶", Url = "" },
+	{ Name = "اسکریپت ۱۷", Url = "" },
+	{ Name = "اسکریپت ۱۸", Url = "" },
+	{ Name = "اسکریپت ۱۹", Url = "" },
+	{ Name = "اسکریپت ۲۰", Url = "" },
+}
+
+local PagesData = {
+	Page1 = {
+		{ Label = "skybox", Action = function(idVal) applySkybox(idVal) end },
+		{ Label = "decal spam", Action = function(idVal) applyDecalSpam(idVal) end },
+		{ Label = "remove sky", Action = function() removeSkyboxes() end },
+		{ Label = "remove decals", Action = function() removeDecals() end },
+		{ Label = "unanchor parts", Action = function() setPartsAnchored(false) end },
+		{ Label = "anchor parts", Action = function() setPartsAnchored(true) end },
+		{ Label = "btools me", Action = function() invokeHD(";btools me") end },
+		{ Label = "clear chat", Action = function() end },
+	},
+	Page2 = {},
+	Page3 = {},
+	Page4 = {
+		{ Label = "Coming Soon", Action = function() end },
+		{ Label = "Coming Soon", Action = function() end },
+		{ Label = "Coming Soon", Action = function() end },
+		{ Label = "Coming Soon", Action = function() end },
+	},
+	Page5 = {
+		{ Label = "Coming Soon", Action = function() end },
+		{ Label = "Coming Soon", Action = function() end },
+		{ Label = "Coming Soon", Action = function() end },
+		{ Label = "Coming Soon", Action = function() end },
+	},
+}
+
+for i = 1, 20 do
+	local hdSlot = HDCommandSlots[i] or { Name = "گزینه " .. i, Command = "" }
+	table.insert(PagesData.Page2, {
+		Label = tostring(hdSlot.Name or ("گزینه " .. i)),
+		Action = function()
+			invokeHD(hdSlot.Command)
+		end
+	})
+
+	local ghSlot = GitHubRawSlots[i] or { Name = "اسکریپت " .. i, Url = "" }
+	table.insert(PagesData.Page3, {
+		Label = tostring(ghSlot.Name or ("اسکریپت " .. i)),
+		Action = function()
+			runRawGitHubScript(ghSlot.Url)
+		end
+	})
+end
+
+local NEON_BG = Color3.fromRGB(0, 0, 0)
+local NEON_CYAN = Color3.fromRGB(0, 255, 255)
+local TEXT_WHITE = Color3.fromRGB(255, 255, 255)
+
+local function addNeonBorder(inst, thickness)
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = NEON_CYAN
+	stroke.Thickness = thickness or 2
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = inst
+	return stroke
+end
+
+local function bindTap(btn, cb)
+	local locked = false
+	local function fire()
+		if locked then
+			return
+		end
+		locked = true
+		task.delay(0.15, function()
+			locked = false
+		end)
+		task.spawn(cb)
+	end
+	btn.MouseButton1Click:Connect(fire)
+	btn.Activated:Connect(fire)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "NeonGridPanel"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.DisplayOrder = 99999
+gui.Parent = parentGui
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.fromOffset(560, 300)
+mainFrame.Position = UDim2.new(0.5, -280, 0.5, -150)
+mainFrame.BackgroundColor3 = NEON_BG
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = gui
+addNeonBorder(mainFrame, 2.5)
+
+-- ردیف تب بالا (تمام عرض مثل عکس)
+local topTabs = Instance.new("Frame")
+topTabs.Size = UDim2.new(1, -10, 0, 36)
+topTabs.Position = UDim2.fromOffset(5, 5)
+topTabs.BackgroundColor3 = NEON_BG
+topTabs.BorderSizePixel = 0
+topTabs.Parent = mainFrame
+addNeonBorder(topTabs, 2)
+
+-- کادر آیدی باریک + دکمه X کنارش در بالا سمت راست
+local idInput = Instance.new("TextBox")
+idInput.Size = UDim2.new(1, -44, 0, 26)
+idInput.Position = UDim2.fromOffset(5, 45)
+idInput.BackgroundColor3 = NEON_BG
+idInput.BorderSizePixel = 0
+idInput.PlaceholderText = "Asset / Decal ID..."
+idInput.PlaceholderColor3 = Color3.fromRGB(150, 220, 220)
+idInput.Text = ""
+idInput.ClearTextOnFocus = false
+idInput.TextColor3 = TEXT_WHITE
+idInput.Font = Enum.Font.Code
+idInput.TextSize = 12
+idInput.Parent = mainFrame
+addNeonBorder(idInput, 1.5)
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.fromOffset(30, 26)
+closeBtn.Position = UDim2.new(1, -35, 0, 45)
+closeBtn.BackgroundColor3 = NEON_BG
+closeBtn.BorderSizePixel = 0
+closeBtn.Text = "X"
+closeBtn.TextColor3 = NEON_CYAN
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 13
+closeBtn.Parent = mainFrame
+addNeonBorder(closeBtn, 1.5)
+bindTap(closeBtn, function()
+	gui:Destroy()
+end)
+
+-- گرید ۴ ستونه پر مثل عکس
+local gridHolder = Instance.new("ScrollingFrame")
+gridHolder.Size = UDim2.new(1, -10, 1, -80)
+gridHolder.Position = UDim2.fromOffset(5, 75)
+gridHolder.BackgroundColor3 = NEON_BG
+gridHolder.BorderSizePixel = 0
+gridHolder.ScrollBarThickness = 4
+gridHolder.ScrollBarImageColor3 = NEON_CYAN
+gridHolder.AutomaticCanvasSize = Enum.AutomaticSize.Y
+gridHolder.CanvasSize = UDim2.fromOffset(0, 0)
+gridHolder.Parent = mainFrame
+addNeonBorder(gridHolder, 2)
+
+local gridLayout = Instance.new("UIGridLayout", gridHolder)
+gridLayout.CellSize = UDim2.new(0.25, -6, 0, 58)
+gridLayout.CellPadding = UDim2.fromOffset(4, 4)
+gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+local gridPad = Instance.new("UIPadding", gridHolder)
+gridPad.PaddingTop = UDim.new(0, 4)
+gridPad.PaddingBottom = UDim.new(0, 4)
+gridPad.PaddingLeft = UDim.new(0, 4)
+gridPad.PaddingRight = UDim.new(0, 4)
+
+local pageOrder = {
+	{ Key = "Page1", Title = "Page 1" },
+	{ Key = "Page2", Title = "Page 2" },
+	{ Key = "Page3", Title = "Page 3" },
+	{ Key = "Page4", Title = "Page 4" },
+	{ Key = "Page5", Title = "Page 5" },
+}
+
+local tabWidthScale = 1 / #pageOrder
+local tabBtns = {}
+
+local function showPageButtons(key)
+	for k, btn in pairs(tabBtns) do
+		btn.BackgroundColor3 = (k == key) and Color3.fromRGB(0, 85, 100) or NEON_BG
+	end
+	for _, child in ipairs(gridHolder:GetChildren()) do
+		if child:IsA("TextButton") then
+			child.Visible = child.Name:match("^" .. key .. "_") ~= nil
+		end
+	end
+end
+
+for idx, info in ipairs(pageOrder) do
+	local tBtn = Instance.new("TextButton")
+	tBtn.LayoutOrder = idx
+	tBtn.Size = UDim2.new(tabWidthScale, -2, 1, 0)
+	tBtn.Position = UDim2.new(tabWidthScale * (idx - 1), 1, 0, 0)
+	tBtn.BackgroundColor3 = NEON_BG
+	tBtn.BorderSizePixel = 0
+	tBtn.Text = info.Title
+	tBtn.TextColor3 = TEXT_WHITE
+	tBtn.Font = Enum.Font.GothamBold
+	tBtn.TextSize = 12
+	tBtn.Parent = topTabs
+	addNeonBorder(tBtn, 2)
+	tabBtns[info.Key] = tBtn
+
+	local items = PagesData[info.Key] or {}
+	for itemIdx, item in ipairs(items) do
+		local btn = Instance.new("TextButton")
+		btn.Name = info.Key .. "_Btn_" .. itemIdx
+		btn.LayoutOrder = itemIdx
+		btn.BackgroundColor3 = NEON_BG
+		btn.BorderSizePixel = 0
+		btn.Text = tostring(item.Label or "")
+		btn.TextColor3 = TEXT_WHITE
+		btn.TextWrapped = true
+		btn.Font = Enum.Font.GothamBold
+		btn.TextSize = 11
+		btn.Parent = gridHolder
+		addNeonBorder(btn, 2)
+		bindTap(btn, function()
+			if typeof(item.Action) == "function" then
+				item.Action(idInput.Text)
+			end
+		end)
+	end
+
+	bindTap(tBtn, function()
+		showPageButtons(info.Key)
+	end)
+end
+
+showPageButtons("Page1")
+
