@@ -1,0 +1,302 @@
+-- 021 Anti-Slap & Anti-Tool Knockback (Mobile Compact UI)
+-- Channel: t.me/Team21Script
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
+
+local function getGuiParent()
+	local okCore, core = pcall(function()
+		return game:GetService("CoreGui")
+	end)
+	if okCore and core then
+		local testOk = pcall(function()
+			local f = Instance.new("Frame")
+			f.Name = "_021AntiSlapToolProbe"
+			f.Parent = core
+			f:Destroy()
+		end)
+		if testOk then return core end
+	end
+	return LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 8)
+end
+
+local parentGui = getGuiParent()
+if not parentGui then return end
+
+pcall(function()
+	local old = parentGui:FindFirstChild("AntiSlap021_UI")
+	if old then old:Destroy() end
+end)
+
+local enabled = false
+local hardLock = false
+local safeCFrame = nil
+local speedThreshold = 65
+local maxStepDistance = 12 -- حداکثر جابه‌جایی طبیعی در یک فریم (Studs)
+
+local function isKnockbackMover(inst)
+	return inst:IsA("BodyVelocity")
+		or inst:IsA("BodyForce")
+		or inst:IsA("BodyThrust")
+		or inst:IsA("BodyAngularVelocity")
+		or inst:IsA("LinearVelocity")
+		or inst:IsA("VectorForce")
+		or inst:IsA("AngularVelocity")
+		or inst:IsA("AlignPosition")
+		or inst:IsA("AlignOrientation")
+end
+
+local charConnections = {}
+
+local function clearCharConnections()
+	for _, conn in ipairs(charConnections) do
+		pcall(function() conn:Disconnect() end)
+	end
+	table.clear(charConnections)
+end
+
+local function bindCharacter(char)
+	clearCharConnections()
+	if not char then return end
+
+	local hrp = char:WaitForChild("HumanoidRootPart", 5)
+	local hum = char:WaitForChild("Humanoid", 5)
+
+	local descConn = char.DescendantAdded:Connect(function(obj)
+		if not enabled then return end
+		if isKnockbackMover(obj) then
+			task.defer(function()
+				if obj and obj.Parent then
+					pcall(function() obj:Destroy() end)
+				end
+			end)
+		end
+	end)
+	table.insert(charConnections, descConn)
+
+	if hum then
+		local stateConn = hum.StateChanged:Connect(function(_, newState)
+			if not enabled then return end
+			if newState == Enum.HumanoidStateType.Physics
+				or newState == Enum.HumanoidStateType.FallingDown
+				or newState == Enum.HumanoidStateType.Ragdoll then
+				pcall(function()
+					hum.PlatformStand = false
+					hum:ChangeState(Enum.HumanoidStateType.Running)
+				end)
+			end
+		end)
+		table.insert(charConnections, stateConn)
+	end
+
+	if hrp then
+		safeCFrame = hrp.CFrame
+	end
+end
+
+if LocalPlayer.Character then
+	bindCharacter(LocalPlayer.Character)
+end
+LocalPlayer.CharacterAdded:Connect(bindCharacter)
+
+-- ساخت UI جمع‌وجور موبایل
+local gui = Instance.new("ScreenGui")
+gui.Name = "AntiSlap021_UI"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = parentGui
+
+local function round(obj, r)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r or 8)
+	c.Parent = obj
+end
+
+local function stroke(obj, col, t)
+	local s = Instance.new("UIStroke")
+	s.Color = col or Color3.fromRGB(244, 63, 94)
+	s.Thickness = t or 1.2
+	s.Parent = obj
+end
+
+local win = Instance.new("Frame")
+win.Name = "MainWin"
+win.Size = UDim2.new(0, 245, 0, 122)
+win.Position = UDim2.new(0.5, -122.5, 0.22, 0)
+win.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+win.BorderSizePixel = 0
+win.Active = true
+win.Draggable = true
+win.Parent = gui
+round(win, 10)
+stroke(win, Color3.fromRGB(244, 63, 94), 1.2)
+
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 24)
+topBar.BackgroundColor3 = Color3.fromRGB(20, 27, 40)
+topBar.BorderSizePixel = 0
+topBar.Parent = win
+round(topBar, 10)
+
+local titleLbl = Instance.new("TextLabel")
+titleLbl.Size = UDim2.new(1, -48, 1, 0)
+titleLbl.Position = UDim2.new(0, 8, 0, 0)
+titleLbl.BackgroundTransparency = 1
+titleLbl.Text = "021 ANTI-SLAP + TOOL • t.me/Team21Script"
+titleLbl.TextColor3 = Color3.fromRGB(235, 245, 255)
+titleLbl.TextSize = 9.5
+titleLbl.Font = Enum.Font.GothamBold
+titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+titleLbl.Parent = topBar
+
+local minBtn = Instance.new("TextButton")
+minBtn.Size = UDim2.new(0, 18, 0, 16)
+minBtn.Position = UDim2.new(1, -40, 0.5, -8)
+minBtn.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+minBtn.Text = "-"
+minBtn.TextColor3 = Color3.new(1, 1, 1)
+minBtn.TextSize = 11
+minBtn.Font = Enum.Font.GothamBold
+minBtn.Parent = topBar
+round(minBtn, 4)
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 18, 0, 16)
+closeBtn.Position = UDim2.new(1, -20, 0.5, -8)
+closeBtn.BackgroundColor3 = Color3.fromRGB(225, 29, 72)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.TextSize = 10
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.Parent = topBar
+round(closeBtn, 4)
+
+local body = Instance.new("Frame")
+body.Size = UDim2.new(1, -12, 1, -30)
+body.Position = UDim2.new(0, 6, 0, 27)
+body.BackgroundTransparency = 1
+body.Parent = win
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(1, 0, 0, 28)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(225, 29, 72)
+toggleBtn.Text = "Anti-Slap: OFF"
+toggleBtn.TextColor3 = Color3.new(1, 1, 1)
+toggleBtn.TextSize = 10
+toggleBtn.Font = Enum.Font.GothamBold
+toggleBtn.Parent = body
+round(toggleBtn, 6)
+
+local lockBtn = Instance.new("TextButton")
+lockBtn.Size = UDim2.new(1, 0, 0, 24)
+lockBtn.Position = UDim2.new(0, 0, 0, 33)
+lockBtn.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+lockBtn.Text = "Hard CFrame Lock: OFF"
+lockBtn.TextColor3 = Color3.fromRGB(226, 232, 240)
+lockBtn.TextSize = 9
+lockBtn.Font = Enum.Font.GothamBold
+lockBtn.Parent = body
+round(lockBtn, 6)
+
+local statusLbl = Instance.new("TextLabel")
+statusLbl.Size = UDim2.new(1, 0, 0, 18)
+statusLbl.Position = UDim2.new(0, 0, 1, -18)
+statusLbl.BackgroundTransparency = 1
+statusLbl.Text = "Status: Disabled"
+statusLbl.TextColor3 = Color3.fromRGB(148, 163, 184)
+statusLbl.TextSize = 9
+statusLbl.Font = Enum.Font.Code
+statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+statusLbl.Parent = body
+
+local isMin = false
+
+toggleBtn.MouseButton1Click:Connect(function()
+	enabled = not enabled
+	toggleBtn.Text = enabled and "Anti-Slap: ON" or "Anti-Slap: OFF"
+	toggleBtn.BackgroundColor3 = enabled and Color3.fromRGB(16, 185, 129) or Color3.fromRGB(225, 29, 72)
+	stroke(win, enabled and Color3.fromRGB(16, 185, 129) or Color3.fromRGB(244, 63, 94), 1.2)
+	statusLbl.Text = enabled and "Status: Protecting vs Tools" or "Status: Disabled"
+
+	local char = LocalPlayer.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		safeCFrame = hrp.CFrame
+	end
+end)
+
+lockBtn.MouseButton1Click:Connect(function()
+	hardLock = not hardLock
+	lockBtn.Text = hardLock and "Hard CFrame Lock: ON" or "Hard CFrame Lock: OFF"
+	lockBtn.BackgroundColor3 = hardLock and Color3.fromRGB(37, 99, 235) or Color3.fromRGB(30, 41, 59)
+end)
+
+minBtn.MouseButton1Click:Connect(function()
+	isMin = not isMin
+	body.Visible = not isMin
+	win.Size = isMin and UDim2.new(0, 195, 0, 24) or UDim2.new(0, 245, 0, 122)
+end)
+
+local heartbeatConn
+heartbeatConn = RunService.Heartbeat:Connect(function()
+	if not enabled then return end
+
+	local char = LocalPlayer.Character
+	if not char then return end
+
+	local hrp = char:FindFirstChild("HumanoidRootPart")
+	local hum = char:FindFirstChildOfClass("Humanoid")
+
+	if hum then
+		if hum.PlatformStand then hum.PlatformStand = false end
+		if hum.Sit then hum.Sit = false end
+		if hum:GetState() == Enum.HumanoidStateType.Ragdoll or hum:GetState() == Enum.HumanoidStateType.FallingDown then
+			pcall(function() hum:ChangeState(Enum.HumanoidStateType.Running) end)
+		end
+	end
+
+	if hrp then
+		local vel = hrp.AssemblyLinearVelocity
+		local horizSpeed = Vector3.new(vel.X, 0, vel.Z).Magnitude
+		local blocked = false
+
+		-- بررسی سرعت پرتاب ناگهانی
+		if horizSpeed > speedThreshold or math.abs(vel.Y) > speedThreshold then
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.AssemblyAngularVelocity = Vector3.zero
+			blocked = true
+		end
+
+		-- بررسی پرش یا جابه‌جایی غیرطبیعی ناشی از ضربه وسیله
+		if safeCFrame then
+			local dist = (hrp.Position - safeCFrame.Position).Magnitude
+			if dist > maxStepDistance then
+				blocked = true
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+				if hardLock then
+					hrp.CFrame = safeCFrame
+				end
+			elseif not hardLock then
+				safeCFrame = hrp.CFrame
+			end
+		else
+			safeCFrame = hrp.CFrame
+		end
+
+		if blocked then
+			statusLbl.Text = "Blocked tool/slap knockback!"
+		end
+	end
+end)
+
+closeBtn.MouseButton1Click:Connect(function()
+	enabled = false
+	if heartbeatConn then heartbeatConn:Disconnect() end
+	clearCharConnections()
+	gui:Destroy()
+end)
