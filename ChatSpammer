@@ -1,0 +1,258 @@
+-- 021 Chat Spammer
+-- Channel: t.me/Team21Script
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TextChatService = game:GetService("TextChatService")
+
+local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
+
+local function getGuiParent()
+	local okCore, core = pcall(function()
+		return game:GetService("CoreGui")
+	end)
+	if okCore and core then
+		local testOk = pcall(function()
+			local f = Instance.new("Frame")
+			f.Name = "_021ChatSpammer"
+			f.Parent = core
+			f:Destroy()
+		end)
+		if testOk then return core end
+	end
+	return LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 8)
+end
+
+local parentGui = getGuiParent()
+if not parentGui then return end
+
+pcall(function()
+	local old = parentGui:FindFirstChild("FastChatSpam021")
+	if old then old:Destroy() end
+end)
+
+local function sendChat(text)
+	if not text or text == "" then
+		return false, "Empty text"
+	end
+
+	-- 1) TextChatService (سیستم جدید)
+	local okNew, sentNew = pcall(function()
+		if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+			local channels = TextChatService:FindFirstChild("TextChannels")
+			local general = channels and (channels:FindFirstChild("RBXGeneral") or channels:GetChildren()[1])
+			if general and general.SendAsync then
+				general:SendAsync(text)
+				return true
+			end
+		end
+		return false
+	end)
+	if okNew and sentNew then
+		return true, "TextChat"
+	end
+
+	-- 2) Legacy Chat (سیستم قدیمی)
+	local okOld, sentOld = pcall(function()
+		local events = ReplicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+		local sayReq = events and events:FindFirstChild("SayMessageRequest")
+		if sayReq and sayReq.FireServer then
+			sayReq:FireServer(text, "All")
+			return true
+		end
+		return false
+	end)
+	if okOld and sentOld then
+		return true, "Legacy"
+	end
+
+	return false, "No Chat"
+end
+
+local function round(obj, r)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r or 8)
+	c.Parent = obj
+end
+
+local function stroke(obj, col, t)
+	local s = Instance.new("UIStroke")
+	s.Color = col or Color3.fromRGB(56, 189, 248)
+	s.Thickness = t or 1
+	s.Parent = obj
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "FastChatSpam021"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = parentGui
+
+-- پنجره جداگانه اسپمر چت
+local win = Instance.new("Frame")
+win.Name = "SpamWindow"
+win.Size = UDim2.new(0, 270, 0, 142)
+win.Position = UDim2.new(0.5, -135, 0.25, 0)
+win.BackgroundColor3 = Color3.fromRGB(12, 16, 25)
+win.BorderSizePixel = 0
+win.Active = true
+win.Draggable = true
+win.Parent = gui
+round(win, 10)
+stroke(win, Color3.fromRGB(56, 189, 248), 1.2)
+
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 25)
+topBar.BackgroundColor3 = Color3.fromRGB(20, 27, 42)
+topBar.BorderSizePixel = 0
+topBar.Parent = win
+round(topBar, 10)
+
+local titleLbl = Instance.new("TextLabel")
+titleLbl.Size = UDim2.new(1, -50, 1, 0)
+titleLbl.Position = UDim2.new(0, 9, 0, 0)
+titleLbl.BackgroundTransparency = 1
+titleLbl.Text = "021 CHAT SPAMMER  •  t.me/Team21Script"
+titleLbl.TextColor3 = Color3.fromRGB(224, 242, 254)
+titleLbl.TextSize = 10
+titleLbl.Font = Enum.Font.GothamBold
+titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+titleLbl.Parent = topBar
+
+local minBtn = Instance.new("TextButton")
+minBtn.Size = UDim2.new(0, 18, 0, 17)
+minBtn.Position = UDim2.new(1, -42, 0.5, -8.5)
+minBtn.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+minBtn.Text = "-"
+minBtn.TextColor3 = Color3.new(1, 1, 1)
+minBtn.TextSize = 11
+minBtn.Font = Enum.Font.GothamBold
+minBtn.Parent = topBar
+round(minBtn, 5)
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 18, 0, 17)
+closeBtn.Position = UDim2.new(1, -22, 0.5, -8.5)
+closeBtn.BackgroundColor3 = Color3.fromRGB(225, 29, 72)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.TextSize = 10
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.Parent = topBar
+round(closeBtn, 5)
+
+local body = Instance.new("Frame")
+body.Size = UDim2.new(1, -12, 1, -31)
+body.Position = UDim2.new(0, 6, 0, 28)
+body.BackgroundTransparency = 1
+body.Parent = win
+
+local msgBox = Instance.new("TextBox")
+msgBox.Size = UDim2.new(1, 0, 0, 42)
+msgBox.BackgroundColor3 = Color3.fromRGB(8, 11, 18)
+msgBox.BorderSizePixel = 0
+msgBox.ClearTextOnFocus = false
+msgBox.MultiLine = true
+msgBox.TextWrapped = true
+msgBox.TextXAlignment = Enum.TextXAlignment.Left
+msgBox.TextYAlignment = Enum.TextYAlignment.Top
+msgBox.PlaceholderText = "هر چی می‌خوای اینجا بنویس..."
+msgBox.PlaceholderColor3 = Color3.fromRGB(100, 116, 139)
+msgBox.Text = "021 ON TOP"
+msgBox.TextColor3 = Color3.new(1, 1, 1)
+msgBox.TextSize = 10
+msgBox.Font = Enum.Font.Code
+msgBox.Parent = body
+round(msgBox, 6)
+stroke(msgBox, Color3.fromRGB(30, 41, 59), 1)
+
+local delayBox = Instance.new("TextBox")
+delayBox.Size = UDim2.new(0.36, -3, 0, 26)
+delayBox.Position = UDim2.new(0, 0, 0, 48)
+delayBox.BackgroundColor3 = Color3.fromRGB(8, 11, 18)
+delayBox.BorderSizePixel = 0
+delayBox.ClearTextOnFocus = false
+delayBox.PlaceholderText = "0.1"
+delayBox.Text = "0.1"
+delayBox.TextColor3 = Color3.fromRGB(56, 189, 248)
+delayBox.TextSize = 11
+delayBox.Font = Enum.Font.GothamBold
+delayBox.Parent = body
+round(delayBox, 6)
+stroke(delayBox, Color3.fromRGB(30, 41, 59), 1)
+
+local startBtn = Instance.new("TextButton")
+startBtn.Size = UDim2.new(0.64, -3, 0, 26)
+startBtn.Position = UDim2.new(0.36, 3, 0, 48)
+startBtn.BackgroundColor3 = Color3.fromRGB(16, 185, 129)
+startBtn.Text = "Start Spam (0.1s)"
+startBtn.TextColor3 = Color3.new(1, 1, 1)
+startBtn.TextSize = 10
+startBtn.Font = Enum.Font.GothamBold
+startBtn.Parent = body
+round(startBtn, 6)
+
+local statusLbl = Instance.new("TextLabel")
+statusLbl.Size = UDim2.new(1, 0, 0, 20)
+statusLbl.Position = UDim2.new(0, 0, 1, -20)
+statusLbl.BackgroundTransparency = 1
+statusLbl.Text = "Idle | Delay: 0.1s"
+statusLbl.TextColor3 = Color3.fromRGB(148, 163, 184)
+statusLbl.TextSize = 9
+statusLbl.Font = Enum.Font.Code
+statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+statusLbl.TextTruncate = Enum.TextTruncate.AtEnd
+statusLbl.Parent = body
+
+local active = false
+local minimized = false
+local sentCount = 0
+
+startBtn.MouseButton1Click:Connect(function()
+	active = not active
+	if active then
+		startBtn.Text = "Stop Spam"
+		startBtn.BackgroundColor3 = Color3.fromRGB(225, 29, 72)
+	else
+		local dVal = tonumber(delayBox.Text) or 0.1
+		startBtn.Text = "Start Spam (" .. tostring(dVal) .. "s)"
+		startBtn.BackgroundColor3 = Color3.fromRGB(16, 185, 129)
+		statusLbl.Text = "Stopped | Sent: " .. tostring(sentCount)
+	end
+end)
+
+minBtn.MouseButton1Click:Connect(function()
+	minimized = not minimized
+	body.Visible = not minimized
+	win.Size = minimized and UDim2.new(0, 205, 0, 25) or UDim2.new(0, 270, 0, 142)
+end)
+
+closeBtn.MouseButton1Click:Connect(function()
+	active = false
+	gui:Destroy()
+end)
+
+task.spawn(function()
+	while gui and gui.Parent do
+		if active then
+			local delaySec = tonumber(delayBox.Text)
+			if not delaySec or delaySec < 0.01 then
+				delaySec = 0.1
+			end
+
+			local ok, modeName = sendChat(msgBox.Text)
+			if ok then
+				sentCount += 1
+				statusLbl.Text = "✔ [" .. modeName .. "] #" .. tostring(sentCount) .. " (" .. tostring(delaySec) .. "s)"
+			else
+				statusLbl.Text = "✖ " .. tostring(modeName)
+			end
+
+			task.wait(delaySec)
+		else
+			task.wait(0.1)
+		end
+	end
+end)
