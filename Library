@@ -1,0 +1,220 @@
+-- 021 SimpleUI Library (Host this as a RAW file, e.g. GitHub RAW)
+-- Usage:
+-- local SimpleUI = loadstring(game:HttpGet("YOUR_RAW_URL"))()
+-- local Hub = SimpleUI.new("Example")
+-- Hub:AddButton("Button Name", [[ loadstring(game:HttpGet("..."))() ]])
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local function getParentGui()
+	if not LocalPlayer then
+		pcall(function()
+			Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
+		end)
+		LocalPlayer = Players.LocalPlayer
+	end
+
+	local okCore, core = pcall(function()
+		return game:GetService("CoreGui")
+	end)
+	if okCore and core then
+		local testOk = pcall(function()
+			local f = Instance.new("Frame")
+			f.Name = "_021SimpleUIProbe"
+			f.Parent = core
+			f:Destroy()
+		end)
+		if testOk then
+			return core
+		end
+	end
+
+	if LocalPlayer then
+		return LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 8)
+	end
+	return nil
+end
+
+local function makeRound(obj, radius)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius or 8)
+	corner.Parent = obj
+end
+
+local function makeStroke(obj, color, thickness)
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = color or Color3.fromRGB(56, 189, 248)
+	stroke.Thickness = thickness or 1.2
+	stroke.Parent = obj
+end
+
+local SimpleUI = {}
+SimpleUI.__index = SimpleUI
+
+function SimpleUI.new(hubTitle)
+	local parentGui = getParentGui()
+	if not parentGui then
+		warn("[021 SimpleUI] Parent GUI not found")
+		return nil
+	end
+
+	local titleText = tostring(hubTitle or "021 HUB")
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "SimpleUI_021_" .. tostring(math.random(1000, 9999))
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.Parent = parentGui
+
+	local win = Instance.new("Frame")
+	win.Name = "MainWindow"
+	win.Size = UDim2.new(0, 290, 0, 215)
+	win.Position = UDim2.new(0.5, -145, 0.2, 0)
+	win.BackgroundColor3 = Color3.fromRGB(11, 15, 24)
+	win.BorderSizePixel = 0
+	win.Active = true
+	win.Draggable = true
+	win.Parent = gui
+	makeRound(win, 10)
+	makeStroke(win, Color3.fromRGB(56, 189, 248), 1.2)
+
+	local topBar = Instance.new("Frame")
+	topBar.Name = "TopBar"
+	topBar.Size = UDim2.new(1, 0, 0, 26)
+	topBar.BackgroundColor3 = Color3.fromRGB(19, 25, 39)
+	topBar.BorderSizePixel = 0
+	topBar.Parent = win
+	makeRound(topBar, 10)
+
+	local titleLbl = Instance.new("TextLabel")
+	titleLbl.Size = UDim2.new(1, -54, 1, 0)
+	titleLbl.Position = UDim2.new(0, 10, 0, 0)
+	titleLbl.BackgroundTransparency = 1
+	titleLbl.Text = titleText
+	titleLbl.TextColor3 = Color3.fromRGB(235, 245, 255)
+	titleLbl.TextSize = 10.5
+	titleLbl.Font = Enum.Font.GothamBold
+	titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	titleLbl.Parent = topBar
+
+	local minBtn = Instance.new("TextButton")
+	minBtn.Size = UDim2.new(0, 20, 0, 18)
+	minBtn.Position = UDim2.new(1, -46, 0.5, -9)
+	minBtn.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+	minBtn.Text = "-"
+	minBtn.TextColor3 = Color3.new(1, 1, 1)
+	minBtn.TextSize = 12
+	minBtn.Font = Enum.Font.GothamBold
+	minBtn.Parent = topBar
+	makeRound(minBtn, 5)
+
+	local closeBtn = Instance.new("TextButton")
+	closeBtn.Size = UDim2.new(0, 20, 0, 18)
+	closeBtn.Position = UDim2.new(1, -23, 0.5, -9)
+	closeBtn.BackgroundColor3 = Color3.fromRGB(225, 29, 72)
+	closeBtn.Text = "X"
+	closeBtn.TextColor3 = Color3.new(1, 1, 1)
+	closeBtn.TextSize = 10
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.Parent = topBar
+	makeRound(closeBtn, 5)
+
+	local listScroll = Instance.new("ScrollingFrame")
+	listScroll.Name = "ButtonsList"
+	listScroll.Size = UDim2.new(1, -12, 1, -34)
+	listScroll.Position = UDim2.new(0, 6, 0, 30)
+	listScroll.BackgroundColor3 = Color3.fromRGB(7, 10, 17)
+	listScroll.BorderSizePixel = 0
+	listScroll.ScrollBarThickness = 4
+	listScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+	listScroll.Parent = win
+	makeRound(listScroll, 7)
+	makeStroke(listScroll, Color3.fromRGB(30, 41, 59), 1)
+
+	local layout = Instance.new("UIListLayout")
+	layout.Padding = UDim.new(0, 5)
+	layout.Parent = listScroll
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop = UDim.new(0, 5)
+	pad.PaddingBottom = UDim.new(0, 5)
+	pad.PaddingLeft = UDim.new(0, 5)
+	pad.PaddingRight = UDim.new(0, 5)
+	pad.Parent = listScroll
+
+	local minimized = false
+	minBtn.MouseButton1Click:Connect(function()
+		minimized = not minimized
+		listScroll.Visible = not minimized
+		win.Size = minimized and UDim2.new(0, 210, 0, 26) or UDim2.new(0, 290, 0, 215)
+	end)
+
+	closeBtn.MouseButton1Click:Connect(function()
+		gui:Destroy()
+	end)
+
+	local selfObj = setmetatable({
+		_gui = gui,
+		_win = win,
+		_scroll = listScroll,
+		_layout = layout,
+		_count = 0,
+	}, SimpleUI)
+
+	layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+		listScroll.CanvasSize = UDim2.new(0, 0, 0, layout.AbsoluteContentSize.Y + 12)
+	end)
+
+	return selfObj
+end
+
+function SimpleUI:AddButton(buttonText, callbackOrCode)
+	if not self or not self._scroll then return end
+
+	self._count += 1
+	local labelStr = tostring(buttonText or ("Button " .. tostring(self._count)))
+
+	local btn = Instance.new("TextButton")
+	btn.Name = "Btn_" .. tostring(self._count)
+	btn.Size = UDim2.new(1, -4, 0, 28)
+	btn.BackgroundColor3 = Color3.fromRGB(20, 28, 45)
+	btn.BorderSizePixel = 0
+	btn.Text = labelStr
+	btn.TextColor3 = Color3.new(1, 1, 1)
+	btn.TextSize = 10
+	btn.Font = Enum.Font.GothamBold
+	btn.TextTruncate = Enum.TextTruncate.AtEnd
+	btn.Parent = self._scroll
+	makeRound(btn, 6)
+	makeStroke(btn, Color3.fromRGB(37, 99, 235), 1)
+
+	btn.MouseButton1Click:Connect(function()
+		local t = type(callbackOrCode)
+		if t == "function" then
+			task.spawn(function()
+				local ok, err = pcall(callbackOrCode)
+				if not ok then
+					warn("[021 SimpleUI Error] " .. tostring(err))
+				end
+			end)
+		elseif t == "string" and callbackOrCode ~= "" then
+			if type(loadstring) == "function" then
+				local fn, lErr = loadstring(callbackOrCode)
+				if fn then
+					task.spawn(fn)
+				else
+					warn("[021 SimpleUI Loadstring Error] " .. tostring(lErr))
+				end
+			else
+				warn("[021 SimpleUI] loadstring not available")
+			end
+		end
+	end)
+
+	return btn
+end
+
+return SimpleUI
