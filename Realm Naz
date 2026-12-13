@@ -1,0 +1,6410 @@
+
+local LIGHT_ALL_PARTS = false
+local GLOBAL_LIGHT_RANGE = 20
+local GLOBAL_LIGHT_BRIGHTNESS = 0.011
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Player = Players.LocalPlayer
+
+-- پیدا کردن سریع ابزار F3X
+local tool
+for _, v in ipairs(Player:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end
+if not tool then for _, v in ipairs(ReplicatedStorage:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end end
+if not tool or not tool:FindFirstChild("SyncAPI") then warn("خطا: ابزار F3X پیدا نشد!") return end
+
+local remote = tool.SyncAPI.ServerEndpoint
+local ActiveSyncs = 0
+
+local function FireMassiveSync(action, dataArray, extraArg)
+    if not dataArray or #dataArray == 0 then return end
+    ActiveSyncs = ActiveSyncs + 1
+    task.spawn(function()
+        pcall(function()
+            if extraArg ~= nil then 
+                remote:InvokeServer(action, dataArray, extraArg)
+            else 
+                remote:InvokeServer(action, dataArray) 
+            end
+        end)
+        ActiveSyncs = ActiveSyncs - 1
+    end)
+end
+
+local function safeNum(val, default) return tonumber(val) or default or 0 end
+
+local function SetFreeze(state)
+    local char = Player.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        char.HumanoidRootPart.Anchored = state
+    end
+end
+
+local RawData = [[
+-- Part 1
+-- Name: Workspace.Baseplate
+-- Position: (0.00, -8.00, 0.00)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (2048.00, 16.00, 2048.00)
+-- Material: Plastic
+-- Color: 0.356863, 0.356863, 0.356863
+-- Transparency: 0
+-- Texture.Top = rbxassetid://6372755229
+
+-- Part 2
+-- Name: Workspace.Terrain
+-- Position: (0.00, 0.00, 0.00)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (2044.00, 252.00, 2044.00)
+-- Material: Plastic
+-- Color: 0.639216, 0.635294, 0.647059
+-- Transparency: 0
+
+-- Part 3
+-- Name: Workspace.SpawnLocation
+-- Position: (0.00, 0.50, 0.00)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (12.00, 1.00, 12.00)
+-- Material: Plastic
+-- Color: 0.639216, 0.635294, 0.647059
+-- Transparency: 0
+-- Decal.Top = rbxasset://textures/SpawnLocation.png
+
+-- Part 4
+-- Name: Workspace.ImportedModel.Part_1
+-- Position: (-9.97, 16.23, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 5
+-- Name: Workspace.ImportedModel.Part_2
+-- Position: (-13.33, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 6
+-- Name: Workspace.ImportedModel.Part_3
+-- Position: (-9.97, 12.30, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 7
+-- Name: Workspace.ImportedModel.Part_4
+-- Position: (-16.49, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 8
+-- Name: Workspace.ImportedModel.Part_5
+-- Position: (-12.85, 20.00, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 9
+-- Name: Workspace.ImportedModel.Part_6
+-- Position: (-17.90, 13.61, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 10
+-- Name: Workspace.ImportedModel.Part_7
+-- Position: (-13.90, 15.73, 9.17)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (12.36, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 11
+-- Name: Workspace.ImportedModel.Part_8
+-- Position: (-10.57, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 12
+-- Name: Workspace.ImportedModel.Part_9
+-- Position: (-17.90, 11.19, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 13
+-- Name: Workspace.ImportedModel.Part_10
+-- Position: (-17.90, 13.04, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 14
+-- Name: Workspace.ImportedModel.Part_11
+-- Position: (-16.19, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 15
+-- Name: Workspace.ImportedModel.Part_12
+-- Position: (-17.90, 16.37, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 16
+-- Name: Workspace.ImportedModel.Part_13
+-- Position: (-14.07, 14.44, 9.07)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (0.80, 0.20, 2.00)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 17
+-- Name: Workspace.ImportedModel.Part_14
+-- Position: (-17.04, 10.35, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 18
+-- Name: Workspace.ImportedModel.Part_15
+-- Position: (-9.97, 16.92, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 19
+-- Name: Workspace.ImportedModel.Part_16
+-- Position: (-17.90, 14.65, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 20
+-- Name: Workspace.ImportedModel.Part_17
+-- Position: (-15.15, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 21
+-- Name: Workspace.ImportedModel.Part_18
+-- Position: (-14.52, 19.86, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 22
+-- Name: Workspace.ImportedModel.Part_19
+-- Position: (-13.16, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 23
+-- Name: Workspace.ImportedModel.Part_20
+-- Position: (-12.61, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 24
+-- Name: Workspace.ImportedModel.Part_21
+-- Position: (-13.92, 20.00, 9.12)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (4.00, 0.29, 1.79)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 25
+-- Name: Workspace.ImportedModel.Part_22
+-- Position: (-17.90, 12.24, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 26
+-- Name: Workspace.ImportedModel.Part_23
+-- Position: (-14.03, 14.34, 9.13)
+-- Rotation: (-90.00, -90.00, 0.00)
+-- Size: (0.20, 5.60, 12.80)
+-- Material: Ice
+-- Color: 0.639216, 0.631373, 0.647059
+-- Transparency: 0
+
+-- Part 27
+-- Name: Workspace.ImportedModel.Part_24
+-- Position: (-16.89, 10.35, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 28
+-- Name: Workspace.ImportedModel.Part_25
+-- Position: (-12.40, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 29
+-- Name: Workspace.ImportedModel.Part_26
+-- Position: (-17.90, 15.82, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 30
+-- Name: Workspace.ImportedModel.Part_27
+-- Position: (-9.97, 14.88, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 31
+-- Name: Workspace.ImportedModel.Part_28
+-- Position: (-9.97, 16.02, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 32
+-- Name: Workspace.ImportedModel.Part_29
+-- Position: (-13.91, 20.78, 9.05)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 33
+-- Name: Workspace.ImportedModel.Part_30
+-- Position: (-17.90, 11.39, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 34
+-- Name: Workspace.ImportedModel.Part_31
+-- Position: (-14.95, 20.00, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 35
+-- Name: Workspace.ImportedModel.Part_32
+-- Position: (-13.93, 22.44, 9.17)
+-- Rotation: (0.00, 0.00, -90.00)
+-- Size: (0.80, 1.40, 0.20)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+-- MeshId: rbxassetid://3270017
+-- TextureID: 
+
+-- Part 36
+-- Name: Workspace.ImportedModel.Part_33
+-- Position: (-17.90, 14.49, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 37
+-- Name: Workspace.ImportedModel.Part_34
+-- Position: (-16.70, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 38
+-- Name: Workspace.ImportedModel.Part_35
+-- Position: (-17.25, 10.35, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 39
+-- Name: Workspace.ImportedModel.Part_36
+-- Position: (-14.77, 15.84, 9.07)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 40
+-- Name: Workspace.ImportedModel.Part_37
+-- Position: (-17.90, 17.62, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 41
+-- Name: Workspace.ImportedModel.Part_38
+-- Position: (-17.90, 10.55, 9.16)
+-- Rotation: (-78.63, -89.99, -90.01)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 42
+-- Name: Workspace.ImportedModel.Part_39
+-- Position: (-13.89, 0.50, 8.35)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 43
+-- Name: Workspace.ImportedModel.Part_40
+-- Position: (-9.97, 17.06, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 44
+-- Name: Workspace.ImportedModel.Part_41
+-- Position: (-17.90, 17.21, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 45
+-- Name: Workspace.ImportedModel.Part_42
+-- Position: (-17.90, 12.69, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 46
+-- Name: Workspace.ImportedModel.Part_43
+-- Position: (-17.90, 10.69, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 47
+-- Name: Workspace.ImportedModel.Part_44
+-- Position: (-11.40, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 48
+-- Name: Workspace.ImportedModel.Part_45
+-- Position: (-13.27, 20.14, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 49
+-- Name: Workspace.ImportedModel.Part_46
+-- Position: (-17.90, 15.17, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 50
+-- Name: Workspace.ImportedModel.Part_47
+-- Position: (-17.90, 15.37, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 51
+-- Name: Workspace.ImportedModel.Part_48
+-- Position: (-17.90, 16.17, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 52
+-- Name: Workspace.ImportedModel.Part_49
+-- Position: (-17.90, 16.58, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 53
+-- Name: Workspace.ImportedModel.Part_50
+-- Position: (-17.90, 16.86, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 54
+-- Name: Workspace.ImportedModel.Part_51
+-- Position: (-9.97, 14.55, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 55
+-- Name: Workspace.ImportedModel.Part_52
+-- Position: (-9.97, 15.64, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 56
+-- Name: Workspace.ImportedModel.Part_53
+-- Position: (-9.97, 13.93, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 57
+-- Name: Workspace.ImportedModel.Part_54
+-- Position: (-12.02, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 58
+-- Name: Workspace.ImportedModel.Part_55
+-- Position: (-17.90, 12.83, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 59
+-- Name: Workspace.ImportedModel.Part_56
+-- Position: (-13.93, 23.30, 8.79)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (1.00, 1.00, 1.00)
+-- Material: Plastic
+-- Color: 0.0509804, 0.411765, 0.67451
+-- Transparency: 0
+-- MeshId: rbxassetid://51226819
+-- TextureID: rbxassetid://72279740
+
+-- Part 60
+-- Name: Workspace.ImportedModel.Part_57
+-- Position: (-14.95, 20.00, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 61
+-- Name: Workspace.ImportedModel.Part_58
+-- Position: (-15.37, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 62
+-- Name: Workspace.ImportedModel.Part_59
+-- Position: (-9.97, 13.30, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 63
+-- Name: Workspace.ImportedModel.Part_60
+-- Position: (-17.90, 15.74, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 64
+-- Name: Workspace.ImportedModel.Part_61
+-- Position: (-9.97, 13.67, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 65
+-- Name: Workspace.ImportedModel.Part_62
+-- Position: (-15.98, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 66
+-- Name: Workspace.ImportedModel.Part_63
+-- Position: (-10.77, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 67
+-- Name: Workspace.ImportedModel.Part_64
+-- Position: (-9.97, 10.75, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 68
+-- Name: Workspace.ImportedModel.Part_65
+-- Position: (-9.97, 14.14, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 69
+-- Name: Workspace.ImportedModel.Part_66
+-- Position: (-17.90, 17.00, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 70
+-- Name: Workspace.ImportedModel.Part_67
+-- Position: (-12.99, 19.58, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 71
+-- Name: Workspace.ImportedModel.Part_68
+-- Position: (-11.24, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 72
+-- Name: Workspace.ImportedModel.Part_69
+-- Position: (-14.25, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 73
+-- Name: Workspace.ImportedModel.Part_70
+-- Position: (-17.87, 10.39, 9.16)
+-- Rotation: (-42.32, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 74
+-- Name: Workspace.ImportedModel.Part_71
+-- Position: (-15.09, 19.58, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 75
+-- Name: Workspace.ImportedModel.Part_72
+-- Position: (-9.97, 17.47, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 76
+-- Name: Workspace.ImportedModel.Part_73
+-- Position: (-13.89, 0.50, 9.95)
+-- Rotation: (0.00, 180.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 77
+-- Name: Workspace.ImportedModel.Part_74
+-- Position: (-9.97, 12.67, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 78
+-- Name: Workspace.ImportedModel.Part_75
+-- Position: (-17.90, 11.83, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 79
+-- Name: Workspace.ImportedModel.Part_76
+-- Position: (-9.97, 11.89, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 80
+-- Name: Workspace.ImportedModel.Part_77
+-- Position: (-14.74, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 81
+-- Name: Workspace.ImportedModel.Part_78
+-- Position: (-17.90, 11.69, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 82
+-- Name: Workspace.ImportedModel.Part_79
+-- Position: (-9.97, 16.80, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 83
+-- Name: Workspace.ImportedModel.Part_80
+-- Position: (-13.91, 19.21, 9.05)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 84
+-- Name: Workspace.ImportedModel.Part_81
+-- Position: (-17.90, 14.82, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 85
+-- Name: Workspace.ImportedModel.Part_82
+-- Position: (-17.90, 12.61, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 86
+-- Name: Workspace.ImportedModel.Part_83
+-- Position: (-17.90, 17.78, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 87
+-- Name: Workspace.ImportedModel.Part_84
+-- Position: (-9.97, 16.64, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 88
+-- Name: Workspace.ImportedModel.Part_85
+-- Position: (-9.97, 11.75, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 89
+-- Name: Workspace.ImportedModel.Part_86
+-- Position: (-15.37, 20.14, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 90
+-- Name: Workspace.ImportedModel.Part_87
+-- Position: (-14.53, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 91
+-- Name: Workspace.ImportedModel.Part_88
+-- Position: (-13.70, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 92
+-- Name: Workspace.ImportedModel.Part_89
+-- Position: (-12.85, 20.00, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 93
+-- Name: Workspace.ImportedModel.Part_90
+-- Position: (-9.97, 14.71, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 94
+-- Name: Workspace.ImportedModel.Part_91
+-- Position: (-10.98, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 95
+-- Name: Workspace.ImportedModel.Part_92
+-- Position: (-15.47, 13.74, 9.07)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 96
+-- Name: Workspace.ImportedModel.Part_93
+-- Position: (-17.90, 14.96, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 97
+-- Name: Workspace.ImportedModel.Part_94
+-- Position: (-11.61, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 98
+-- Name: Workspace.ImportedModel.Part_95
+-- Position: (-9.97, 13.10, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 99
+-- Name: Workspace.ImportedModel.Part_96
+-- Position: (-13.90, 4.07, 9.17)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (8.14, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 100
+-- Name: Workspace.ImportedModel.Part_97
+-- Position: (-12.24, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 101
+-- Name: Workspace.ImportedModel.Part_98
+-- Position: (-9.97, 16.43, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 102
+-- Name: Workspace.ImportedModel.Part_99
+-- Position: (-15.29, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 103
+-- Name: Workspace.ImportedModel.Part_100
+-- Position: (-9.97, 11.45, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 104
+-- Name: Workspace.ImportedModel.Part_101
+-- Position: (-9.97, 17.68, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 105
+-- Name: Workspace.ImportedModel.Part_102
+-- Position: (-9.97, 12.10, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 106
+-- Name: Workspace.ImportedModel.Part_103
+-- Position: (-17.90, 15.96, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 107
+-- Name: Workspace.ImportedModel.Part_104
+-- Position: (-17.90, 10.84, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 108
+-- Name: Workspace.ImportedModel.Part_105
+-- Position: (-17.90, 13.87, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 109
+-- Name: Workspace.ImportedModel.Part_106
+-- Position: (-17.90, 13.24, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 110
+-- Name: Workspace.ImportedModel.Part_107
+-- Position: (-13.94, 14.28, 9.17)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (7.60, 0.20, 7.60)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 111
+-- Name: Workspace.ImportedModel.Part_108
+-- Position: (-9.97, 10.90, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 112
+-- Name: Workspace.ImportedModel.Part_109
+-- Position: (-16.33, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 113
+-- Name: Workspace.ImportedModel.Part_110
+-- Position: (-9.97, 11.25, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 114
+-- Name: Workspace.ImportedModel.Part_111
+-- Position: (-12.67, 15.24, 9.07)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 115
+-- Name: Workspace.ImportedModel.Part_112
+-- Position: (-9.97, 17.27, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 116
+-- Name: Workspace.ImportedModel.Part_113
+-- Position: (-13.27, 13.04, 9.07)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 117
+-- Name: Workspace.ImportedModel.Part_114
+-- Position: (-9.97, 15.43, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 118
+-- Name: Workspace.ImportedModel.Part_115
+-- Position: (-14.69, 0.50, 9.15)
+-- Rotation: (0.00, 90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 119
+-- Name: Workspace.ImportedModel.Part_116
+-- Position: (-12.71, 20.43, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 120
+-- Name: Workspace.ImportedModel.Part_117
+-- Position: (-13.90, 8.88, 9.17)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (1.47, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.466667, 0.564706, 0.509804
+-- Transparency: 0
+
+-- Part 121
+-- Name: Workspace.ImportedModel.Part_118
+-- Position: (-17.90, 12.45, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 122
+-- Name: Workspace.ImportedModel.Part_119
+-- Position: (-13.49, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 123
+-- Name: Workspace.ImportedModel.Part_120
+-- Position: (-17.90, 17.41, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 124
+-- Name: Workspace.ImportedModel.Part_121
+-- Position: (-9.97, 12.51, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 125
+-- Name: Workspace.ImportedModel.Part_122
+-- Position: (-14.37, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 126
+-- Name: Workspace.ImportedModel.Part_123
+-- Position: (-17.90, 11.60, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 127
+-- Name: Workspace.ImportedModel.Part_124
+-- Position: (-9.97, 15.23, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 128
+-- Name: Workspace.ImportedModel.Part_125
+-- Position: (-12.03, 20.00, 9.05)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.78)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 129
+-- Name: Workspace.ImportedModel.Part_126
+-- Position: (-9.97, 10.61, 9.19)
+-- Rotation: (-78.61, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 130
+-- Name: Workspace.ImportedModel.Part_127
+-- Position: (-13.02, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 131
+-- Name: Workspace.ImportedModel.Part_128
+-- Position: (-10.17, 10.42, 9.19)
+-- Rotation: (11.06, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 132
+-- Name: Workspace.ImportedModel.Part_129
+-- Position: (-10.36, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 133
+-- Name: Workspace.ImportedModel.Part_130
+-- Position: (-17.58, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 134
+-- Name: Workspace.ImportedModel.Part_131
+-- Position: (-15.57, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 135
+-- Name: Workspace.ImportedModel.Part_132
+-- Position: (-14.07, 14.44, 9.07)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.00, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 136
+-- Name: Workspace.ImportedModel.Part_133
+-- Position: (-13.89, 18.05, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (8.03, 0.36, 0.36)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 137
+-- Name: Workspace.ImportedModel.Part_134
+-- Position: (-17.90, 14.08, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 138
+-- Name: Workspace.ImportedModel.Part_135
+-- Position: (-9.97, 15.02, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 139
+-- Name: Workspace.ImportedModel.Part_136
+-- Position: (-13.89, 0.90, 9.15)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 0.20, 0.60)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 140
+-- Name: Workspace.ImportedModel.Part_137
+-- Position: (-14.11, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 141
+-- Name: Workspace.ImportedModel.Part_138
+-- Position: (-17.90, 13.45, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 142
+-- Name: Workspace.ImportedModel.Part_139
+-- Position: (-9.97, 17.84, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 143
+-- Name: Workspace.ImportedModel.Part_140
+-- Position: (-9.97, 12.89, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 144
+-- Name: Workspace.ImportedModel.Part_141
+-- Position: (-9.97, 13.79, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 145
+-- Name: Workspace.ImportedModel.Part_142
+-- Position: (-13.90, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 146
+-- Name: Workspace.ImportedModel.Part_143
+-- Position: (-17.70, 10.36, 9.16)
+-- Rotation: (11.05, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 147
+-- Name: Workspace.ImportedModel.Part_144
+-- Position: (-13.09, 0.50, 9.15)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 148
+-- Name: Workspace.ImportedModel.Part_145
+-- Position: (-17.90, 15.58, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 149
+-- Name: Workspace.ImportedModel.Part_146
+-- Position: (-12.16, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 150
+-- Name: Workspace.ImportedModel.Part_147
+-- Position: (-17.90, 10.98, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 151
+-- Name: Workspace.ImportedModel.Part_148
+-- Position: (-9.97, 14.34, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 152
+-- Name: Workspace.ImportedModel.Part_149
+-- Position: (-9.97, 13.51, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 153
+-- Name: Workspace.ImportedModel.Part_150
+-- Position: (-15.81, 19.99, 9.05)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.76)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 154
+-- Name: Workspace.ImportedModel.Part_151
+-- Position: (-12.42, 19.86, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 155
+-- Name: Workspace.ImportedModel.Part_152
+-- Position: (-9.97, 11.04, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 156
+-- Name: Workspace.ImportedModel.Part_153
+-- Position: (-14.81, 20.43, 9.04)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 157
+-- Name: Workspace.ImportedModel.Part_154
+-- Position: (-17.37, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 158
+-- Name: Workspace.ImportedModel.Part_155
+-- Position: (-17.90, 12.04, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 159
+-- Name: Workspace.ImportedModel.Part_156
+-- Position: (-12.81, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 160
+-- Name: Workspace.ImportedModel.Part_157
+-- Position: (-11.12, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 161
+-- Name: Workspace.ImportedModel.Part_158
+-- Position: (-17.90, 14.28, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 162
+-- Name: Workspace.ImportedModel.Part_159
+-- Position: (-17.90, 16.74, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 163
+-- Name: Workspace.ImportedModel.Part_160
+-- Position: (-9.97, 12.75, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 164
+-- Name: Workspace.ImportedModel.Part_161
+-- Position: (-9.97, 15.88, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 165
+-- Name: Workspace.ImportedModel.Part_162
+-- Position: (-9.97, 15.80, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 166
+-- Name: Workspace.ImportedModel.Part_163
+-- Position: (-14.94, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 167
+-- Name: Workspace.ImportedModel.Part_164
+-- Position: (-15.78, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 168
+-- Name: Workspace.ImportedModel.Part_165
+-- Position: (-11.81, 10.36, 9.17)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 169
+-- Name: Workspace.ImportedModel.Part_166
+-- Position: (-17.90, 13.73, 9.16)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 170
+-- Name: Workspace.ImportedModel.Part_167
+-- Position: (-9.97, 11.66, 9.19)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 171
+-- Name: Workspace.ImportedModel.Part_1
+-- Position: (20.02, 16.23, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 172
+-- Name: Workspace.ImportedModel.Part_2
+-- Position: (16.66, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 173
+-- Name: Workspace.ImportedModel.Part_3
+-- Position: (20.02, 12.30, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 174
+-- Name: Workspace.ImportedModel.Part_4
+-- Position: (13.50, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 175
+-- Name: Workspace.ImportedModel.Part_5
+-- Position: (17.14, 20.00, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 176
+-- Name: Workspace.ImportedModel.Part_6
+-- Position: (12.09, 13.61, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 177
+-- Name: Workspace.ImportedModel.Part_7
+-- Position: (16.09, 15.73, 8.59)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (12.36, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 178
+-- Name: Workspace.ImportedModel.Part_8
+-- Position: (19.42, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 179
+-- Name: Workspace.ImportedModel.Part_9
+-- Position: (12.09, 11.19, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 180
+-- Name: Workspace.ImportedModel.Part_10
+-- Position: (12.09, 13.04, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 181
+-- Name: Workspace.ImportedModel.Part_11
+-- Position: (13.80, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 182
+-- Name: Workspace.ImportedModel.Part_12
+-- Position: (12.09, 16.37, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 183
+-- Name: Workspace.ImportedModel.Part_13
+-- Position: (15.92, 14.44, 8.49)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (0.80, 0.20, 2.00)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 184
+-- Name: Workspace.ImportedModel.Part_14
+-- Position: (12.95, 10.35, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 185
+-- Name: Workspace.ImportedModel.Part_15
+-- Position: (20.02, 16.92, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 186
+-- Name: Workspace.ImportedModel.Part_16
+-- Position: (12.09, 14.65, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 187
+-- Name: Workspace.ImportedModel.Part_17
+-- Position: (14.84, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 188
+-- Name: Workspace.ImportedModel.Part_18
+-- Position: (15.47, 19.86, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 189
+-- Name: Workspace.ImportedModel.Part_19
+-- Position: (16.83, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 190
+-- Name: Workspace.ImportedModel.Part_20
+-- Position: (17.38, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 191
+-- Name: Workspace.ImportedModel.Part_21
+-- Position: (16.07, 20.00, 8.54)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (4.00, 0.29, 1.79)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 192
+-- Name: Workspace.ImportedModel.Part_22
+-- Position: (12.09, 12.24, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 193
+-- Name: Workspace.ImportedModel.Part_23
+-- Position: (15.96, 14.34, 8.55)
+-- Rotation: (-90.00, -90.00, 0.00)
+-- Size: (0.20, 5.60, 12.80)
+-- Material: Ice
+-- Color: 0.639216, 0.631373, 0.647059
+-- Transparency: 0
+
+-- Part 194
+-- Name: Workspace.ImportedModel.Part_24
+-- Position: (13.10, 10.35, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 195
+-- Name: Workspace.ImportedModel.Part_25
+-- Position: (17.59, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 196
+-- Name: Workspace.ImportedModel.Part_26
+-- Position: (12.09, 15.82, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 197
+-- Name: Workspace.ImportedModel.Part_27
+-- Position: (20.02, 14.88, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 198
+-- Name: Workspace.ImportedModel.Part_28
+-- Position: (20.02, 16.02, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 199
+-- Name: Workspace.ImportedModel.Part_29
+-- Position: (16.08, 20.78, 8.47)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 200
+-- Name: Workspace.ImportedModel.Part_30
+-- Position: (12.09, 11.39, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 201
+-- Name: Workspace.ImportedModel.Part_31
+-- Position: (15.04, 20.00, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 202
+-- Name: Workspace.ImportedModel.Part_32
+-- Position: (16.06, 22.44, 8.59)
+-- Rotation: (0.00, 0.00, -90.00)
+-- Size: (0.80, 1.40, 0.20)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+-- MeshId: rbxassetid://3270017
+-- TextureID: 
+
+-- Part 203
+-- Name: Workspace.ImportedModel.Part_33
+-- Position: (12.09, 14.49, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 204
+-- Name: Workspace.ImportedModel.Part_34
+-- Position: (13.29, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 205
+-- Name: Workspace.ImportedModel.Part_35
+-- Position: (12.74, 10.35, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 206
+-- Name: Workspace.ImportedModel.Part_36
+-- Position: (15.22, 15.84, 8.49)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 207
+-- Name: Workspace.ImportedModel.Part_37
+-- Position: (12.09, 17.62, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 208
+-- Name: Workspace.ImportedModel.Part_38
+-- Position: (12.09, 10.55, 8.58)
+-- Rotation: (-78.63, -89.99, -90.01)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 209
+-- Name: Workspace.ImportedModel.Part_39
+-- Position: (16.10, 0.50, 7.77)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 210
+-- Name: Workspace.ImportedModel.Part_40
+-- Position: (20.02, 17.06, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 211
+-- Name: Workspace.ImportedModel.Part_41
+-- Position: (12.09, 17.21, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 212
+-- Name: Workspace.ImportedModel.Part_42
+-- Position: (12.09, 12.69, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 213
+-- Name: Workspace.ImportedModel.Part_43
+-- Position: (12.09, 10.69, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 214
+-- Name: Workspace.ImportedModel.Part_44
+-- Position: (18.59, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 215
+-- Name: Workspace.ImportedModel.Part_45
+-- Position: (16.72, 20.14, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 216
+-- Name: Workspace.ImportedModel.Part_46
+-- Position: (12.09, 15.17, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 217
+-- Name: Workspace.ImportedModel.Part_47
+-- Position: (12.09, 15.37, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 218
+-- Name: Workspace.ImportedModel.Part_48
+-- Position: (12.09, 16.17, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 219
+-- Name: Workspace.ImportedModel.Part_49
+-- Position: (12.09, 16.58, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 220
+-- Name: Workspace.ImportedModel.Part_50
+-- Position: (12.09, 16.86, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 221
+-- Name: Workspace.ImportedModel.Part_51
+-- Position: (20.02, 14.55, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 222
+-- Name: Workspace.ImportedModel.Part_52
+-- Position: (20.02, 15.64, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 223
+-- Name: Workspace.ImportedModel.Part_53
+-- Position: (20.02, 13.93, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 224
+-- Name: Workspace.ImportedModel.Part_54
+-- Position: (17.97, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 225
+-- Name: Workspace.ImportedModel.Part_55
+-- Position: (12.09, 12.83, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 226
+-- Name: Workspace.ImportedModel.Part_56
+-- Position: (16.06, 23.30, 8.21)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (1.00, 1.00, 1.00)
+-- Material: Plastic
+-- Color: 0.0509804, 0.411765, 0.67451
+-- Transparency: 0
+-- MeshId: rbxassetid://51226819
+-- TextureID: rbxassetid://72279740
+
+-- Part 227
+-- Name: Workspace.ImportedModel.Part_57
+-- Position: (15.04, 20.00, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 228
+-- Name: Workspace.ImportedModel.Part_58
+-- Position: (14.62, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 229
+-- Name: Workspace.ImportedModel.Part_59
+-- Position: (20.02, 13.30, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 230
+-- Name: Workspace.ImportedModel.Part_60
+-- Position: (12.09, 15.74, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 231
+-- Name: Workspace.ImportedModel.Part_61
+-- Position: (20.02, 13.67, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 232
+-- Name: Workspace.ImportedModel.Part_62
+-- Position: (14.01, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 233
+-- Name: Workspace.ImportedModel.Part_63
+-- Position: (19.22, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 234
+-- Name: Workspace.ImportedModel.Part_64
+-- Position: (20.02, 10.75, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 235
+-- Name: Workspace.ImportedModel.Part_65
+-- Position: (20.02, 14.14, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 236
+-- Name: Workspace.ImportedModel.Part_66
+-- Position: (12.09, 17.00, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 237
+-- Name: Workspace.ImportedModel.Part_67
+-- Position: (17.00, 19.58, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 238
+-- Name: Workspace.ImportedModel.Part_68
+-- Position: (18.75, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 239
+-- Name: Workspace.ImportedModel.Part_69
+-- Position: (15.74, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 240
+-- Name: Workspace.ImportedModel.Part_70
+-- Position: (12.12, 10.39, 8.58)
+-- Rotation: (-42.32, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 241
+-- Name: Workspace.ImportedModel.Part_71
+-- Position: (14.90, 19.58, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 242
+-- Name: Workspace.ImportedModel.Part_72
+-- Position: (20.02, 17.47, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 243
+-- Name: Workspace.ImportedModel.Part_73
+-- Position: (16.10, 0.50, 9.37)
+-- Rotation: (0.00, 180.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 244
+-- Name: Workspace.ImportedModel.Part_74
+-- Position: (20.02, 12.67, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 245
+-- Name: Workspace.ImportedModel.Part_75
+-- Position: (12.09, 11.83, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 246
+-- Name: Workspace.ImportedModel.Part_76
+-- Position: (20.02, 11.89, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 247
+-- Name: Workspace.ImportedModel.Part_77
+-- Position: (15.25, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 248
+-- Name: Workspace.ImportedModel.Part_78
+-- Position: (12.09, 11.69, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 249
+-- Name: Workspace.ImportedModel.Part_79
+-- Position: (20.02, 16.80, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 250
+-- Name: Workspace.ImportedModel.Part_80
+-- Position: (16.08, 19.21, 8.47)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 251
+-- Name: Workspace.ImportedModel.Part_81
+-- Position: (12.09, 14.82, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 252
+-- Name: Workspace.ImportedModel.Part_82
+-- Position: (12.09, 12.61, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 253
+-- Name: Workspace.ImportedModel.Part_83
+-- Position: (12.09, 17.78, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 254
+-- Name: Workspace.ImportedModel.Part_84
+-- Position: (20.02, 16.64, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 255
+-- Name: Workspace.ImportedModel.Part_85
+-- Position: (20.02, 11.75, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 256
+-- Name: Workspace.ImportedModel.Part_86
+-- Position: (14.62, 20.14, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 257
+-- Name: Workspace.ImportedModel.Part_87
+-- Position: (15.46, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 258
+-- Name: Workspace.ImportedModel.Part_88
+-- Position: (16.29, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 259
+-- Name: Workspace.ImportedModel.Part_89
+-- Position: (17.14, 20.00, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 260
+-- Name: Workspace.ImportedModel.Part_90
+-- Position: (20.02, 14.71, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 261
+-- Name: Workspace.ImportedModel.Part_91
+-- Position: (19.01, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 262
+-- Name: Workspace.ImportedModel.Part_92
+-- Position: (14.52, 13.74, 8.49)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 263
+-- Name: Workspace.ImportedModel.Part_93
+-- Position: (12.09, 14.96, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 264
+-- Name: Workspace.ImportedModel.Part_94
+-- Position: (18.38, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 265
+-- Name: Workspace.ImportedModel.Part_95
+-- Position: (20.02, 13.10, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 266
+-- Name: Workspace.ImportedModel.Part_96
+-- Position: (16.09, 4.07, 8.59)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (8.14, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 267
+-- Name: Workspace.ImportedModel.Part_97
+-- Position: (17.75, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 268
+-- Name: Workspace.ImportedModel.Part_98
+-- Position: (20.02, 16.43, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 269
+-- Name: Workspace.ImportedModel.Part_99
+-- Position: (14.70, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 270
+-- Name: Workspace.ImportedModel.Part_100
+-- Position: (20.02, 11.45, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 271
+-- Name: Workspace.ImportedModel.Part_101
+-- Position: (20.02, 17.68, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 272
+-- Name: Workspace.ImportedModel.Part_102
+-- Position: (20.02, 12.10, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 273
+-- Name: Workspace.ImportedModel.Part_103
+-- Position: (12.09, 15.96, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 274
+-- Name: Workspace.ImportedModel.Part_104
+-- Position: (12.09, 10.84, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 275
+-- Name: Workspace.ImportedModel.Part_105
+-- Position: (12.09, 13.87, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 276
+-- Name: Workspace.ImportedModel.Part_106
+-- Position: (12.09, 13.24, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 277
+-- Name: Workspace.ImportedModel.Part_107
+-- Position: (16.05, 14.28, 8.59)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (7.60, 0.20, 7.60)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 278
+-- Name: Workspace.ImportedModel.Part_108
+-- Position: (20.02, 10.90, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 279
+-- Name: Workspace.ImportedModel.Part_109
+-- Position: (13.66, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 280
+-- Name: Workspace.ImportedModel.Part_110
+-- Position: (20.02, 11.25, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 281
+-- Name: Workspace.ImportedModel.Part_111
+-- Position: (17.32, 15.24, 8.49)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 282
+-- Name: Workspace.ImportedModel.Part_112
+-- Position: (20.02, 17.27, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 283
+-- Name: Workspace.ImportedModel.Part_113
+-- Position: (16.72, 13.04, 8.49)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 284
+-- Name: Workspace.ImportedModel.Part_114
+-- Position: (20.02, 15.43, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 285
+-- Name: Workspace.ImportedModel.Part_115
+-- Position: (15.30, 0.50, 8.57)
+-- Rotation: (0.00, 90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 286
+-- Name: Workspace.ImportedModel.Part_116
+-- Position: (17.28, 20.43, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 287
+-- Name: Workspace.ImportedModel.Part_117
+-- Position: (16.09, 8.88, 8.59)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (1.47, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.466667, 0.564706, 0.509804
+-- Transparency: 0
+
+-- Part 288
+-- Name: Workspace.ImportedModel.Part_118
+-- Position: (12.09, 12.45, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 289
+-- Name: Workspace.ImportedModel.Part_119
+-- Position: (16.50, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 290
+-- Name: Workspace.ImportedModel.Part_120
+-- Position: (12.09, 17.41, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 291
+-- Name: Workspace.ImportedModel.Part_121
+-- Position: (20.02, 12.51, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 292
+-- Name: Workspace.ImportedModel.Part_122
+-- Position: (15.62, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 293
+-- Name: Workspace.ImportedModel.Part_123
+-- Position: (12.09, 11.60, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 294
+-- Name: Workspace.ImportedModel.Part_124
+-- Position: (20.02, 15.23, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 295
+-- Name: Workspace.ImportedModel.Part_125
+-- Position: (17.96, 20.00, 8.47)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.78)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 296
+-- Name: Workspace.ImportedModel.Part_126
+-- Position: (20.02, 10.61, 8.61)
+-- Rotation: (-78.61, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 297
+-- Name: Workspace.ImportedModel.Part_127
+-- Position: (16.97, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 298
+-- Name: Workspace.ImportedModel.Part_128
+-- Position: (19.82, 10.42, 8.61)
+-- Rotation: (11.06, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 299
+-- Name: Workspace.ImportedModel.Part_129
+-- Position: (19.63, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 300
+-- Name: Workspace.ImportedModel.Part_130
+-- Position: (12.41, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 301
+-- Name: Workspace.ImportedModel.Part_131
+-- Position: (14.42, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 302
+-- Name: Workspace.ImportedModel.Part_132
+-- Position: (15.92, 14.44, 8.49)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.00, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 303
+-- Name: Workspace.ImportedModel.Part_133
+-- Position: (16.10, 18.05, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (8.03, 0.36, 0.36)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 304
+-- Name: Workspace.ImportedModel.Part_134
+-- Position: (12.09, 14.08, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 305
+-- Name: Workspace.ImportedModel.Part_135
+-- Position: (20.02, 15.02, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 306
+-- Name: Workspace.ImportedModel.Part_136
+-- Position: (16.10, 0.90, 8.57)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 0.20, 0.60)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 307
+-- Name: Workspace.ImportedModel.Part_137
+-- Position: (15.88, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 308
+-- Name: Workspace.ImportedModel.Part_138
+-- Position: (12.09, 13.45, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 309
+-- Name: Workspace.ImportedModel.Part_139
+-- Position: (20.02, 17.84, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 310
+-- Name: Workspace.ImportedModel.Part_140
+-- Position: (20.02, 12.89, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 311
+-- Name: Workspace.ImportedModel.Part_141
+-- Position: (20.02, 13.79, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 312
+-- Name: Workspace.ImportedModel.Part_142
+-- Position: (16.09, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 313
+-- Name: Workspace.ImportedModel.Part_143
+-- Position: (12.29, 10.36, 8.58)
+-- Rotation: (11.05, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 314
+-- Name: Workspace.ImportedModel.Part_144
+-- Position: (16.90, 0.50, 8.57)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 315
+-- Name: Workspace.ImportedModel.Part_145
+-- Position: (12.09, 15.58, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 316
+-- Name: Workspace.ImportedModel.Part_146
+-- Position: (17.83, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 317
+-- Name: Workspace.ImportedModel.Part_147
+-- Position: (12.09, 10.98, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 318
+-- Name: Workspace.ImportedModel.Part_148
+-- Position: (20.02, 14.34, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 319
+-- Name: Workspace.ImportedModel.Part_149
+-- Position: (20.02, 13.51, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 320
+-- Name: Workspace.ImportedModel.Part_150
+-- Position: (14.18, 19.99, 8.47)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.76)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 321
+-- Name: Workspace.ImportedModel.Part_151
+-- Position: (17.57, 19.86, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 322
+-- Name: Workspace.ImportedModel.Part_152
+-- Position: (20.02, 11.04, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 323
+-- Name: Workspace.ImportedModel.Part_153
+-- Position: (15.18, 20.43, 8.46)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 324
+-- Name: Workspace.ImportedModel.Part_154
+-- Position: (12.62, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 325
+-- Name: Workspace.ImportedModel.Part_155
+-- Position: (12.09, 12.04, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 326
+-- Name: Workspace.ImportedModel.Part_156
+-- Position: (17.18, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 327
+-- Name: Workspace.ImportedModel.Part_157
+-- Position: (18.87, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 328
+-- Name: Workspace.ImportedModel.Part_158
+-- Position: (12.09, 14.28, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 329
+-- Name: Workspace.ImportedModel.Part_159
+-- Position: (12.09, 16.74, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 330
+-- Name: Workspace.ImportedModel.Part_160
+-- Position: (20.02, 12.75, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 331
+-- Name: Workspace.ImportedModel.Part_161
+-- Position: (20.02, 15.88, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 332
+-- Name: Workspace.ImportedModel.Part_162
+-- Position: (20.02, 15.80, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 333
+-- Name: Workspace.ImportedModel.Part_163
+-- Position: (15.05, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 334
+-- Name: Workspace.ImportedModel.Part_164
+-- Position: (14.21, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 335
+-- Name: Workspace.ImportedModel.Part_165
+-- Position: (18.18, 10.36, 8.59)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 336
+-- Name: Workspace.ImportedModel.Part_166
+-- Position: (12.09, 13.73, 8.58)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 337
+-- Name: Workspace.ImportedModel.Part_167
+-- Position: (20.02, 11.66, 8.61)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 338
+-- Name: Workspace.ImportedModel.Part_1
+-- Position: (-10.00, 16.23, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 339
+-- Name: Workspace.ImportedModel.Part_2
+-- Position: (-13.36, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 340
+-- Name: Workspace.ImportedModel.Part_3
+-- Position: (-10.00, 12.30, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 341
+-- Name: Workspace.ImportedModel.Part_4
+-- Position: (-16.52, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 342
+-- Name: Workspace.ImportedModel.Part_5
+-- Position: (-12.88, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 343
+-- Name: Workspace.ImportedModel.Part_6
+-- Position: (-17.93, 13.61, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 344
+-- Name: Workspace.ImportedModel.Part_7
+-- Position: (-13.93, 15.73, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (12.36, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 345
+-- Name: Workspace.ImportedModel.Part_8
+-- Position: (-10.60, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 346
+-- Name: Workspace.ImportedModel.Part_9
+-- Position: (-17.93, 11.19, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 347
+-- Name: Workspace.ImportedModel.Part_10
+-- Position: (-17.93, 13.04, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 348
+-- Name: Workspace.ImportedModel.Part_11
+-- Position: (-16.22, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 349
+-- Name: Workspace.ImportedModel.Part_12
+-- Position: (-17.93, 16.37, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 350
+-- Name: Workspace.ImportedModel.Part_13
+-- Position: (-14.10, 14.44, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (0.80, 0.20, 2.00)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 351
+-- Name: Workspace.ImportedModel.Part_14
+-- Position: (-17.07, 10.35, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 352
+-- Name: Workspace.ImportedModel.Part_15
+-- Position: (-10.00, 16.92, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 353
+-- Name: Workspace.ImportedModel.Part_16
+-- Position: (-17.93, 14.65, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 354
+-- Name: Workspace.ImportedModel.Part_17
+-- Position: (-15.18, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 355
+-- Name: Workspace.ImportedModel.Part_18
+-- Position: (-14.55, 19.86, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 356
+-- Name: Workspace.ImportedModel.Part_19
+-- Position: (-13.19, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 357
+-- Name: Workspace.ImportedModel.Part_20
+-- Position: (-12.64, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 358
+-- Name: Workspace.ImportedModel.Part_21
+-- Position: (-13.95, 20.00, -0.03)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (4.00, 0.29, 1.79)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 359
+-- Name: Workspace.ImportedModel.Part_22
+-- Position: (-17.93, 12.24, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 360
+-- Name: Workspace.ImportedModel.Part_23
+-- Position: (-14.06, 14.34, -0.02)
+-- Rotation: (-90.00, -90.00, 0.00)
+-- Size: (0.20, 5.60, 12.80)
+-- Material: Ice
+-- Color: 0.639216, 0.631373, 0.647059
+-- Transparency: 0
+
+-- Part 361
+-- Name: Workspace.ImportedModel.Part_24
+-- Position: (-16.92, 10.35, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 362
+-- Name: Workspace.ImportedModel.Part_25
+-- Position: (-12.43, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 363
+-- Name: Workspace.ImportedModel.Part_26
+-- Position: (-17.93, 15.82, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 364
+-- Name: Workspace.ImportedModel.Part_27
+-- Position: (-10.00, 14.88, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 365
+-- Name: Workspace.ImportedModel.Part_28
+-- Position: (-10.00, 16.02, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 366
+-- Name: Workspace.ImportedModel.Part_29
+-- Position: (-13.94, 20.78, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 367
+-- Name: Workspace.ImportedModel.Part_30
+-- Position: (-17.93, 11.39, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 368
+-- Name: Workspace.ImportedModel.Part_31
+-- Position: (-14.98, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 369
+-- Name: Workspace.ImportedModel.Part_32
+-- Position: (-13.96, 22.44, 0.02)
+-- Rotation: (0.00, 0.00, -90.00)
+-- Size: (0.80, 1.40, 0.20)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+-- MeshId: rbxassetid://3270017
+-- TextureID: 
+
+-- Part 370
+-- Name: Workspace.ImportedModel.Part_33
+-- Position: (-17.93, 14.49, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 371
+-- Name: Workspace.ImportedModel.Part_34
+-- Position: (-16.73, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 372
+-- Name: Workspace.ImportedModel.Part_35
+-- Position: (-17.28, 10.35, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 373
+-- Name: Workspace.ImportedModel.Part_36
+-- Position: (-14.80, 15.84, -0.08)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 374
+-- Name: Workspace.ImportedModel.Part_37
+-- Position: (-17.93, 17.62, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 375
+-- Name: Workspace.ImportedModel.Part_38
+-- Position: (-17.93, 10.55, 0.01)
+-- Rotation: (-78.63, -89.99, -90.01)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 376
+-- Name: Workspace.ImportedModel.Part_39
+-- Position: (-13.92, 0.50, -0.80)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 377
+-- Name: Workspace.ImportedModel.Part_40
+-- Position: (-10.00, 17.06, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 378
+-- Name: Workspace.ImportedModel.Part_41
+-- Position: (-17.93, 17.21, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 379
+-- Name: Workspace.ImportedModel.Part_42
+-- Position: (-17.93, 12.69, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 380
+-- Name: Workspace.ImportedModel.Part_43
+-- Position: (-17.93, 10.69, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 381
+-- Name: Workspace.ImportedModel.Part_44
+-- Position: (-11.43, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 382
+-- Name: Workspace.ImportedModel.Part_45
+-- Position: (-13.30, 20.14, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 383
+-- Name: Workspace.ImportedModel.Part_46
+-- Position: (-17.93, 15.17, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 384
+-- Name: Workspace.ImportedModel.Part_47
+-- Position: (-17.93, 15.37, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 385
+-- Name: Workspace.ImportedModel.Part_48
+-- Position: (-17.93, 16.17, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 386
+-- Name: Workspace.ImportedModel.Part_49
+-- Position: (-17.93, 16.58, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 387
+-- Name: Workspace.ImportedModel.Part_50
+-- Position: (-17.93, 16.86, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 388
+-- Name: Workspace.ImportedModel.Part_51
+-- Position: (-10.00, 14.55, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 389
+-- Name: Workspace.ImportedModel.Part_52
+-- Position: (-10.00, 15.64, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 390
+-- Name: Workspace.ImportedModel.Part_53
+-- Position: (-10.00, 13.93, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 391
+-- Name: Workspace.ImportedModel.Part_54
+-- Position: (-12.05, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 392
+-- Name: Workspace.ImportedModel.Part_55
+-- Position: (-17.93, 12.83, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 393
+-- Name: Workspace.ImportedModel.Part_56
+-- Position: (-13.96, 23.30, -0.36)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (1.00, 1.00, 1.00)
+-- Material: Plastic
+-- Color: 0.0509804, 0.411765, 0.67451
+-- Transparency: 0
+-- MeshId: rbxassetid://51226819
+-- TextureID: rbxassetid://72279740
+
+-- Part 394
+-- Name: Workspace.ImportedModel.Part_57
+-- Position: (-14.98, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 395
+-- Name: Workspace.ImportedModel.Part_58
+-- Position: (-15.40, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 396
+-- Name: Workspace.ImportedModel.Part_59
+-- Position: (-10.00, 13.30, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 397
+-- Name: Workspace.ImportedModel.Part_60
+-- Position: (-17.93, 15.74, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 398
+-- Name: Workspace.ImportedModel.Part_61
+-- Position: (-10.00, 13.67, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 399
+-- Name: Workspace.ImportedModel.Part_62
+-- Position: (-16.01, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 400
+-- Name: Workspace.ImportedModel.Part_63
+-- Position: (-10.80, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 401
+-- Name: Workspace.ImportedModel.Part_64
+-- Position: (-10.00, 10.75, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 402
+-- Name: Workspace.ImportedModel.Part_65
+-- Position: (-10.00, 14.14, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 403
+-- Name: Workspace.ImportedModel.Part_66
+-- Position: (-17.93, 17.00, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 404
+-- Name: Workspace.ImportedModel.Part_67
+-- Position: (-13.02, 19.58, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 405
+-- Name: Workspace.ImportedModel.Part_68
+-- Position: (-11.27, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 406
+-- Name: Workspace.ImportedModel.Part_69
+-- Position: (-14.28, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 407
+-- Name: Workspace.ImportedModel.Part_70
+-- Position: (-17.90, 10.39, 0.01)
+-- Rotation: (-42.32, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 408
+-- Name: Workspace.ImportedModel.Part_71
+-- Position: (-15.12, 19.58, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 409
+-- Name: Workspace.ImportedModel.Part_72
+-- Position: (-10.00, 17.47, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 410
+-- Name: Workspace.ImportedModel.Part_73
+-- Position: (-13.92, 0.50, 0.80)
+-- Rotation: (0.00, 180.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 411
+-- Name: Workspace.ImportedModel.Part_74
+-- Position: (-10.00, 12.67, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 412
+-- Name: Workspace.ImportedModel.Part_75
+-- Position: (-17.93, 11.83, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 413
+-- Name: Workspace.ImportedModel.Part_76
+-- Position: (-10.00, 11.89, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 414
+-- Name: Workspace.ImportedModel.Part_77
+-- Position: (-14.77, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 415
+-- Name: Workspace.ImportedModel.Part_78
+-- Position: (-17.93, 11.69, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 416
+-- Name: Workspace.ImportedModel.Part_79
+-- Position: (-10.00, 16.80, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 417
+-- Name: Workspace.ImportedModel.Part_80
+-- Position: (-13.94, 19.21, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 418
+-- Name: Workspace.ImportedModel.Part_81
+-- Position: (-17.93, 14.82, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 419
+-- Name: Workspace.ImportedModel.Part_82
+-- Position: (-17.93, 12.61, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 420
+-- Name: Workspace.ImportedModel.Part_83
+-- Position: (-17.93, 17.78, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 421
+-- Name: Workspace.ImportedModel.Part_84
+-- Position: (-10.00, 16.64, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 422
+-- Name: Workspace.ImportedModel.Part_85
+-- Position: (-10.00, 11.75, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 423
+-- Name: Workspace.ImportedModel.Part_86
+-- Position: (-15.40, 20.14, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 424
+-- Name: Workspace.ImportedModel.Part_87
+-- Position: (-14.56, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 425
+-- Name: Workspace.ImportedModel.Part_88
+-- Position: (-13.73, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 426
+-- Name: Workspace.ImportedModel.Part_89
+-- Position: (-12.88, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 427
+-- Name: Workspace.ImportedModel.Part_90
+-- Position: (-10.00, 14.71, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 428
+-- Name: Workspace.ImportedModel.Part_91
+-- Position: (-11.01, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 429
+-- Name: Workspace.ImportedModel.Part_92
+-- Position: (-15.50, 13.74, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 430
+-- Name: Workspace.ImportedModel.Part_93
+-- Position: (-17.93, 14.96, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 431
+-- Name: Workspace.ImportedModel.Part_94
+-- Position: (-11.64, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 432
+-- Name: Workspace.ImportedModel.Part_95
+-- Position: (-10.00, 13.10, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 433
+-- Name: Workspace.ImportedModel.Part_96
+-- Position: (-13.93, 4.07, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (8.14, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 434
+-- Name: Workspace.ImportedModel.Part_97
+-- Position: (-12.27, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 435
+-- Name: Workspace.ImportedModel.Part_98
+-- Position: (-10.00, 16.43, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 436
+-- Name: Workspace.ImportedModel.Part_99
+-- Position: (-15.32, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 437
+-- Name: Workspace.ImportedModel.Part_100
+-- Position: (-10.00, 11.45, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 438
+-- Name: Workspace.ImportedModel.Part_101
+-- Position: (-10.00, 17.68, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 439
+-- Name: Workspace.ImportedModel.Part_102
+-- Position: (-10.00, 12.10, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 440
+-- Name: Workspace.ImportedModel.Part_103
+-- Position: (-17.93, 15.96, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 441
+-- Name: Workspace.ImportedModel.Part_104
+-- Position: (-17.93, 10.84, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 442
+-- Name: Workspace.ImportedModel.Part_105
+-- Position: (-17.93, 13.87, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 443
+-- Name: Workspace.ImportedModel.Part_106
+-- Position: (-17.93, 13.24, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 444
+-- Name: Workspace.ImportedModel.Part_107
+-- Position: (-13.97, 14.28, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (7.60, 0.20, 7.60)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 445
+-- Name: Workspace.ImportedModel.Part_108
+-- Position: (-10.00, 10.90, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 446
+-- Name: Workspace.ImportedModel.Part_109
+-- Position: (-16.36, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 447
+-- Name: Workspace.ImportedModel.Part_110
+-- Position: (-10.00, 11.25, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 448
+-- Name: Workspace.ImportedModel.Part_111
+-- Position: (-12.70, 15.24, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 449
+-- Name: Workspace.ImportedModel.Part_112
+-- Position: (-10.00, 17.27, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 450
+-- Name: Workspace.ImportedModel.Part_113
+-- Position: (-13.30, 13.04, -0.08)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 451
+-- Name: Workspace.ImportedModel.Part_114
+-- Position: (-10.00, 15.43, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 452
+-- Name: Workspace.ImportedModel.Part_115
+-- Position: (-14.72, 0.50, 0.00)
+-- Rotation: (0.00, 90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 453
+-- Name: Workspace.ImportedModel.Part_116
+-- Position: (-12.74, 20.43, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 454
+-- Name: Workspace.ImportedModel.Part_117
+-- Position: (-13.93, 8.88, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (1.47, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.466667, 0.564706, 0.509804
+-- Transparency: 0
+
+-- Part 455
+-- Name: Workspace.ImportedModel.Part_118
+-- Position: (-17.93, 12.45, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 456
+-- Name: Workspace.ImportedModel.Part_119
+-- Position: (-13.52, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 457
+-- Name: Workspace.ImportedModel.Part_120
+-- Position: (-17.93, 17.41, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 458
+-- Name: Workspace.ImportedModel.Part_121
+-- Position: (-10.00, 12.51, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 459
+-- Name: Workspace.ImportedModel.Part_122
+-- Position: (-14.40, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 460
+-- Name: Workspace.ImportedModel.Part_123
+-- Position: (-17.93, 11.60, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 461
+-- Name: Workspace.ImportedModel.Part_124
+-- Position: (-10.00, 15.23, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 462
+-- Name: Workspace.ImportedModel.Part_125
+-- Position: (-12.06, 20.00, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.78)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 463
+-- Name: Workspace.ImportedModel.Part_126
+-- Position: (-10.00, 10.61, 0.04)
+-- Rotation: (-78.61, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 464
+-- Name: Workspace.ImportedModel.Part_127
+-- Position: (-13.05, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 465
+-- Name: Workspace.ImportedModel.Part_128
+-- Position: (-10.20, 10.42, 0.04)
+-- Rotation: (11.06, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 466
+-- Name: Workspace.ImportedModel.Part_129
+-- Position: (-10.39, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 467
+-- Name: Workspace.ImportedModel.Part_130
+-- Position: (-17.61, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 468
+-- Name: Workspace.ImportedModel.Part_131
+-- Position: (-15.60, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 469
+-- Name: Workspace.ImportedModel.Part_132
+-- Position: (-14.10, 14.44, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.00, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 470
+-- Name: Workspace.ImportedModel.Part_133
+-- Position: (-13.92, 18.05, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (8.03, 0.36, 0.36)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 471
+-- Name: Workspace.ImportedModel.Part_134
+-- Position: (-17.93, 14.08, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 472
+-- Name: Workspace.ImportedModel.Part_135
+-- Position: (-10.00, 15.02, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 473
+-- Name: Workspace.ImportedModel.Part_136
+-- Position: (-13.92, 0.90, 0.00)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 0.20, 0.60)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 474
+-- Name: Workspace.ImportedModel.Part_137
+-- Position: (-14.14, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 475
+-- Name: Workspace.ImportedModel.Part_138
+-- Position: (-17.93, 13.45, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 476
+-- Name: Workspace.ImportedModel.Part_139
+-- Position: (-10.00, 17.84, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 477
+-- Name: Workspace.ImportedModel.Part_140
+-- Position: (-10.00, 12.89, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 478
+-- Name: Workspace.ImportedModel.Part_141
+-- Position: (-10.00, 13.79, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 479
+-- Name: Workspace.ImportedModel.Part_142
+-- Position: (-13.93, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 480
+-- Name: Workspace.ImportedModel.Part_143
+-- Position: (-17.73, 10.36, 0.01)
+-- Rotation: (11.05, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 481
+-- Name: Workspace.ImportedModel.Part_144
+-- Position: (-13.12, 0.50, 0.00)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 482
+-- Name: Workspace.ImportedModel.Part_145
+-- Position: (-17.93, 15.58, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 483
+-- Name: Workspace.ImportedModel.Part_146
+-- Position: (-12.19, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 484
+-- Name: Workspace.ImportedModel.Part_147
+-- Position: (-17.93, 10.98, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 485
+-- Name: Workspace.ImportedModel.Part_148
+-- Position: (-10.00, 14.34, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 486
+-- Name: Workspace.ImportedModel.Part_149
+-- Position: (-10.00, 13.51, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 487
+-- Name: Workspace.ImportedModel.Part_150
+-- Position: (-15.84, 19.99, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.76)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 488
+-- Name: Workspace.ImportedModel.Part_151
+-- Position: (-12.45, 19.86, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 489
+-- Name: Workspace.ImportedModel.Part_152
+-- Position: (-10.00, 11.04, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 490
+-- Name: Workspace.ImportedModel.Part_153
+-- Position: (-14.84, 20.43, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 491
+-- Name: Workspace.ImportedModel.Part_154
+-- Position: (-17.40, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 492
+-- Name: Workspace.ImportedModel.Part_155
+-- Position: (-17.93, 12.04, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 493
+-- Name: Workspace.ImportedModel.Part_156
+-- Position: (-12.84, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 494
+-- Name: Workspace.ImportedModel.Part_157
+-- Position: (-11.15, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 495
+-- Name: Workspace.ImportedModel.Part_158
+-- Position: (-17.93, 14.28, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 496
+-- Name: Workspace.ImportedModel.Part_159
+-- Position: (-17.93, 16.74, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 497
+-- Name: Workspace.ImportedModel.Part_160
+-- Position: (-10.00, 12.75, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 498
+-- Name: Workspace.ImportedModel.Part_161
+-- Position: (-10.00, 15.88, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 499
+-- Name: Workspace.ImportedModel.Part_162
+-- Position: (-10.00, 15.80, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 500
+-- Name: Workspace.ImportedModel.Part_163
+-- Position: (-14.97, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 501
+-- Name: Workspace.ImportedModel.Part_164
+-- Position: (-15.81, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 502
+-- Name: Workspace.ImportedModel.Part_165
+-- Position: (-11.84, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 503
+-- Name: Workspace.ImportedModel.Part_166
+-- Position: (-17.93, 13.73, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 504
+-- Name: Workspace.ImportedModel.Part_167
+-- Position: (-10.00, 11.66, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 505
+-- Name: Workspace.ImportedModel.Part_1
+-- Position: (20.51, 16.23, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 506
+-- Name: Workspace.ImportedModel.Part_2
+-- Position: (17.15, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 507
+-- Name: Workspace.ImportedModel.Part_3
+-- Position: (20.51, 12.30, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 508
+-- Name: Workspace.ImportedModel.Part_4
+-- Position: (13.99, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 509
+-- Name: Workspace.ImportedModel.Part_5
+-- Position: (17.63, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 510
+-- Name: Workspace.ImportedModel.Part_6
+-- Position: (12.58, 13.61, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 511
+-- Name: Workspace.ImportedModel.Part_7
+-- Position: (16.58, 15.73, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (12.36, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 512
+-- Name: Workspace.ImportedModel.Part_8
+-- Position: (19.91, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 513
+-- Name: Workspace.ImportedModel.Part_9
+-- Position: (12.58, 11.19, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 514
+-- Name: Workspace.ImportedModel.Part_10
+-- Position: (12.58, 13.04, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 515
+-- Name: Workspace.ImportedModel.Part_11
+-- Position: (14.29, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 516
+-- Name: Workspace.ImportedModel.Part_12
+-- Position: (12.58, 16.37, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 517
+-- Name: Workspace.ImportedModel.Part_13
+-- Position: (16.41, 14.44, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (0.80, 0.20, 2.00)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 518
+-- Name: Workspace.ImportedModel.Part_14
+-- Position: (13.44, 10.35, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 519
+-- Name: Workspace.ImportedModel.Part_15
+-- Position: (20.51, 16.92, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 520
+-- Name: Workspace.ImportedModel.Part_16
+-- Position: (12.58, 14.65, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 521
+-- Name: Workspace.ImportedModel.Part_17
+-- Position: (15.33, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 522
+-- Name: Workspace.ImportedModel.Part_18
+-- Position: (15.96, 19.86, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 523
+-- Name: Workspace.ImportedModel.Part_19
+-- Position: (17.32, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 524
+-- Name: Workspace.ImportedModel.Part_20
+-- Position: (17.87, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 525
+-- Name: Workspace.ImportedModel.Part_21
+-- Position: (16.56, 20.00, -0.03)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (4.00, 0.29, 1.79)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 526
+-- Name: Workspace.ImportedModel.Part_22
+-- Position: (12.58, 12.24, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 527
+-- Name: Workspace.ImportedModel.Part_23
+-- Position: (16.45, 14.34, -0.02)
+-- Rotation: (-90.00, -90.00, 0.00)
+-- Size: (0.20, 5.60, 12.80)
+-- Material: Ice
+-- Color: 0.639216, 0.631373, 0.647059
+-- Transparency: 0
+
+-- Part 528
+-- Name: Workspace.ImportedModel.Part_24
+-- Position: (13.59, 10.35, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 529
+-- Name: Workspace.ImportedModel.Part_25
+-- Position: (18.08, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 530
+-- Name: Workspace.ImportedModel.Part_26
+-- Position: (12.58, 15.82, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 531
+-- Name: Workspace.ImportedModel.Part_27
+-- Position: (20.51, 14.88, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 532
+-- Name: Workspace.ImportedModel.Part_28
+-- Position: (20.51, 16.02, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 533
+-- Name: Workspace.ImportedModel.Part_29
+-- Position: (16.57, 20.78, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 534
+-- Name: Workspace.ImportedModel.Part_30
+-- Position: (12.58, 11.39, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 535
+-- Name: Workspace.ImportedModel.Part_31
+-- Position: (15.53, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 536
+-- Name: Workspace.ImportedModel.Part_32
+-- Position: (16.55, 22.44, 0.02)
+-- Rotation: (0.00, 0.00, -90.00)
+-- Size: (0.80, 1.40, 0.20)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+-- MeshId: rbxassetid://3270017
+-- TextureID: 
+
+-- Part 537
+-- Name: Workspace.ImportedModel.Part_33
+-- Position: (12.58, 14.49, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 538
+-- Name: Workspace.ImportedModel.Part_34
+-- Position: (13.78, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 539
+-- Name: Workspace.ImportedModel.Part_35
+-- Position: (13.23, 10.35, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 540
+-- Name: Workspace.ImportedModel.Part_36
+-- Position: (15.71, 15.84, -0.08)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 541
+-- Name: Workspace.ImportedModel.Part_37
+-- Position: (12.58, 17.62, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 542
+-- Name: Workspace.ImportedModel.Part_38
+-- Position: (12.58, 10.55, 0.01)
+-- Rotation: (-78.63, -89.99, -90.01)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 543
+-- Name: Workspace.ImportedModel.Part_39
+-- Position: (16.59, 0.50, -0.80)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 544
+-- Name: Workspace.ImportedModel.Part_40
+-- Position: (20.51, 17.06, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 545
+-- Name: Workspace.ImportedModel.Part_41
+-- Position: (12.58, 17.21, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 546
+-- Name: Workspace.ImportedModel.Part_42
+-- Position: (12.58, 12.69, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 547
+-- Name: Workspace.ImportedModel.Part_43
+-- Position: (12.58, 10.69, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 548
+-- Name: Workspace.ImportedModel.Part_44
+-- Position: (19.08, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 549
+-- Name: Workspace.ImportedModel.Part_45
+-- Position: (17.21, 20.14, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 550
+-- Name: Workspace.ImportedModel.Part_46
+-- Position: (12.58, 15.17, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 551
+-- Name: Workspace.ImportedModel.Part_47
+-- Position: (12.58, 15.37, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 552
+-- Name: Workspace.ImportedModel.Part_48
+-- Position: (12.58, 16.17, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 553
+-- Name: Workspace.ImportedModel.Part_49
+-- Position: (12.58, 16.58, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 554
+-- Name: Workspace.ImportedModel.Part_50
+-- Position: (12.58, 16.86, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 555
+-- Name: Workspace.ImportedModel.Part_51
+-- Position: (20.51, 14.55, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 556
+-- Name: Workspace.ImportedModel.Part_52
+-- Position: (20.51, 15.64, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 557
+-- Name: Workspace.ImportedModel.Part_53
+-- Position: (20.51, 13.93, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 558
+-- Name: Workspace.ImportedModel.Part_54
+-- Position: (18.46, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 559
+-- Name: Workspace.ImportedModel.Part_55
+-- Position: (12.58, 12.83, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 560
+-- Name: Workspace.ImportedModel.Part_56
+-- Position: (16.55, 23.30, -0.36)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (1.00, 1.00, 1.00)
+-- Material: Plastic
+-- Color: 0.0509804, 0.411765, 0.67451
+-- Transparency: 0
+-- MeshId: rbxassetid://51226819
+-- TextureID: rbxassetid://72279740
+
+-- Part 561
+-- Name: Workspace.ImportedModel.Part_57
+-- Position: (15.53, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 562
+-- Name: Workspace.ImportedModel.Part_58
+-- Position: (15.11, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 563
+-- Name: Workspace.ImportedModel.Part_59
+-- Position: (20.51, 13.30, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 564
+-- Name: Workspace.ImportedModel.Part_60
+-- Position: (12.58, 15.74, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 565
+-- Name: Workspace.ImportedModel.Part_61
+-- Position: (20.51, 13.67, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 566
+-- Name: Workspace.ImportedModel.Part_62
+-- Position: (14.50, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 567
+-- Name: Workspace.ImportedModel.Part_63
+-- Position: (19.71, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 568
+-- Name: Workspace.ImportedModel.Part_64
+-- Position: (20.51, 10.75, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 569
+-- Name: Workspace.ImportedModel.Part_65
+-- Position: (20.51, 14.14, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 570
+-- Name: Workspace.ImportedModel.Part_66
+-- Position: (12.58, 17.00, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 571
+-- Name: Workspace.ImportedModel.Part_67
+-- Position: (17.49, 19.58, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 572
+-- Name: Workspace.ImportedModel.Part_68
+-- Position: (19.24, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 573
+-- Name: Workspace.ImportedModel.Part_69
+-- Position: (16.23, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 574
+-- Name: Workspace.ImportedModel.Part_70
+-- Position: (12.61, 10.39, 0.01)
+-- Rotation: (-42.32, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 575
+-- Name: Workspace.ImportedModel.Part_71
+-- Position: (15.39, 19.58, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 576
+-- Name: Workspace.ImportedModel.Part_72
+-- Position: (20.51, 17.47, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 577
+-- Name: Workspace.ImportedModel.Part_73
+-- Position: (16.59, 0.50, 0.80)
+-- Rotation: (0.00, 180.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 578
+-- Name: Workspace.ImportedModel.Part_74
+-- Position: (20.51, 12.67, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 579
+-- Name: Workspace.ImportedModel.Part_75
+-- Position: (12.58, 11.83, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 580
+-- Name: Workspace.ImportedModel.Part_76
+-- Position: (20.51, 11.89, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 581
+-- Name: Workspace.ImportedModel.Part_77
+-- Position: (15.74, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 582
+-- Name: Workspace.ImportedModel.Part_78
+-- Position: (12.58, 11.69, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 583
+-- Name: Workspace.ImportedModel.Part_79
+-- Position: (20.51, 16.80, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 584
+-- Name: Workspace.ImportedModel.Part_80
+-- Position: (16.57, 19.21, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (3.97, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 585
+-- Name: Workspace.ImportedModel.Part_81
+-- Position: (12.58, 14.82, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 586
+-- Name: Workspace.ImportedModel.Part_82
+-- Position: (12.58, 12.61, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 587
+-- Name: Workspace.ImportedModel.Part_83
+-- Position: (12.58, 17.78, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 588
+-- Name: Workspace.ImportedModel.Part_84
+-- Position: (20.51, 16.64, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 589
+-- Name: Workspace.ImportedModel.Part_85
+-- Position: (20.51, 11.75, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 590
+-- Name: Workspace.ImportedModel.Part_86
+-- Position: (15.11, 20.14, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 591
+-- Name: Workspace.ImportedModel.Part_87
+-- Position: (15.95, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 592
+-- Name: Workspace.ImportedModel.Part_88
+-- Position: (16.78, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 593
+-- Name: Workspace.ImportedModel.Part_89
+-- Position: (17.63, 20.00, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 1.00)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 594
+-- Name: Workspace.ImportedModel.Part_90
+-- Position: (20.51, 14.71, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 595
+-- Name: Workspace.ImportedModel.Part_91
+-- Position: (19.50, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 596
+-- Name: Workspace.ImportedModel.Part_92
+-- Position: (15.01, 13.74, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.20, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 597
+-- Name: Workspace.ImportedModel.Part_93
+-- Position: (12.58, 14.96, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 598
+-- Name: Workspace.ImportedModel.Part_94
+-- Position: (18.87, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 599
+-- Name: Workspace.ImportedModel.Part_95
+-- Position: (20.51, 13.10, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 600
+-- Name: Workspace.ImportedModel.Part_96
+-- Position: (16.58, 4.07, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (8.14, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 601
+-- Name: Workspace.ImportedModel.Part_97
+-- Position: (18.24, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 602
+-- Name: Workspace.ImportedModel.Part_98
+-- Position: (20.51, 16.43, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 603
+-- Name: Workspace.ImportedModel.Part_99
+-- Position: (15.19, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 604
+-- Name: Workspace.ImportedModel.Part_100
+-- Position: (20.51, 11.45, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 605
+-- Name: Workspace.ImportedModel.Part_101
+-- Position: (20.51, 17.68, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 606
+-- Name: Workspace.ImportedModel.Part_102
+-- Position: (20.51, 12.10, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 607
+-- Name: Workspace.ImportedModel.Part_103
+-- Position: (12.58, 15.96, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 608
+-- Name: Workspace.ImportedModel.Part_104
+-- Position: (12.58, 10.84, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 609
+-- Name: Workspace.ImportedModel.Part_105
+-- Position: (12.58, 13.87, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 610
+-- Name: Workspace.ImportedModel.Part_106
+-- Position: (12.58, 13.24, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 611
+-- Name: Workspace.ImportedModel.Part_107
+-- Position: (16.54, 14.28, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (7.60, 0.20, 7.60)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 612
+-- Name: Workspace.ImportedModel.Part_108
+-- Position: (20.51, 10.90, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 613
+-- Name: Workspace.ImportedModel.Part_109
+-- Position: (14.15, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 614
+-- Name: Workspace.ImportedModel.Part_110
+-- Position: (20.51, 11.25, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 615
+-- Name: Workspace.ImportedModel.Part_111
+-- Position: (17.81, 15.24, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 616
+-- Name: Workspace.ImportedModel.Part_112
+-- Position: (20.51, 17.27, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 617
+-- Name: Workspace.ImportedModel.Part_113
+-- Position: (17.21, 13.04, -0.08)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (2.40, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 618
+-- Name: Workspace.ImportedModel.Part_114
+-- Position: (20.51, 15.43, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 619
+-- Name: Workspace.ImportedModel.Part_115
+-- Position: (15.79, 0.50, 0.00)
+-- Rotation: (0.00, 90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 620
+-- Name: Workspace.ImportedModel.Part_116
+-- Position: (17.77, 20.43, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 621
+-- Name: Workspace.ImportedModel.Part_117
+-- Position: (16.58, 8.88, 0.02)
+-- Rotation: (0.00, 90.00, -90.00)
+-- Size: (1.47, 0.20, 0.36)
+-- Material: Plastic
+-- Color: 0.466667, 0.564706, 0.509804
+-- Transparency: 0
+
+-- Part 622
+-- Name: Workspace.ImportedModel.Part_118
+-- Position: (12.58, 12.45, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 623
+-- Name: Workspace.ImportedModel.Part_119
+-- Position: (16.99, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 624
+-- Name: Workspace.ImportedModel.Part_120
+-- Position: (12.58, 17.41, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 625
+-- Name: Workspace.ImportedModel.Part_121
+-- Position: (20.51, 12.51, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 626
+-- Name: Workspace.ImportedModel.Part_122
+-- Position: (16.11, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 627
+-- Name: Workspace.ImportedModel.Part_123
+-- Position: (12.58, 11.60, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 628
+-- Name: Workspace.ImportedModel.Part_124
+-- Position: (20.51, 15.23, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 629
+-- Name: Workspace.ImportedModel.Part_125
+-- Position: (18.45, 20.00, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.78)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 630
+-- Name: Workspace.ImportedModel.Part_126
+-- Position: (20.51, 10.61, 0.04)
+-- Rotation: (-78.61, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 631
+-- Name: Workspace.ImportedModel.Part_127
+-- Position: (17.46, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 632
+-- Name: Workspace.ImportedModel.Part_128
+-- Position: (20.31, 10.42, 0.04)
+-- Rotation: (11.06, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 633
+-- Name: Workspace.ImportedModel.Part_129
+-- Position: (20.12, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 634
+-- Name: Workspace.ImportedModel.Part_130
+-- Position: (12.90, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 635
+-- Name: Workspace.ImportedModel.Part_131
+-- Position: (14.91, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 636
+-- Name: Workspace.ImportedModel.Part_132
+-- Position: (16.41, 14.44, -0.08)
+-- Rotation: (0.00, -90.00, 90.00)
+-- Size: (2.00, 0.20, 0.80)
+-- Material: Ice
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 637
+-- Name: Workspace.ImportedModel.Part_133
+-- Position: (16.59, 18.05, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (8.03, 0.36, 0.36)
+-- Material: Ice
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 638
+-- Name: Workspace.ImportedModel.Part_134
+-- Position: (12.58, 14.08, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 639
+-- Name: Workspace.ImportedModel.Part_135
+-- Position: (20.51, 15.02, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 640
+-- Name: Workspace.ImportedModel.Part_136
+-- Position: (16.59, 0.90, 0.00)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 0.20, 0.60)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 641
+-- Name: Workspace.ImportedModel.Part_137
+-- Position: (16.37, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 642
+-- Name: Workspace.ImportedModel.Part_138
+-- Position: (12.58, 13.45, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 643
+-- Name: Workspace.ImportedModel.Part_139
+-- Position: (20.51, 17.84, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 644
+-- Name: Workspace.ImportedModel.Part_140
+-- Position: (20.51, 12.89, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 645
+-- Name: Workspace.ImportedModel.Part_141
+-- Position: (20.51, 13.79, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 646
+-- Name: Workspace.ImportedModel.Part_142
+-- Position: (16.58, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 647
+-- Name: Workspace.ImportedModel.Part_143
+-- Position: (12.78, 10.36, 0.01)
+-- Rotation: (11.05, -90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 648
+-- Name: Workspace.ImportedModel.Part_144
+-- Position: (17.39, 0.50, 0.00)
+-- Rotation: (0.00, -90.00, 0.00)
+-- Size: (0.60, 1.00, 1.00)
+-- Material: Marble
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 649
+-- Name: Workspace.ImportedModel.Part_145
+-- Position: (12.58, 15.58, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 650
+-- Name: Workspace.ImportedModel.Part_146
+-- Position: (18.32, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 651
+-- Name: Workspace.ImportedModel.Part_147
+-- Position: (12.58, 10.98, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 652
+-- Name: Workspace.ImportedModel.Part_148
+-- Position: (20.51, 14.34, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 653
+-- Name: Workspace.ImportedModel.Part_149
+-- Position: (20.51, 13.51, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.929412, 0.909804, 0.909804
+-- Transparency: 0
+
+-- Part 654
+-- Name: Workspace.ImportedModel.Part_150
+-- Position: (14.67, 19.99, -0.10)
+-- Rotation: (90.00, 180.00, 0.00)
+-- Size: (0.20, 0.20, 1.76)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 655
+-- Name: Workspace.ImportedModel.Part_151
+-- Position: (18.06, 19.86, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.20, 0.20, 0.60)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 656
+-- Name: Workspace.ImportedModel.Part_152
+-- Position: (20.51, 11.04, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 657
+-- Name: Workspace.ImportedModel.Part_153
+-- Position: (15.67, 20.43, -0.11)
+-- Rotation: (-45.00, 90.00, -90.00)
+-- Size: (0.60, 0.20, 0.20)
+-- Material: Plastic
+-- Color: 0.87451, 0.87451, 0.866667
+-- Transparency: 0
+
+-- Part 658
+-- Name: Workspace.ImportedModel.Part_154
+-- Position: (13.11, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 659
+-- Name: Workspace.ImportedModel.Part_155
+-- Position: (12.58, 12.04, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 660
+-- Name: Workspace.ImportedModel.Part_156
+-- Position: (17.67, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 661
+-- Name: Workspace.ImportedModel.Part_157
+-- Position: (19.36, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 662
+-- Name: Workspace.ImportedModel.Part_158
+-- Position: (12.58, 14.28, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 663
+-- Name: Workspace.ImportedModel.Part_159
+-- Position: (12.58, 16.74, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 664
+-- Name: Workspace.ImportedModel.Part_160
+-- Position: (20.51, 12.75, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 665
+-- Name: Workspace.ImportedModel.Part_161
+-- Position: (20.51, 15.88, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 666
+-- Name: Workspace.ImportedModel.Part_162
+-- Position: (20.51, 15.80, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 667
+-- Name: Workspace.ImportedModel.Part_163
+-- Position: (15.54, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 668
+-- Name: Workspace.ImportedModel.Part_164
+-- Position: (14.70, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 669
+-- Name: Workspace.ImportedModel.Part_165
+-- Position: (18.67, 10.36, 0.02)
+-- Rotation: (-0.03, 90.00, -90.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 670
+-- Name: Workspace.ImportedModel.Part_166
+-- Position: (12.58, 13.73, 0.01)
+-- Rotation: (-90.00, 180.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 0.0666667, 0.0666667, 0.0666667
+-- Transparency: 0
+
+-- Part 671
+-- Name: Workspace.ImportedModel.Part_167
+-- Position: (20.51, 11.66, 0.04)
+-- Rotation: (-90.00, 0.00, 0.00)
+-- Size: (0.36, 0.36, 0.20)
+-- Material: Plastic
+-- Color: 1, 0, 0
+-- Transparency: 0
+
+-- Part 672
+-- Name: Workspace.021.Head
+-- Position: (0.00, 18.39, 17.92)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (8.17, 4.09, 4.09)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+-- MeshId: 
+-- TextureID: 
+-- Decal.Front = rbxasset://textures/face.png
+
+-- Part 673
+-- Name: Workspace.021.Torso
+-- Position: (0.00, 12.26, 17.92)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (8.17, 8.17, 4.09)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+-- Decal.Front = rbxassetid://14291226854
+
+-- Part 674
+-- Name: Workspace.021.Left Arm
+-- Position: (-6.13, 12.26, 17.92)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (4.09, 8.17, 4.09)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+
+-- Part 675
+-- Name: Workspace.021.Right Arm
+-- Position: (6.13, 12.26, 17.92)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (4.09, 8.17, 4.09)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+
+-- Part 676
+-- Name: Workspace.021.Left Leg
+-- Position: (-2.04, 4.09, 17.92)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (4.09, 8.17, 4.09)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+
+-- Part 677
+-- Name: Workspace.021.Right Leg
+-- Position: (2.04, 4.09, 17.92)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (4.09, 8.17, 4.09)
+-- Material: Plastic
+-- Color: 0.972549, 0.972549, 0.972549
+-- Transparency: 0
+
+-- Part 678
+-- Name: Workspace.021.HumanoidRootPart
+-- Position: (0.00, 12.26, 17.92)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (8.17, 8.17, 4.09)
+-- Material: Plastic
+-- Color: 0.639216, 0.635294, 0.647059
+-- Transparency: 1
+
+-- Part 679
+-- Name: Workspace.021.Accessory (Dashie).Handle
+-- Position: (0.46, 19.05, 17.74)
+-- Rotation: (0.00, 0.00, 0.00)
+-- Size: (4.09, 4.09, 4.09)
+-- Material: Plastic
+-- Color: 0.639216, 0.635294, 0.647059
+-- Transparency: 0
+-- MeshId: rbxassetid://119147112971507
+-- TextureID: rbxassetid://92108514133190
+]]
+
+local function BuildAndVerifyMap(data)
+    print("مرحله ۳: ساخت آنی پارت‌ها...")
+    local partsToBuild = {}
+    
+    local cleanData = data:gsub("Part %d+:", "|||")
+    for partBlock in cleanData:gmatch("([^|]+)") do
+        local x, y, z = partBlock:match("Position:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+        if x and y and z then
+            local rx, ry, rz = partBlock:match("Rotation:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+            local sx, sy, sz = partBlock:match("Size:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+            local shape = partBlock:match("Shape:%s*([%a%d]+)")
+            local r, g, b = partBlock:match("Color:%s*([^,]+),%s*([^,]+),%s*([^%s\r\n]+)")
+            local mat = partBlock:match("Material:%s*([%a%d]+)")
+            local trans = partBlock:match("Transparency:%s*([%d%.]+)")
+            local decalFace, decalId = partBlock:match("Decal%.(%a+)%s*=%s*(%d+)")
+            
+            local meshType = partBlock:match("MeshType:%s*(%a+)")
+            local meshId = partBlock:match("MeshId:%s*(%S+)") or partBlock:match("Mesh:%s*(%S+)")
+            local textureId = partBlock:match("TextureId:%s*(%S+)") or partBlock:match("Texture:%s*(%S+)")
+            
+            local msStr = partBlock:match("MeshScale:%s*([^\n\r]+)")
+            local msX, msY, msZ = 1, 1, 1
+            if msStr then
+                local ex, ey, ez = msStr:match("([%d%.]+)%s*,%s*([%d%.]+)%s*,%s*([%d%.]+)")
+                if ex and ey and ez then msX, msY, msZ = ex, ey, ez end
+            end
+            
+            local hasLight = partBlock:match("Light:%s*[Tt]rue") and true or false
+            local hasFire = partBlock:match("Fire:%s*[Tt]rue") and true or false
+            
+            local f3xShape = "Normal"
+            if partBlock:match("SpawnPoint:%s*[Tt]rue") then f3xShape = "Spawn"
+            elseif shape == "Cylinder" then f3xShape = "Cylinder"
+            elseif shape == "Ball" or shape == "Sphere" then f3xShape = "Ball"
+            elseif shape == "Wedge" then f3xShape = "Wedge" end
+            
+            local pColor = Color3.new(1, 1, 1)
+            if r and g and b then
+                local rn, gn, bn = safeNum(r), safeNum(g), safeNum(b)
+                if rn > 1 or gn > 1 or bn > 1 then pColor = Color3.fromRGB(rn, gn, bn)
+                else pColor = Color3.new(rn, gn, bn) end
+            end
+            
+            table.insert(partsToBuild, {
+                pos = Vector3.new(safeNum(x), safeNum(y), safeNum(z)),
+                rot = Vector3.new(safeNum(rx), safeNum(ry), safeNum(rz)),
+                shape = f3xShape, size = Vector3.new(safeNum(sx,1), safeNum(sy,1), safeNum(sz,1)),
+                color = pColor, material = mat or "Plastic", transparency = safeNum(trans),
+                decalFace = decalFace, decalId = decalId, 
+                meshType = meshType, meshId = meshId, textureId = textureId, 
+                meshScale = Vector3.new(safeNum(msX, 1), safeNum(msY, 1), safeNum(msZ, 1)),
+                hasLight = hasLight, hasFire = hasFire, collision = not (partBlock:match("CanCollide:%s*[Ff]alse"))
+            })
+        end
+    end
+    
+    local totalParts = #partsToBuild
+    if totalParts == 0 then warn("خطا: پارتی یافت نشد!") return end
+
+    local batches = {
+        resize = {}, color = {}, material = {}, anchor = {}, collision = {},
+        meshCreate = {}, meshSync = {}, decalCreate = {}, decalSync = {},
+        lightCreate = {}, lightSync = {}, decorationCreate = {}
+    }
+    
+    local completed = 0
+
+    for _, pData in ipairs(partsToBuild) do
+        task.spawn(function()
+            local success, p = pcall(function()
+                local baseCFrame = CFrame.new(pData.pos) * CFrame.fromOrientation(math.rad(pData.rot.X), math.rad(pData.rot.Y), math.rad(pData.rot.Z))
+                
+                if pData.meshType == "Cylinder" then
+                    baseCFrame = baseCFrame * CFrame.Angles(0, 0, math.rad(90))
+                    pData.size = Vector3.new(pData.size.Y, pData.size.X, pData.size.Z)
+                    pData.meshScale = Vector3.new(pData.meshScale.Y, pData.meshScale.X, pData.meshScale.Z)
+                end
+                
+                return remote:InvokeServer("CreatePart", pData.shape, baseCFrame, workspace)
+            end)
+            
+            if success and p and typeof(p) == "Instance" then
+                table.insert(batches.resize, {Part = p, CFrame = p.CFrame, Size = pData.size})
+                table.insert(batches.color, {Part = p, Color = pData.color})
+                table.insert(batches.anchor, {Part = p, Anchored = true})
+                table.insert(batches.collision, {Part = p, CanCollide = pData.collision})
+                
+                local matSuccess, matEnum = pcall(function() return Enum.Material[pData.material:gsub("%s+", "")] end)
+                table.insert(batches.material, {Part = p, Material = matSuccess and matEnum or Enum.Material.Plastic, Transparency = pData.transparency})
+                
+                if pData.hasLight or LIGHT_ALL_PARTS then
+                    local targetRange = pData.hasLight and 60 or tonumber(GLOBAL_LIGHT_RANGE) or 15
+                    local targetBright = pData.hasLight and 3 or tonumber(GLOBAL_LIGHT_BRIGHTNESS) or 3
+                    
+                    table.insert(batches.lightCreate, {Part = p, LightType = "PointLight"})
+                    table.insert(batches.lightSync, {
+                        Part = p, LightType = "PointLight", Range = targetRange, 
+                        Brightness = targetBright, Color = Color3.new(1, 1, 1), Shadows = false
+                    })
+                end
+                
+                if pData.hasFire then
+                    table.insert(batches.decorationCreate, {Part = p, DecorationType = "Fire"})
+                end
+                
+                if pData.meshId or pData.meshType then
+                    table.insert(batches.meshCreate, {Part = p})
+                    local mTypeEnum = Enum.MeshType.FileMesh
+                    if pData.meshType then
+                        local meshTypeMap = {
+                            File = "FileMesh", FileMesh = "FileMesh", Block = "Brick", Brick = "Brick",
+                            Head = "Head", Sphere = "Sphere", Wedge = "Wedge", Cylinder = "Cylinder"
+                        }
+                        local mappedType = meshTypeMap[pData.meshType] or pData.meshType
+                        local typeSuccess, typeEnum = pcall(function() return Enum.MeshType[mappedType] end)
+                        if typeSuccess and typeEnum then mTypeEnum = typeEnum end
+                    end
+                    
+                    local mId, tId = "", ""
+                    if pData.meshId then local x = pData.meshId:match("%d+") if x then mId = "rbxassetid://"..x end end
+                    if pData.textureId then local x = pData.textureId:match("%d+") if x then tId = "rbxassetid://"..x end end
+                    
+                    table.insert(batches.meshSync, {
+                        Part = p, MeshType = mTypeEnum, MeshId = mId, 
+                        TextureId = tId, Scale = pData.meshScale, Offset = Vector3.new(0, 0, 0)
+                    })
+                end
+                
+                if pData.decalFace and pData.decalId and pData.decalId:match("%d+") then
+                    local formattedFace = pData.decalFace:sub(1,1):upper() .. pData.decalFace:sub(2):lower()
+                    local faceSuccess, faceEnum = pcall(function() return Enum.NormalId[formattedFace] end)
+                    if faceSuccess and faceEnum then
+                        table.insert(batches.decalCreate, {Part = p, Face = faceEnum, TextureType = "Decal"})
+                        table.insert(batches.decalSync, {Part = p, Face = faceEnum, TextureType = "Decal", Texture = "rbxassetid://"..pData.decalId:match("%d+")})
+                    end
+                end
+            end
+            completed = completed + 1
+        end)
+    end
+    
+    while completed < totalParts do RunService.Heartbeat:Wait() end
+    print("پایه‌ها ایجاد شدند! تزریق استایل‌ها...")
+    
+    FireMassiveSync("SyncResize", batches.resize)
+    FireMassiveSync("SyncColor", batches.color)
+    FireMassiveSync("SyncMaterial", batches.material)
+    FireMassiveSync("SyncAnchor", batches.anchor)
+    FireMassiveSync("SyncCollision", batches.collision)
+    
+    if #batches.lightCreate > 0 then 
+        ActiveSyncs = ActiveSyncs + 1
+        task.spawn(function()
+            pcall(function() remote:InvokeServer("CreateLights", batches.lightCreate) end)
+            pcall(function() remote:InvokeServer("SyncLighting", batches.lightSync) end)
+            ActiveSyncs = ActiveSyncs - 1
+        end)
+    end
+    
+    if #batches.decorationCreate > 0 then
+        FireMassiveSync("CreateDecorations", batches.decorationCreate)
+    end
+    
+    if #batches.meshCreate > 0 then 
+        ActiveSyncs = ActiveSyncs + 1
+        task.spawn(function()
+            pcall(function() remote:InvokeServer("CreateMeshes", batches.meshCreate) end)
+            pcall(function() remote:InvokeServer("SyncMesh", batches.meshSync) end)
+            ActiveSyncs = ActiveSyncs - 1
+        end)
+    end
+
+    if #batches.decalCreate > 0 then 
+        ActiveSyncs = ActiveSyncs + 1
+        task.spawn(function()
+            pcall(function() remote:InvokeServer("CreateTextures", batches.decalCreate) end)
+            pcall(function() remote:InvokeServer("SyncTexture", batches.decalSync) end)
+            ActiveSyncs = ActiveSyncs - 1
+        end)
+    end
+
+    while ActiveSyncs > 0 do RunService.Heartbeat:Wait() end
+    print("تزریق اطلاعات با موفقیت در سرور ثبت شد!")
+end
+
+local function RemoveAllPlayers()
+    print("مرحله ۱: پاکسازی پلیرها...")
+    local playerParts = {}
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= Player and p.Character then
+            for _, child in ipairs(p.Character:GetDescendants()) do
+                if child:IsA("BasePart") then table.insert(playerParts, child) end
+            end
+        end
+    end
+    FireMassiveSync("SetLocked", playerParts, false)
+    FireMassiveSync("Remove", playerParts)
+end
+
+local function FastClearMap()
+    print("مرحله ۲: پاکسازی مپ...")
+    local mapParts = {}
+    for _, v in ipairs(workspace:GetDescendants()) do
+        if (v:IsA("BasePart") or v:IsA("UnionOperation")) and v.Name ~= "Terrain" then
+            if not (Player.Character and v:IsDescendantOf(Player.Character)) then
+                table.insert(mapParts, v)
+            end
+        end
+    end
+    FireMassiveSync("SetLocked", mapParts, false)
+    FireMassiveSync("Remove", mapParts)
+end
+
+task.spawn(function()
+    SetFreeze(true)             
+    RemoveAllPlayers()        
+    FastClearMap()
+    while ActiveSyncs > 0 do RunService.Heartbeat:Wait() end
+    BuildAndVerifyMap(RawData)
+    SetFreeze(false)
+    
+    local p, p2 = game.Players.LocalPlayer.Character, {}
+    for _, v in pairs(workspace:GetDescendants()) do 
+        if v:IsA("SpawnLocation") then table.insert(p2, v) end 
+    end
+    if p then
+        p:PivotTo(#p2 > 0 and p2[math.random(#p2)].CFrame + Vector3.new(0, 3, 0) or CFrame.new(0, 5, 0))
+    end
+    print("عملیات با نهایت سرعت و بدون هیچ پیامی به پایان رسید! 🚀")
+end)
