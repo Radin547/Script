@@ -52,15 +52,6 @@ local RawData = [[
 -- Transparency: 0
 -- Texture.Top = rbxassetid://6372755229
 
--- Part 2
--- Name: Workspace.Terrain
--- Position: (0.00, 0.00, 0.00)
--- Rotation: (0.00, 0.00, 0.00)
--- Size: (2044.00, 252.00, 2044.00)
--- Material: Plastic
--- Color: 0.639216, 0.635294, 0.647059
--- Transparency: 0
-
 -- Part 3
 -- Name: Workspace.SpawnLocation
 -- Position: (0.00, 0.50, 0.00)
