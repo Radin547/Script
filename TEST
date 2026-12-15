@@ -1,0 +1,81 @@
+local Players = game:GetService("Players")
+
+local RawPartsData = {
+	-- خروجی پارت‌ها را اینجا قرار بده
+}
+
+local function findSyncEndpoint(): RemoteFunction?
+	local player = Players.LocalPlayer
+	local roots = {
+		player and player:FindFirstChildOfClass("Backpack"),
+		player and player.Character,
+		game:GetService("ReplicatedStorage"),
+		workspace,
+	}
+
+	for _, root in ipairs(roots) do
+		if root then
+			for _, obj in ipairs(root:GetDescendants()) do
+				if obj:IsA("RemoteFunction") and obj.Name == "ServerEndpoint" then
+					return obj
+				end
+			end
+		end
+	end
+
+	return nil
+end
+
+local function loadServerSide(endpoint: RemoteFunction, list: { any }, parentObj: Instance)
+	local count = #list
+	if count == 0 then
+		return
+	end
+
+	local moveBatch = table.create(count)
+	local resizeBatch = table.create(count)
+	local colorBatch = table.create(count)
+	local matBatch = table.create(count)
+	local anchorBatch = table.create(count)
+	local collideBatch = table.create(count)
+
+	for i = 1, count do
+		local d = list[i]
+		local cf = d.CF and CFrame.new(table.unpack(d.CF)) or CFrame.identity
+		local size = d.Size and Vector3.new(d.Size[1], d.Size[2], d.Size[3]) or Vector3.new(4, 1, 2)
+		local color = d.Color and Color3.new(d.Color[1], d.Color[2], d.Color[3]) or Color3.fromRGB(163, 162, 165)
+		local mat = (d.Material and Enum.Material[d.Material]) or Enum.Material.SmoothPlastic
+
+		local ok, part = pcall(function()
+			return endpoint:InvokeServer("CreatePart", "Normal", cf, parentObj)
+		end)
+
+		if ok and typeof(part) == "Instance" and part:IsA("BasePart") then
+			table.insert(moveBatch, { Part = part, CFrame = cf })
+			table.insert(resizeBatch, { Part = part, Size = size, CFrame = cf })
+			table.insert(colorBatch, { Part = part, Color = color, UnionColoring = false })
+			table.insert(matBatch, { Part = part, Material = mat, Transparency = d.Transparency or 0 })
+			table.insert(anchorBatch, { Part = part, Anchored = if d.Anchored ~= nil then d.Anchored else true })
+			table.insert(collideBatch, { Part = part, CanCollide = if d.CanCollide ~= nil then d.CanCollide else true })
+		end
+	end
+
+	if #moveBatch > 0 then
+		pcall(function() endpoint:InvokeServer("SyncMove", moveBatch) end)
+		pcall(function() endpoint:InvokeServer("SyncResize", resizeBatch) end)
+		pcall(function() endpoint:InvokeServer("SyncColor", colorBatch) end)
+		pcall(function() endpoint:InvokeServer("SyncMaterial", matBatch) end)
+		pcall(function() endpoint:InvokeServer("SyncAnchor", anchorBatch) end)
+		pcall(function() endpoint:InvokeServer("SyncCollision", collideBatch) end)
+	end
+end
+
+task.spawn(function()
+	local endpoint = findSyncEndpoint()
+	if not endpoint then
+		warn("SyncAPI ServerEndpoint پیدا نشد")
+		return
+	end
+
+	loadServerSide(endpoint, RawPartsData, workspace)
+end)
