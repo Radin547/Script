@@ -1,7 +1,6801 @@
 local Players = game:GetService("Players")
 
 local RawPartsData = {
-	-- خروجی پارت‌ها را اینجا قرار بده
+
+Part 1:
+ Name: Baseplate
+ Position: (0.00, -8.00, 0.00)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (2048.00, 16.00, 2048.00)
+ Color: 0.356863, 0.356863, 0.356863
+ Material: Plastic
+ Transparency: 0.00
+ Texture.Top = rbxassetid://6372755229
+
+Part 3:
+ Name: SpawnLocation
+ Position: (0.00, 0.50, 0.00)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (12.00, 1.00, 12.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Top = rbxasset://textures/SpawnLocation.png
+
+Part 4:
+ Name: Part_1
+ Position: (-9.97, 16.23, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 5:
+ Name: Part_2
+ Position: (-13.33, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 6:
+ Name: Part_3
+ Position: (-9.97, 12.30, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 7:
+ Name: Part_4
+ Position: (-16.49, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 8:
+ Name: Part_5
+ Position: (-12.85, 20.00, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 9:
+ Name: Part_6
+ Position: (-17.90, 13.61, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 10:
+ Name: Part_7
+ Position: (-13.90, 15.73, 9.17)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (12.36, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 11:
+ Name: Part_8
+ Position: (-10.57, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 12:
+ Name: Part_9
+ Position: (-17.90, 11.19, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 13:
+ Name: Part_10
+ Position: (-17.90, 13.04, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 14:
+ Name: Part_11
+ Position: (-16.19, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 15:
+ Name: Part_12
+ Position: (-17.90, 16.37, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 16:
+ Name: Part_13
+ Position: (-14.07, 14.44, 9.07)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (0.80, 0.20, 2.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 17:
+ Name: Part_14
+ Position: (-17.04, 10.35, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 18:
+ Name: Part_15
+ Position: (-9.97, 16.92, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 19:
+ Name: Part_16
+ Position: (-17.90, 14.65, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 20:
+ Name: Part_17
+ Position: (-15.15, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 21:
+ Name: Part_18
+ Position: (-14.52, 19.86, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 22:
+ Name: Part_19
+ Position: (-13.16, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 23:
+ Name: Part_20
+ Position: (-12.61, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 24:
+ Name: Part_21
+ Position: (-13.92, 20.00, 9.12)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (4.00, 0.29, 1.79)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 25:
+ Name: Part_22
+ Position: (-17.90, 12.24, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 26:
+ Name: Part_23
+ Position: (-14.03, 14.34, 9.13)
+ Rotation: (-90.00, -90.00, 0.00)
+ Shape: Cylinder
+ Size: (0.20, 5.60, 12.80)
+ Color: 0.639216, 0.631373, 0.647059
+ Material: Ice
+ Transparency: 0.00
+
+Part 27:
+ Name: Part_24
+ Position: (-16.89, 10.35, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 28:
+ Name: Part_25
+ Position: (-12.40, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 29:
+ Name: Part_26
+ Position: (-17.90, 15.82, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 30:
+ Name: Part_27
+ Position: (-9.97, 14.88, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 31:
+ Name: Part_28
+ Position: (-9.97, 16.02, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 32:
+ Name: Part_29
+ Position: (-13.91, 20.78, 9.05)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 33:
+ Name: Part_30
+ Position: (-17.90, 11.39, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 34:
+ Name: Part_31
+ Position: (-14.95, 20.00, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 35:
+ Name: Part_32
+ Position: (-13.93, 22.44, 9.17)
+ Rotation: (0.00, 0.00, -90.00)
+ Shape: Block
+ Size: (0.80, 1.40, 0.20)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://3270017
+
+Part 36:
+ Name: Part_33
+ Position: (-17.90, 14.49, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 37:
+ Name: Part_34
+ Position: (-16.70, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 38:
+ Name: Part_35
+ Position: (-17.25, 10.35, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 39:
+ Name: Part_36
+ Position: (-14.77, 15.84, 9.07)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 40:
+ Name: Part_37
+ Position: (-17.90, 17.62, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 41:
+ Name: Part_38
+ Position: (-17.90, 10.55, 9.16)
+ Rotation: (-78.63, -89.99, -90.01)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 42:
+ Name: Part_39
+ Position: (-13.89, 0.50, 8.35)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 43:
+ Name: Part_40
+ Position: (-9.97, 17.06, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 44:
+ Name: Part_41
+ Position: (-17.90, 17.21, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 45:
+ Name: Part_42
+ Position: (-17.90, 12.69, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 46:
+ Name: Part_43
+ Position: (-17.90, 10.69, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 47:
+ Name: Part_44
+ Position: (-11.40, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 48:
+ Name: Part_45
+ Position: (-13.27, 20.14, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 49:
+ Name: Part_46
+ Position: (-17.90, 15.17, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 50:
+ Name: Part_47
+ Position: (-17.90, 15.37, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 51:
+ Name: Part_48
+ Position: (-17.90, 16.17, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 52:
+ Name: Part_49
+ Position: (-17.90, 16.58, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 53:
+ Name: Part_50
+ Position: (-17.90, 16.86, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 54:
+ Name: Part_51
+ Position: (-9.97, 14.55, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 55:
+ Name: Part_52
+ Position: (-9.97, 15.64, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 56:
+ Name: Part_53
+ Position: (-9.97, 13.93, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 57:
+ Name: Part_54
+ Position: (-12.02, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 58:
+ Name: Part_55
+ Position: (-17.90, 12.83, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 59:
+ Name: Part_56
+ Position: (-13.93, 23.30, 8.79)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.00, 1.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://51226819
+
+Part 60:
+ Name: Part_57
+ Position: (-14.95, 20.00, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 61:
+ Name: Part_58
+ Position: (-15.37, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 62:
+ Name: Part_59
+ Position: (-9.97, 13.30, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 63:
+ Name: Part_60
+ Position: (-17.90, 15.74, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 64:
+ Name: Part_61
+ Position: (-9.97, 13.67, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 65:
+ Name: Part_62
+ Position: (-15.98, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 66:
+ Name: Part_63
+ Position: (-10.77, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 67:
+ Name: Part_64
+ Position: (-9.97, 10.75, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 68:
+ Name: Part_65
+ Position: (-9.97, 14.14, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 69:
+ Name: Part_66
+ Position: (-17.90, 17.00, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 70:
+ Name: Part_67
+ Position: (-12.99, 19.58, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 71:
+ Name: Part_68
+ Position: (-11.24, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 72:
+ Name: Part_69
+ Position: (-14.25, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 73:
+ Name: Part_70
+ Position: (-17.87, 10.39, 9.16)
+ Rotation: (-42.32, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 74:
+ Name: Part_71
+ Position: (-15.09, 19.58, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 75:
+ Name: Part_72
+ Position: (-9.97, 17.47, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 76:
+ Name: Part_73
+ Position: (-13.89, 0.50, 9.95)
+ Rotation: (0.00, 180.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 77:
+ Name: Part_74
+ Position: (-9.97, 12.67, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 78:
+ Name: Part_75
+ Position: (-17.90, 11.83, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 79:
+ Name: Part_76
+ Position: (-9.97, 11.89, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 80:
+ Name: Part_77
+ Position: (-14.74, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 81:
+ Name: Part_78
+ Position: (-17.90, 11.69, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 82:
+ Name: Part_79
+ Position: (-9.97, 16.80, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 83:
+ Name: Part_80
+ Position: (-13.91, 19.21, 9.05)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 84:
+ Name: Part_81
+ Position: (-17.90, 14.82, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 85:
+ Name: Part_82
+ Position: (-17.90, 12.61, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 86:
+ Name: Part_83
+ Position: (-17.90, 17.78, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 87:
+ Name: Part_84
+ Position: (-9.97, 16.64, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 88:
+ Name: Part_85
+ Position: (-9.97, 11.75, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 89:
+ Name: Part_86
+ Position: (-15.37, 20.14, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 90:
+ Name: Part_87
+ Position: (-14.53, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 91:
+ Name: Part_88
+ Position: (-13.70, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 92:
+ Name: Part_89
+ Position: (-12.85, 20.00, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 93:
+ Name: Part_90
+ Position: (-9.97, 14.71, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 94:
+ Name: Part_91
+ Position: (-10.98, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 95:
+ Name: Part_92
+ Position: (-15.47, 13.74, 9.07)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 96:
+ Name: Part_93
+ Position: (-17.90, 14.96, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 97:
+ Name: Part_94
+ Position: (-11.61, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 98:
+ Name: Part_95
+ Position: (-9.97, 13.10, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 99:
+ Name: Part_96
+ Position: (-13.90, 4.07, 9.17)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (8.14, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 100:
+ Name: Part_97
+ Position: (-12.24, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 101:
+ Name: Part_98
+ Position: (-9.97, 16.43, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 102:
+ Name: Part_99
+ Position: (-15.29, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 103:
+ Name: Part_100
+ Position: (-9.97, 11.45, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 104:
+ Name: Part_101
+ Position: (-9.97, 17.68, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 105:
+ Name: Part_102
+ Position: (-9.97, 12.10, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 106:
+ Name: Part_103
+ Position: (-17.90, 15.96, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 107:
+ Name: Part_104
+ Position: (-17.90, 10.84, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 108:
+ Name: Part_105
+ Position: (-17.90, 13.87, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 109:
+ Name: Part_106
+ Position: (-17.90, 13.24, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 110:
+ Name: Part_107
+ Position: (-13.94, 14.28, 9.17)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Block
+ Size: (7.60, 0.20, 7.60)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 111:
+ Name: Part_108
+ Position: (-9.97, 10.90, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 112:
+ Name: Part_109
+ Position: (-16.33, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 113:
+ Name: Part_110
+ Position: (-9.97, 11.25, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 114:
+ Name: Part_111
+ Position: (-12.67, 15.24, 9.07)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 115:
+ Name: Part_112
+ Position: (-9.97, 17.27, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 116:
+ Name: Part_113
+ Position: (-13.27, 13.04, 9.07)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 117:
+ Name: Part_114
+ Position: (-9.97, 15.43, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 118:
+ Name: Part_115
+ Position: (-14.69, 0.50, 9.15)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 119:
+ Name: Part_116
+ Position: (-12.71, 20.43, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 120:
+ Name: Part_117
+ Position: (-13.90, 8.88, 9.17)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (1.47, 0.20, 0.36)
+ Color: 0.466667, 0.564706, 0.509804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 121:
+ Name: Part_118
+ Position: (-17.90, 12.45, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 122:
+ Name: Part_119
+ Position: (-13.49, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 123:
+ Name: Part_120
+ Position: (-17.90, 17.41, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 124:
+ Name: Part_121
+ Position: (-9.97, 12.51, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 125:
+ Name: Part_122
+ Position: (-14.37, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 126:
+ Name: Part_123
+ Position: (-17.90, 11.60, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 127:
+ Name: Part_124
+ Position: (-9.97, 15.23, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 128:
+ Name: Part_125
+ Position: (-12.03, 20.00, 9.05)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.78)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 129:
+ Name: Part_126
+ Position: (-9.97, 10.61, 9.19)
+ Rotation: (-78.61, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 130:
+ Name: Part_127
+ Position: (-13.02, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 131:
+ Name: Part_128
+ Position: (-10.17, 10.42, 9.19)
+ Rotation: (11.06, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 132:
+ Name: Part_129
+ Position: (-10.36, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 133:
+ Name: Part_130
+ Position: (-17.58, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 134:
+ Name: Part_131
+ Position: (-15.57, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 135:
+ Name: Part_132
+ Position: (-14.07, 14.44, 9.07)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.00, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 136:
+ Name: Part_133
+ Position: (-13.89, 18.05, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (8.03, 0.36, 0.36)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 137:
+ Name: Part_134
+ Position: (-17.90, 14.08, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 138:
+ Name: Part_135
+ Position: (-9.97, 15.02, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 139:
+ Name: Part_136
+ Position: (-13.89, 0.90, 9.15)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.60)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 140:
+ Name: Part_137
+ Position: (-14.11, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 141:
+ Name: Part_138
+ Position: (-17.90, 13.45, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 142:
+ Name: Part_139
+ Position: (-9.97, 17.84, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 143:
+ Name: Part_140
+ Position: (-9.97, 12.89, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 144:
+ Name: Part_141
+ Position: (-9.97, 13.79, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 145:
+ Name: Part_142
+ Position: (-13.90, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 146:
+ Name: Part_143
+ Position: (-17.70, 10.36, 9.16)
+ Rotation: (11.05, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 147:
+ Name: Part_144
+ Position: (-13.09, 0.50, 9.15)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 148:
+ Name: Part_145
+ Position: (-17.90, 15.58, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 149:
+ Name: Part_146
+ Position: (-12.16, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 150:
+ Name: Part_147
+ Position: (-17.90, 10.98, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 151:
+ Name: Part_148
+ Position: (-9.97, 14.34, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 152:
+ Name: Part_149
+ Position: (-9.97, 13.51, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 153:
+ Name: Part_150
+ Position: (-15.81, 19.99, 9.05)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.76)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 154:
+ Name: Part_151
+ Position: (-12.42, 19.86, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 155:
+ Name: Part_152
+ Position: (-9.97, 11.04, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 156:
+ Name: Part_153
+ Position: (-14.81, 20.43, 9.04)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 157:
+ Name: Part_154
+ Position: (-17.37, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 158:
+ Name: Part_155
+ Position: (-17.90, 12.04, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 159:
+ Name: Part_156
+ Position: (-12.81, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 160:
+ Name: Part_157
+ Position: (-11.12, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 161:
+ Name: Part_158
+ Position: (-17.90, 14.28, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 162:
+ Name: Part_159
+ Position: (-17.90, 16.74, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 163:
+ Name: Part_160
+ Position: (-9.97, 12.75, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 164:
+ Name: Part_161
+ Position: (-9.97, 15.88, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 165:
+ Name: Part_162
+ Position: (-9.97, 15.80, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 166:
+ Name: Part_163
+ Position: (-14.94, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 167:
+ Name: Part_164
+ Position: (-15.78, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 168:
+ Name: Part_165
+ Position: (-11.81, 10.36, 9.17)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 169:
+ Name: Part_166
+ Position: (-17.90, 13.73, 9.16)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 170:
+ Name: Part_167
+ Position: (-9.97, 11.66, 9.19)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 171:
+ Name: Part_1
+ Position: (20.02, 16.23, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 172:
+ Name: Part_2
+ Position: (16.66, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 173:
+ Name: Part_3
+ Position: (20.02, 12.30, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 174:
+ Name: Part_4
+ Position: (13.50, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 175:
+ Name: Part_5
+ Position: (17.14, 20.00, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 176:
+ Name: Part_6
+ Position: (12.09, 13.61, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 177:
+ Name: Part_7
+ Position: (16.09, 15.73, 8.59)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (12.36, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 178:
+ Name: Part_8
+ Position: (19.42, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 179:
+ Name: Part_9
+ Position: (12.09, 11.19, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 180:
+ Name: Part_10
+ Position: (12.09, 13.04, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 181:
+ Name: Part_11
+ Position: (13.80, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 182:
+ Name: Part_12
+ Position: (12.09, 16.37, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 183:
+ Name: Part_13
+ Position: (15.92, 14.44, 8.49)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (0.80, 0.20, 2.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 184:
+ Name: Part_14
+ Position: (12.95, 10.35, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 185:
+ Name: Part_15
+ Position: (20.02, 16.92, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 186:
+ Name: Part_16
+ Position: (12.09, 14.65, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 187:
+ Name: Part_17
+ Position: (14.84, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 188:
+ Name: Part_18
+ Position: (15.47, 19.86, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 189:
+ Name: Part_19
+ Position: (16.83, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 190:
+ Name: Part_20
+ Position: (17.38, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 191:
+ Name: Part_21
+ Position: (16.07, 20.00, 8.54)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (4.00, 0.29, 1.79)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 192:
+ Name: Part_22
+ Position: (12.09, 12.24, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 193:
+ Name: Part_23
+ Position: (15.96, 14.34, 8.55)
+ Rotation: (-90.00, -90.00, 0.00)
+ Shape: Cylinder
+ Size: (0.20, 5.60, 12.80)
+ Color: 0.639216, 0.631373, 0.647059
+ Material: Ice
+ Transparency: 0.00
+
+Part 194:
+ Name: Part_24
+ Position: (13.10, 10.35, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 195:
+ Name: Part_25
+ Position: (17.59, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 196:
+ Name: Part_26
+ Position: (12.09, 15.82, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 197:
+ Name: Part_27
+ Position: (20.02, 14.88, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 198:
+ Name: Part_28
+ Position: (20.02, 16.02, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 199:
+ Name: Part_29
+ Position: (16.08, 20.78, 8.47)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 200:
+ Name: Part_30
+ Position: (12.09, 11.39, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 201:
+ Name: Part_31
+ Position: (15.04, 20.00, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 202:
+ Name: Part_32
+ Position: (16.06, 22.44, 8.59)
+ Rotation: (0.00, 0.00, -90.00)
+ Shape: Block
+ Size: (0.80, 1.40, 0.20)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://3270017
+
+Part 203:
+ Name: Part_33
+ Position: (12.09, 14.49, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 204:
+ Name: Part_34
+ Position: (13.29, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 205:
+ Name: Part_35
+ Position: (12.74, 10.35, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 206:
+ Name: Part_36
+ Position: (15.22, 15.84, 8.49)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 207:
+ Name: Part_37
+ Position: (12.09, 17.62, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 208:
+ Name: Part_38
+ Position: (12.09, 10.55, 8.58)
+ Rotation: (-78.63, -89.99, -90.01)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 209:
+ Name: Part_39
+ Position: (16.10, 0.50, 7.77)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 210:
+ Name: Part_40
+ Position: (20.02, 17.06, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 211:
+ Name: Part_41
+ Position: (12.09, 17.21, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 212:
+ Name: Part_42
+ Position: (12.09, 12.69, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 213:
+ Name: Part_43
+ Position: (12.09, 10.69, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 214:
+ Name: Part_44
+ Position: (18.59, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 215:
+ Name: Part_45
+ Position: (16.72, 20.14, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 216:
+ Name: Part_46
+ Position: (12.09, 15.17, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 217:
+ Name: Part_47
+ Position: (12.09, 15.37, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 218:
+ Name: Part_48
+ Position: (12.09, 16.17, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 219:
+ Name: Part_49
+ Position: (12.09, 16.58, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 220:
+ Name: Part_50
+ Position: (12.09, 16.86, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 221:
+ Name: Part_51
+ Position: (20.02, 14.55, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 222:
+ Name: Part_52
+ Position: (20.02, 15.64, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 223:
+ Name: Part_53
+ Position: (20.02, 13.93, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 224:
+ Name: Part_54
+ Position: (17.97, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 225:
+ Name: Part_55
+ Position: (12.09, 12.83, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 226:
+ Name: Part_56
+ Position: (16.06, 23.30, 8.21)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.00, 1.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://51226819
+
+Part 227:
+ Name: Part_57
+ Position: (15.04, 20.00, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 228:
+ Name: Part_58
+ Position: (14.62, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 229:
+ Name: Part_59
+ Position: (20.02, 13.30, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 230:
+ Name: Part_60
+ Position: (12.09, 15.74, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 231:
+ Name: Part_61
+ Position: (20.02, 13.67, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 232:
+ Name: Part_62
+ Position: (14.01, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 233:
+ Name: Part_63
+ Position: (19.22, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 234:
+ Name: Part_64
+ Position: (20.02, 10.75, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 235:
+ Name: Part_65
+ Position: (20.02, 14.14, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 236:
+ Name: Part_66
+ Position: (12.09, 17.00, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 237:
+ Name: Part_67
+ Position: (17.00, 19.58, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 238:
+ Name: Part_68
+ Position: (18.75, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 239:
+ Name: Part_69
+ Position: (15.74, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 240:
+ Name: Part_70
+ Position: (12.12, 10.39, 8.58)
+ Rotation: (-42.32, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 241:
+ Name: Part_71
+ Position: (14.90, 19.58, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 242:
+ Name: Part_72
+ Position: (20.02, 17.47, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 243:
+ Name: Part_73
+ Position: (16.10, 0.50, 9.37)
+ Rotation: (0.00, 180.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 244:
+ Name: Part_74
+ Position: (20.02, 12.67, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 245:
+ Name: Part_75
+ Position: (12.09, 11.83, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 246:
+ Name: Part_76
+ Position: (20.02, 11.89, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 247:
+ Name: Part_77
+ Position: (15.25, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 248:
+ Name: Part_78
+ Position: (12.09, 11.69, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 249:
+ Name: Part_79
+ Position: (20.02, 16.80, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 250:
+ Name: Part_80
+ Position: (16.08, 19.21, 8.47)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 251:
+ Name: Part_81
+ Position: (12.09, 14.82, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 252:
+ Name: Part_82
+ Position: (12.09, 12.61, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 253:
+ Name: Part_83
+ Position: (12.09, 17.78, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 254:
+ Name: Part_84
+ Position: (20.02, 16.64, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 255:
+ Name: Part_85
+ Position: (20.02, 11.75, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 256:
+ Name: Part_86
+ Position: (14.62, 20.14, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 257:
+ Name: Part_87
+ Position: (15.46, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 258:
+ Name: Part_88
+ Position: (16.29, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 259:
+ Name: Part_89
+ Position: (17.14, 20.00, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 260:
+ Name: Part_90
+ Position: (20.02, 14.71, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 261:
+ Name: Part_91
+ Position: (19.01, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 262:
+ Name: Part_92
+ Position: (14.52, 13.74, 8.49)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 263:
+ Name: Part_93
+ Position: (12.09, 14.96, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 264:
+ Name: Part_94
+ Position: (18.38, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 265:
+ Name: Part_95
+ Position: (20.02, 13.10, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 266:
+ Name: Part_96
+ Position: (16.09, 4.07, 8.59)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (8.14, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 267:
+ Name: Part_97
+ Position: (17.75, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 268:
+ Name: Part_98
+ Position: (20.02, 16.43, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 269:
+ Name: Part_99
+ Position: (14.70, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 270:
+ Name: Part_100
+ Position: (20.02, 11.45, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 271:
+ Name: Part_101
+ Position: (20.02, 17.68, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 272:
+ Name: Part_102
+ Position: (20.02, 12.10, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 273:
+ Name: Part_103
+ Position: (12.09, 15.96, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 274:
+ Name: Part_104
+ Position: (12.09, 10.84, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 275:
+ Name: Part_105
+ Position: (12.09, 13.87, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 276:
+ Name: Part_106
+ Position: (12.09, 13.24, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 277:
+ Name: Part_107
+ Position: (16.05, 14.28, 8.59)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Block
+ Size: (7.60, 0.20, 7.60)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 278:
+ Name: Part_108
+ Position: (20.02, 10.90, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 279:
+ Name: Part_109
+ Position: (13.66, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 280:
+ Name: Part_110
+ Position: (20.02, 11.25, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 281:
+ Name: Part_111
+ Position: (17.32, 15.24, 8.49)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 282:
+ Name: Part_112
+ Position: (20.02, 17.27, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 283:
+ Name: Part_113
+ Position: (16.72, 13.04, 8.49)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 284:
+ Name: Part_114
+ Position: (20.02, 15.43, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 285:
+ Name: Part_115
+ Position: (15.30, 0.50, 8.57)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 286:
+ Name: Part_116
+ Position: (17.28, 20.43, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 287:
+ Name: Part_117
+ Position: (16.09, 8.88, 8.59)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (1.47, 0.20, 0.36)
+ Color: 0.466667, 0.564706, 0.509804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 288:
+ Name: Part_118
+ Position: (12.09, 12.45, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 289:
+ Name: Part_119
+ Position: (16.50, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 290:
+ Name: Part_120
+ Position: (12.09, 17.41, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 291:
+ Name: Part_121
+ Position: (20.02, 12.51, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 292:
+ Name: Part_122
+ Position: (15.62, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 293:
+ Name: Part_123
+ Position: (12.09, 11.60, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 294:
+ Name: Part_124
+ Position: (20.02, 15.23, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 295:
+ Name: Part_125
+ Position: (17.96, 20.00, 8.47)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.78)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 296:
+ Name: Part_126
+ Position: (20.02, 10.61, 8.61)
+ Rotation: (-78.61, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 297:
+ Name: Part_127
+ Position: (16.97, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 298:
+ Name: Part_128
+ Position: (19.82, 10.42, 8.61)
+ Rotation: (11.06, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 299:
+ Name: Part_129
+ Position: (19.63, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 300:
+ Name: Part_130
+ Position: (12.41, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 301:
+ Name: Part_131
+ Position: (14.42, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 302:
+ Name: Part_132
+ Position: (15.92, 14.44, 8.49)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.00, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 303:
+ Name: Part_133
+ Position: (16.10, 18.05, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (8.03, 0.36, 0.36)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 304:
+ Name: Part_134
+ Position: (12.09, 14.08, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 305:
+ Name: Part_135
+ Position: (20.02, 15.02, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 306:
+ Name: Part_136
+ Position: (16.10, 0.90, 8.57)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.60)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 307:
+ Name: Part_137
+ Position: (15.88, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 308:
+ Name: Part_138
+ Position: (12.09, 13.45, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 309:
+ Name: Part_139
+ Position: (20.02, 17.84, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 310:
+ Name: Part_140
+ Position: (20.02, 12.89, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 311:
+ Name: Part_141
+ Position: (20.02, 13.79, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 312:
+ Name: Part_142
+ Position: (16.09, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 313:
+ Name: Part_143
+ Position: (12.29, 10.36, 8.58)
+ Rotation: (11.05, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 314:
+ Name: Part_144
+ Position: (16.90, 0.50, 8.57)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 315:
+ Name: Part_145
+ Position: (12.09, 15.58, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 316:
+ Name: Part_146
+ Position: (17.83, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 317:
+ Name: Part_147
+ Position: (12.09, 10.98, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 318:
+ Name: Part_148
+ Position: (20.02, 14.34, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 319:
+ Name: Part_149
+ Position: (20.02, 13.51, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 320:
+ Name: Part_150
+ Position: (14.18, 19.99, 8.47)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.76)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 321:
+ Name: Part_151
+ Position: (17.57, 19.86, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 322:
+ Name: Part_152
+ Position: (20.02, 11.04, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 323:
+ Name: Part_153
+ Position: (15.18, 20.43, 8.46)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 324:
+ Name: Part_154
+ Position: (12.62, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 325:
+ Name: Part_155
+ Position: (12.09, 12.04, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 326:
+ Name: Part_156
+ Position: (17.18, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 327:
+ Name: Part_157
+ Position: (18.87, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 328:
+ Name: Part_158
+ Position: (12.09, 14.28, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 329:
+ Name: Part_159
+ Position: (12.09, 16.74, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 330:
+ Name: Part_160
+ Position: (20.02, 12.75, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 331:
+ Name: Part_161
+ Position: (20.02, 15.88, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 332:
+ Name: Part_162
+ Position: (20.02, 15.80, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 333:
+ Name: Part_163
+ Position: (15.05, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 334:
+ Name: Part_164
+ Position: (14.21, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 335:
+ Name: Part_165
+ Position: (18.18, 10.36, 8.59)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 336:
+ Name: Part_166
+ Position: (12.09, 13.73, 8.58)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 337:
+ Name: Part_167
+ Position: (20.02, 11.66, 8.61)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 338:
+ Name: Part_1
+ Position: (-10.00, 16.23, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 339:
+ Name: Part_2
+ Position: (-13.36, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 340:
+ Name: Part_3
+ Position: (-10.00, 12.30, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 341:
+ Name: Part_4
+ Position: (-16.52, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 342:
+ Name: Part_5
+ Position: (-12.88, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 343:
+ Name: Part_6
+ Position: (-17.93, 13.61, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 344:
+ Name: Part_7
+ Position: (-13.93, 15.73, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (12.36, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 345:
+ Name: Part_8
+ Position: (-10.60, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 346:
+ Name: Part_9
+ Position: (-17.93, 11.19, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 347:
+ Name: Part_10
+ Position: (-17.93, 13.04, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 348:
+ Name: Part_11
+ Position: (-16.22, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 349:
+ Name: Part_12
+ Position: (-17.93, 16.37, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 350:
+ Name: Part_13
+ Position: (-14.10, 14.44, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (0.80, 0.20, 2.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 351:
+ Name: Part_14
+ Position: (-17.07, 10.35, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 352:
+ Name: Part_15
+ Position: (-10.00, 16.92, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 353:
+ Name: Part_16
+ Position: (-17.93, 14.65, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 354:
+ Name: Part_17
+ Position: (-15.18, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 355:
+ Name: Part_18
+ Position: (-14.55, 19.86, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 356:
+ Name: Part_19
+ Position: (-13.19, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 357:
+ Name: Part_20
+ Position: (-12.64, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 358:
+ Name: Part_21
+ Position: (-13.95, 20.00, -0.03)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (4.00, 0.29, 1.79)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 359:
+ Name: Part_22
+ Position: (-17.93, 12.24, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 360:
+ Name: Part_23
+ Position: (-14.06, 14.34, -0.02)
+ Rotation: (-90.00, -90.00, 0.00)
+ Shape: Cylinder
+ Size: (0.20, 5.60, 12.80)
+ Color: 0.639216, 0.631373, 0.647059
+ Material: Ice
+ Transparency: 0.00
+
+Part 361:
+ Name: Part_24
+ Position: (-16.92, 10.35, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 362:
+ Name: Part_25
+ Position: (-12.43, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 363:
+ Name: Part_26
+ Position: (-17.93, 15.82, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 364:
+ Name: Part_27
+ Position: (-10.00, 14.88, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 365:
+ Name: Part_28
+ Position: (-10.00, 16.02, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 366:
+ Name: Part_29
+ Position: (-13.94, 20.78, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 367:
+ Name: Part_30
+ Position: (-17.93, 11.39, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 368:
+ Name: Part_31
+ Position: (-14.98, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 369:
+ Name: Part_32
+ Position: (-13.96, 22.44, 0.02)
+ Rotation: (0.00, 0.00, -90.00)
+ Shape: Block
+ Size: (0.80, 1.40, 0.20)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://3270017
+
+Part 370:
+ Name: Part_33
+ Position: (-17.93, 14.49, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 371:
+ Name: Part_34
+ Position: (-16.73, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 372:
+ Name: Part_35
+ Position: (-17.28, 10.35, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 373:
+ Name: Part_36
+ Position: (-14.80, 15.84, -0.08)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 374:
+ Name: Part_37
+ Position: (-17.93, 17.62, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 375:
+ Name: Part_38
+ Position: (-17.93, 10.55, 0.01)
+ Rotation: (-78.63, -89.99, -90.01)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 376:
+ Name: Part_39
+ Position: (-13.92, 0.50, -0.80)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 377:
+ Name: Part_40
+ Position: (-10.00, 17.06, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 378:
+ Name: Part_41
+ Position: (-17.93, 17.21, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 379:
+ Name: Part_42
+ Position: (-17.93, 12.69, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 380:
+ Name: Part_43
+ Position: (-17.93, 10.69, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 381:
+ Name: Part_44
+ Position: (-11.43, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 382:
+ Name: Part_45
+ Position: (-13.30, 20.14, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 383:
+ Name: Part_46
+ Position: (-17.93, 15.17, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 384:
+ Name: Part_47
+ Position: (-17.93, 15.37, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 385:
+ Name: Part_48
+ Position: (-17.93, 16.17, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 386:
+ Name: Part_49
+ Position: (-17.93, 16.58, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 387:
+ Name: Part_50
+ Position: (-17.93, 16.86, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 388:
+ Name: Part_51
+ Position: (-10.00, 14.55, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 389:
+ Name: Part_52
+ Position: (-10.00, 15.64, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 390:
+ Name: Part_53
+ Position: (-10.00, 13.93, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 391:
+ Name: Part_54
+ Position: (-12.05, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 392:
+ Name: Part_55
+ Position: (-17.93, 12.83, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 393:
+ Name: Part_56
+ Position: (-13.96, 23.30, -0.36)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.00, 1.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://51226819
+
+Part 394:
+ Name: Part_57
+ Position: (-14.98, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 395:
+ Name: Part_58
+ Position: (-15.40, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 396:
+ Name: Part_59
+ Position: (-10.00, 13.30, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 397:
+ Name: Part_60
+ Position: (-17.93, 15.74, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 398:
+ Name: Part_61
+ Position: (-10.00, 13.67, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 399:
+ Name: Part_62
+ Position: (-16.01, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 400:
+ Name: Part_63
+ Position: (-10.80, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 401:
+ Name: Part_64
+ Position: (-10.00, 10.75, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 402:
+ Name: Part_65
+ Position: (-10.00, 14.14, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 403:
+ Name: Part_66
+ Position: (-17.93, 17.00, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 404:
+ Name: Part_67
+ Position: (-13.02, 19.58, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 405:
+ Name: Part_68
+ Position: (-11.27, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 406:
+ Name: Part_69
+ Position: (-14.28, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 407:
+ Name: Part_70
+ Position: (-17.90, 10.39, 0.01)
+ Rotation: (-42.32, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 408:
+ Name: Part_71
+ Position: (-15.12, 19.58, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 409:
+ Name: Part_72
+ Position: (-10.00, 17.47, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 410:
+ Name: Part_73
+ Position: (-13.92, 0.50, 0.80)
+ Rotation: (0.00, 180.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 411:
+ Name: Part_74
+ Position: (-10.00, 12.67, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 412:
+ Name: Part_75
+ Position: (-17.93, 11.83, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 413:
+ Name: Part_76
+ Position: (-10.00, 11.89, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 414:
+ Name: Part_77
+ Position: (-14.77, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 415:
+ Name: Part_78
+ Position: (-17.93, 11.69, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 416:
+ Name: Part_79
+ Position: (-10.00, 16.80, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 417:
+ Name: Part_80
+ Position: (-13.94, 19.21, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 418:
+ Name: Part_81
+ Position: (-17.93, 14.82, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 419:
+ Name: Part_82
+ Position: (-17.93, 12.61, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 420:
+ Name: Part_83
+ Position: (-17.93, 17.78, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 421:
+ Name: Part_84
+ Position: (-10.00, 16.64, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 422:
+ Name: Part_85
+ Position: (-10.00, 11.75, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 423:
+ Name: Part_86
+ Position: (-15.40, 20.14, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 424:
+ Name: Part_87
+ Position: (-14.56, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 425:
+ Name: Part_88
+ Position: (-13.73, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 426:
+ Name: Part_89
+ Position: (-12.88, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 427:
+ Name: Part_90
+ Position: (-10.00, 14.71, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 428:
+ Name: Part_91
+ Position: (-11.01, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 429:
+ Name: Part_92
+ Position: (-15.50, 13.74, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 430:
+ Name: Part_93
+ Position: (-17.93, 14.96, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 431:
+ Name: Part_94
+ Position: (-11.64, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 432:
+ Name: Part_95
+ Position: (-10.00, 13.10, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 433:
+ Name: Part_96
+ Position: (-13.93, 4.07, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (8.14, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 434:
+ Name: Part_97
+ Position: (-12.27, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 435:
+ Name: Part_98
+ Position: (-10.00, 16.43, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 436:
+ Name: Part_99
+ Position: (-15.32, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 437:
+ Name: Part_100
+ Position: (-10.00, 11.45, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 438:
+ Name: Part_101
+ Position: (-10.00, 17.68, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 439:
+ Name: Part_102
+ Position: (-10.00, 12.10, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 440:
+ Name: Part_103
+ Position: (-17.93, 15.96, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 441:
+ Name: Part_104
+ Position: (-17.93, 10.84, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 442:
+ Name: Part_105
+ Position: (-17.93, 13.87, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 443:
+ Name: Part_106
+ Position: (-17.93, 13.24, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 444:
+ Name: Part_107
+ Position: (-13.97, 14.28, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Block
+ Size: (7.60, 0.20, 7.60)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 445:
+ Name: Part_108
+ Position: (-10.00, 10.90, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 446:
+ Name: Part_109
+ Position: (-16.36, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 447:
+ Name: Part_110
+ Position: (-10.00, 11.25, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 448:
+ Name: Part_111
+ Position: (-12.70, 15.24, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 449:
+ Name: Part_112
+ Position: (-10.00, 17.27, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 450:
+ Name: Part_113
+ Position: (-13.30, 13.04, -0.08)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 451:
+ Name: Part_114
+ Position: (-10.00, 15.43, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 452:
+ Name: Part_115
+ Position: (-14.72, 0.50, 0.00)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 453:
+ Name: Part_116
+ Position: (-12.74, 20.43, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 454:
+ Name: Part_117
+ Position: (-13.93, 8.88, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (1.47, 0.20, 0.36)
+ Color: 0.466667, 0.564706, 0.509804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 455:
+ Name: Part_118
+ Position: (-17.93, 12.45, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 456:
+ Name: Part_119
+ Position: (-13.52, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 457:
+ Name: Part_120
+ Position: (-17.93, 17.41, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 458:
+ Name: Part_121
+ Position: (-10.00, 12.51, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 459:
+ Name: Part_122
+ Position: (-14.40, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 460:
+ Name: Part_123
+ Position: (-17.93, 11.60, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 461:
+ Name: Part_124
+ Position: (-10.00, 15.23, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 462:
+ Name: Part_125
+ Position: (-12.06, 20.00, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.78)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 463:
+ Name: Part_126
+ Position: (-10.00, 10.61, 0.04)
+ Rotation: (-78.61, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 464:
+ Name: Part_127
+ Position: (-13.05, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 465:
+ Name: Part_128
+ Position: (-10.20, 10.42, 0.04)
+ Rotation: (11.06, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 466:
+ Name: Part_129
+ Position: (-10.39, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 467:
+ Name: Part_130
+ Position: (-17.61, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 468:
+ Name: Part_131
+ Position: (-15.60, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 469:
+ Name: Part_132
+ Position: (-14.10, 14.44, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.00, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 470:
+ Name: Part_133
+ Position: (-13.92, 18.05, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (8.03, 0.36, 0.36)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 471:
+ Name: Part_134
+ Position: (-17.93, 14.08, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 472:
+ Name: Part_135
+ Position: (-10.00, 15.02, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 473:
+ Name: Part_136
+ Position: (-13.92, 0.90, 0.00)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.60)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 474:
+ Name: Part_137
+ Position: (-14.14, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 475:
+ Name: Part_138
+ Position: (-17.93, 13.45, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 476:
+ Name: Part_139
+ Position: (-10.00, 17.84, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 477:
+ Name: Part_140
+ Position: (-10.00, 12.89, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 478:
+ Name: Part_141
+ Position: (-10.00, 13.79, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 479:
+ Name: Part_142
+ Position: (-13.93, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 480:
+ Name: Part_143
+ Position: (-17.73, 10.36, 0.01)
+ Rotation: (11.05, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 481:
+ Name: Part_144
+ Position: (-13.12, 0.50, 0.00)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 482:
+ Name: Part_145
+ Position: (-17.93, 15.58, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 483:
+ Name: Part_146
+ Position: (-12.19, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 484:
+ Name: Part_147
+ Position: (-17.93, 10.98, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 485:
+ Name: Part_148
+ Position: (-10.00, 14.34, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 486:
+ Name: Part_149
+ Position: (-10.00, 13.51, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 487:
+ Name: Part_150
+ Position: (-15.84, 19.99, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.76)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 488:
+ Name: Part_151
+ Position: (-12.45, 19.86, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 489:
+ Name: Part_152
+ Position: (-10.00, 11.04, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 490:
+ Name: Part_153
+ Position: (-14.84, 20.43, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 491:
+ Name: Part_154
+ Position: (-17.40, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 492:
+ Name: Part_155
+ Position: (-17.93, 12.04, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 493:
+ Name: Part_156
+ Position: (-12.84, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 494:
+ Name: Part_157
+ Position: (-11.15, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 495:
+ Name: Part_158
+ Position: (-17.93, 14.28, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 496:
+ Name: Part_159
+ Position: (-17.93, 16.74, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 497:
+ Name: Part_160
+ Position: (-10.00, 12.75, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 498:
+ Name: Part_161
+ Position: (-10.00, 15.88, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 499:
+ Name: Part_162
+ Position: (-10.00, 15.80, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 500:
+ Name: Part_163
+ Position: (-14.97, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 501:
+ Name: Part_164
+ Position: (-15.81, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 502:
+ Name: Part_165
+ Position: (-11.84, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 503:
+ Name: Part_166
+ Position: (-17.93, 13.73, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 504:
+ Name: Part_167
+ Position: (-10.00, 11.66, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 505:
+ Name: Part_1
+ Position: (20.51, 16.23, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 506:
+ Name: Part_2
+ Position: (17.15, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 507:
+ Name: Part_3
+ Position: (20.51, 12.30, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 508:
+ Name: Part_4
+ Position: (13.99, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 509:
+ Name: Part_5
+ Position: (17.63, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 510:
+ Name: Part_6
+ Position: (12.58, 13.61, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 511:
+ Name: Part_7
+ Position: (16.58, 15.73, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (12.36, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 512:
+ Name: Part_8
+ Position: (19.91, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 513:
+ Name: Part_9
+ Position: (12.58, 11.19, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 514:
+ Name: Part_10
+ Position: (12.58, 13.04, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 515:
+ Name: Part_11
+ Position: (14.29, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 516:
+ Name: Part_12
+ Position: (12.58, 16.37, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 517:
+ Name: Part_13
+ Position: (16.41, 14.44, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (0.80, 0.20, 2.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 518:
+ Name: Part_14
+ Position: (13.44, 10.35, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 519:
+ Name: Part_15
+ Position: (20.51, 16.92, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 520:
+ Name: Part_16
+ Position: (12.58, 14.65, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 521:
+ Name: Part_17
+ Position: (15.33, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 522:
+ Name: Part_18
+ Position: (15.96, 19.86, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 523:
+ Name: Part_19
+ Position: (17.32, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 524:
+ Name: Part_20
+ Position: (17.87, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 525:
+ Name: Part_21
+ Position: (16.56, 20.00, -0.03)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (4.00, 0.29, 1.79)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 526:
+ Name: Part_22
+ Position: (12.58, 12.24, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 527:
+ Name: Part_23
+ Position: (16.45, 14.34, -0.02)
+ Rotation: (-90.00, -90.00, 0.00)
+ Shape: Cylinder
+ Size: (0.20, 5.60, 12.80)
+ Color: 0.639216, 0.631373, 0.647059
+ Material: Ice
+ Transparency: 0.00
+
+Part 528:
+ Name: Part_24
+ Position: (13.59, 10.35, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 529:
+ Name: Part_25
+ Position: (18.08, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 530:
+ Name: Part_26
+ Position: (12.58, 15.82, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 531:
+ Name: Part_27
+ Position: (20.51, 14.88, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 532:
+ Name: Part_28
+ Position: (20.51, 16.02, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 533:
+ Name: Part_29
+ Position: (16.57, 20.78, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 534:
+ Name: Part_30
+ Position: (12.58, 11.39, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 535:
+ Name: Part_31
+ Position: (15.53, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 536:
+ Name: Part_32
+ Position: (16.55, 22.44, 0.02)
+ Rotation: (0.00, 0.00, -90.00)
+ Shape: Block
+ Size: (0.80, 1.40, 0.20)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://3270017
+
+Part 537:
+ Name: Part_33
+ Position: (12.58, 14.49, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 538:
+ Name: Part_34
+ Position: (13.78, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 539:
+ Name: Part_35
+ Position: (13.23, 10.35, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 540:
+ Name: Part_36
+ Position: (15.71, 15.84, -0.08)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 541:
+ Name: Part_37
+ Position: (12.58, 17.62, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 542:
+ Name: Part_38
+ Position: (12.58, 10.55, 0.01)
+ Rotation: (-78.63, -89.99, -90.01)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 543:
+ Name: Part_39
+ Position: (16.59, 0.50, -0.80)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 544:
+ Name: Part_40
+ Position: (20.51, 17.06, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 545:
+ Name: Part_41
+ Position: (12.58, 17.21, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 546:
+ Name: Part_42
+ Position: (12.58, 12.69, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 547:
+ Name: Part_43
+ Position: (12.58, 10.69, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 548:
+ Name: Part_44
+ Position: (19.08, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 549:
+ Name: Part_45
+ Position: (17.21, 20.14, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 550:
+ Name: Part_46
+ Position: (12.58, 15.17, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 551:
+ Name: Part_47
+ Position: (12.58, 15.37, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 552:
+ Name: Part_48
+ Position: (12.58, 16.17, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 553:
+ Name: Part_49
+ Position: (12.58, 16.58, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 554:
+ Name: Part_50
+ Position: (12.58, 16.86, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 555:
+ Name: Part_51
+ Position: (20.51, 14.55, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 556:
+ Name: Part_52
+ Position: (20.51, 15.64, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 557:
+ Name: Part_53
+ Position: (20.51, 13.93, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 558:
+ Name: Part_54
+ Position: (18.46, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 559:
+ Name: Part_55
+ Position: (12.58, 12.83, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 560:
+ Name: Part_56
+ Position: (16.55, 23.30, -0.36)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.00, 1.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.Mesh = rbxassetid://51226819
+
+Part 561:
+ Name: Part_57
+ Position: (15.53, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 562:
+ Name: Part_58
+ Position: (15.11, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 563:
+ Name: Part_59
+ Position: (20.51, 13.30, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 564:
+ Name: Part_60
+ Position: (12.58, 15.74, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 565:
+ Name: Part_61
+ Position: (20.51, 13.67, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 566:
+ Name: Part_62
+ Position: (14.50, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 567:
+ Name: Part_63
+ Position: (19.71, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 568:
+ Name: Part_64
+ Position: (20.51, 10.75, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 569:
+ Name: Part_65
+ Position: (20.51, 14.14, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 570:
+ Name: Part_66
+ Position: (12.58, 17.00, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 571:
+ Name: Part_67
+ Position: (17.49, 19.58, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 572:
+ Name: Part_68
+ Position: (19.24, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 573:
+ Name: Part_69
+ Position: (16.23, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 574:
+ Name: Part_70
+ Position: (12.61, 10.39, 0.01)
+ Rotation: (-42.32, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 575:
+ Name: Part_71
+ Position: (15.39, 19.58, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 576:
+ Name: Part_72
+ Position: (20.51, 17.47, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 577:
+ Name: Part_73
+ Position: (16.59, 0.50, 0.80)
+ Rotation: (0.00, 180.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 578:
+ Name: Part_74
+ Position: (20.51, 12.67, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 579:
+ Name: Part_75
+ Position: (12.58, 11.83, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 580:
+ Name: Part_76
+ Position: (20.51, 11.89, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 581:
+ Name: Part_77
+ Position: (15.74, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 582:
+ Name: Part_78
+ Position: (12.58, 11.69, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 583:
+ Name: Part_79
+ Position: (20.51, 16.80, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 584:
+ Name: Part_80
+ Position: (16.57, 19.21, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.97, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 585:
+ Name: Part_81
+ Position: (12.58, 14.82, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 586:
+ Name: Part_82
+ Position: (12.58, 12.61, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 587:
+ Name: Part_83
+ Position: (12.58, 17.78, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 588:
+ Name: Part_84
+ Position: (20.51, 16.64, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 589:
+ Name: Part_85
+ Position: (20.51, 11.75, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 590:
+ Name: Part_86
+ Position: (15.11, 20.14, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 591:
+ Name: Part_87
+ Position: (15.95, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 592:
+ Name: Part_88
+ Position: (16.78, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 593:
+ Name: Part_89
+ Position: (17.63, 20.00, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.00)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 594:
+ Name: Part_90
+ Position: (20.51, 14.71, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 595:
+ Name: Part_91
+ Position: (19.50, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 596:
+ Name: Part_92
+ Position: (15.01, 13.74, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.20, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 597:
+ Name: Part_93
+ Position: (12.58, 14.96, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 598:
+ Name: Part_94
+ Position: (18.87, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 599:
+ Name: Part_95
+ Position: (20.51, 13.10, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 600:
+ Name: Part_96
+ Position: (16.58, 4.07, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (8.14, 0.20, 0.36)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 601:
+ Name: Part_97
+ Position: (18.24, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 602:
+ Name: Part_98
+ Position: (20.51, 16.43, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 603:
+ Name: Part_99
+ Position: (15.19, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 604:
+ Name: Part_100
+ Position: (20.51, 11.45, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 605:
+ Name: Part_101
+ Position: (20.51, 17.68, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 606:
+ Name: Part_102
+ Position: (20.51, 12.10, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 607:
+ Name: Part_103
+ Position: (12.58, 15.96, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 608:
+ Name: Part_104
+ Position: (12.58, 10.84, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 609:
+ Name: Part_105
+ Position: (12.58, 13.87, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 610:
+ Name: Part_106
+ Position: (12.58, 13.24, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 611:
+ Name: Part_107
+ Position: (16.54, 14.28, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Block
+ Size: (7.60, 0.20, 7.60)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 612:
+ Name: Part_108
+ Position: (20.51, 10.90, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 613:
+ Name: Part_109
+ Position: (14.15, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 614:
+ Name: Part_110
+ Position: (20.51, 11.25, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 615:
+ Name: Part_111
+ Position: (17.81, 15.24, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 616:
+ Name: Part_112
+ Position: (20.51, 17.27, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 617:
+ Name: Part_113
+ Position: (17.21, 13.04, -0.08)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.40, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 618:
+ Name: Part_114
+ Position: (20.51, 15.43, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 619:
+ Name: Part_115
+ Position: (15.79, 0.50, 0.00)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 620:
+ Name: Part_116
+ Position: (17.77, 20.43, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 621:
+ Name: Part_117
+ Position: (16.58, 8.88, 0.02)
+ Rotation: (0.00, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (1.47, 0.20, 0.36)
+ Color: 0.466667, 0.564706, 0.509804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 622:
+ Name: Part_118
+ Position: (12.58, 12.45, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 623:
+ Name: Part_119
+ Position: (16.99, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 624:
+ Name: Part_120
+ Position: (12.58, 17.41, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 625:
+ Name: Part_121
+ Position: (20.51, 12.51, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 626:
+ Name: Part_122
+ Position: (16.11, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 627:
+ Name: Part_123
+ Position: (12.58, 11.60, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 628:
+ Name: Part_124
+ Position: (20.51, 15.23, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 629:
+ Name: Part_125
+ Position: (18.45, 20.00, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.78)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 630:
+ Name: Part_126
+ Position: (20.51, 10.61, 0.04)
+ Rotation: (-78.61, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 631:
+ Name: Part_127
+ Position: (17.46, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 632:
+ Name: Part_128
+ Position: (20.31, 10.42, 0.04)
+ Rotation: (11.06, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 633:
+ Name: Part_129
+ Position: (20.12, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 634:
+ Name: Part_130
+ Position: (12.90, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 635:
+ Name: Part_131
+ Position: (14.91, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 636:
+ Name: Part_132
+ Position: (16.41, 14.44, -0.08)
+ Rotation: (0.00, -90.00, 90.00)
+ Shape: Block
+ Size: (2.00, 0.20, 0.80)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Ice
+ Transparency: 0.00
+
+Part 637:
+ Name: Part_133
+ Position: (16.59, 18.05, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (8.03, 0.36, 0.36)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Ice
+ Transparency: 0.00
+
+Part 638:
+ Name: Part_134
+ Position: (12.58, 14.08, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 639:
+ Name: Part_135
+ Position: (20.51, 15.02, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 640:
+ Name: Part_136
+ Position: (16.59, 0.90, 0.00)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.60)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 641:
+ Name: Part_137
+ Position: (16.37, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 642:
+ Name: Part_138
+ Position: (12.58, 13.45, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 643:
+ Name: Part_139
+ Position: (20.51, 17.84, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 644:
+ Name: Part_140
+ Position: (20.51, 12.89, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 645:
+ Name: Part_141
+ Position: (20.51, 13.79, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 646:
+ Name: Part_142
+ Position: (16.58, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 647:
+ Name: Part_143
+ Position: (12.78, 10.36, 0.01)
+ Rotation: (11.05, -90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 648:
+ Name: Part_144
+ Position: (17.39, 0.50, 0.00)
+ Rotation: (0.00, -90.00, 0.00)
+ Shape: Wedge
+ Size: (0.60, 1.00, 1.00)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Marble
+ Transparency: 0.00
+
+Part 649:
+ Name: Part_145
+ Position: (12.58, 15.58, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 650:
+ Name: Part_146
+ Position: (18.32, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 651:
+ Name: Part_147
+ Position: (12.58, 10.98, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 652:
+ Name: Part_148
+ Position: (20.51, 14.34, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 653:
+ Name: Part_149
+ Position: (20.51, 13.51, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.929412, 0.909804, 0.909804
+ Material: Plastic
+ Transparency: 0.00
+
+Part 654:
+ Name: Part_150
+ Position: (14.67, 19.99, -0.10)
+ Rotation: (90.00, 180.00, 0.00)
+ Shape: Block
+ Size: (0.20, 0.20, 1.76)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 655:
+ Name: Part_151
+ Position: (18.06, 19.86, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.20, 0.20, 0.60)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 656:
+ Name: Part_152
+ Position: (20.51, 11.04, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 657:
+ Name: Part_153
+ Position: (15.67, 20.43, -0.11)
+ Rotation: (-45.00, 90.00, -90.00)
+ Shape: Block
+ Size: (0.60, 0.20, 0.20)
+ Color: 0.874510, 0.874510, 0.866667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 658:
+ Name: Part_154
+ Position: (13.11, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 659:
+ Name: Part_155
+ Position: (12.58, 12.04, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 660:
+ Name: Part_156
+ Position: (17.67, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 661:
+ Name: Part_157
+ Position: (19.36, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 662:
+ Name: Part_158
+ Position: (12.58, 14.28, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 663:
+ Name: Part_159
+ Position: (12.58, 16.74, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 664:
+ Name: Part_160
+ Position: (20.51, 12.75, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 665:
+ Name: Part_161
+ Position: (20.51, 15.88, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 666:
+ Name: Part_162
+ Position: (20.51, 15.80, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 667:
+ Name: Part_163
+ Position: (15.54, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 668:
+ Name: Part_164
+ Position: (14.70, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 669:
+ Name: Part_165
+ Position: (18.67, 10.36, 0.02)
+ Rotation: (-0.03, 90.00, -90.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 670:
+ Name: Part_166
+ Position: (12.58, 13.73, 0.01)
+ Rotation: (-90.00, 180.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 0.066667, 0.066667, 0.066667
+ Material: Plastic
+ Transparency: 0.00
+
+Part 671:
+ Name: Part_167
+ Position: (20.51, 11.66, 0.04)
+ Rotation: (-90.00, 0.00, 0.00)
+ Shape: Cylinder
+ Size: (0.36, 0.36, 0.20)
+ Color: 1.000000, 0.000000, 0.000000
+ Material: Plastic
+ Transparency: 0.00
+
+Part 672:
+ Name: Head
+ Position: (0.00, 18.39, 17.92)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (8.17, 4.09, 4.09)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Front = rbxasset://textures/face.png
+
+Part 673:
+ Name: Torso
+ Position: (0.00, 12.26, 17.92)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (8.17, 8.17, 4.09)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Front = rbxassetid://14291226854
+
+Part 674:
+ Name: Left Arm
+ Position: (-6.13, 12.26, 17.92)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (4.09, 8.17, 4.09)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+
+Part 675:
+ Name: Right Arm
+ Position: (6.13, 12.26, 17.92)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (4.09, 8.17, 4.09)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+
+Part 676:
+ Name: Left Leg
+ Position: (-2.04, 4.09, 17.92)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (4.09, 8.17, 4.09)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+
+Part 677:
+ Name: Right Leg
+ Position: (2.04, 4.09, 17.92)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (4.09, 8.17, 4.09)
+ Color: 0.972549, 0.972549, 0.972549
+ Material: Plastic
+ Transparency: 0.00
+
+Part 678:
+ Name: HumanoidRootPart
+ Position: (0.00, 12.26, 17.92)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (8.17, 8.17, 4.09)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 1.00
+
+Part 679:
+ Name: Handle
+ Position: (0.46, 19.05, 17.74)
+ Rotation: (0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (4.09, 4.09, 4.09)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+ Mesh.SpecialMesh = rbxassetid://119147112971507
+
+]]
 }
 
 local function findSyncEndpoint(): RemoteFunction?
