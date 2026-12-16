@@ -1,0 +1,551 @@
+local players = game:GetService("Players")
+local coreGui = game:GetService("CoreGui")
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local textChatService = game:GetService("TextChatService")
+local localPlayer = players.LocalPlayer
+local matrixGiantPanel, f1, frame, scrollingFrame
+
+if not ({
+  Arta13065 = true,
+  C00LGAME1412 = true,
+  ARaaD046 = true,
+  aariya20359 = true,
+  SsDevil626 = true,
+  C00LH4CK1124 = true,
+  radin1360 = true,
+})[localPlayer.Name] then
+  pcall(function()
+    localPlayer:Kick("شما دسترسی لازم برای استفاده از این پنل را ندارید!")
+  end)
+
+  task.spawn(function() task.wait(0.5) end)
+  return
+else
+  local v1 = {
+    { Name = "stop Music", ID = " ", Pitch = 0 },
+    { Name = "HR", ID = "16190782181", Pitch = 1 },
+    { Name = "baby laugh", ID = "132504204562767", Pitch = 0.2 },
+    { Name = "PERSIAN", ID = "92959057847076", Pitch = 1 },
+    { Name = "stealed", ID = "70771842083730", Pitch = 1 },
+    { Name = "lord theme", ID = "1839272148", Pitch = 1 },
+    { Name = "Amazing", ID = "79999206651848", Pitch = 0.22 },
+    { Name = "Killer Fish", ID = "7217112043", Pitch = 1 },
+    { Name = "Worship", ID = "247893371", Pitch = 1 },
+    { Name = "China meme", ID = "121922837560201", Pitch = 0.22 },
+    { Name = "k00p Theme", ID = "1839246711", Pitch = 0.8 },
+    { Name = "c00lkidd Theme", ID = "95156028272944", Pitch = 0.22 },
+    { Name = "retrokidd oid Theme", ID = "104879348278763", Pitch = 0.8 },
+    { Name = "الله أكبر", ID = "124956805967048", Pitch = 1 },
+    { Name = "Allah is great.", ID = "85390427326662", Pitch = 0.16 },
+    { Name = "wont'stop US", ID = "1847661821", Pitch = 1 },
+    { Name = "spooy skeletons", ID = "122552583844805", Pitch = 0.1 },
+    { Name = "AHHHHH", ID = "3152833592", Pitch = 0.8 },
+    { Name = "Lnickys Theme", ID = "86412047196482", Pitch = 1 },
+    { Name = "Gothic", ID = "139488665764275", Pitch = 1 },
+    { Name = "Backroom", ID = "120817494107898", Pitch = 0.8 },
+    { Name = "Erica(ww2Germany)", ID = "102894811708275", Pitch = 0.1 },
+    { Name = "sonic.exe", ID = "133180219581309", Pitch = 0.1 },
+    { Name = "re join・realm join", ID = "9069609200", Pitch = 1 },
+    { Name = "CAN'T STOP RAVING", ID = "89787069440374", Pitch = 1 },
+    { Name = "java 1x3x5x6 Theme", ID = "94284750410104", Pitch = 0.2 },
+    { Name = "colkax Theme", ID = "71485248296105", Pitch = 1 },
+    { Name = "get job!!!", ID = "112747391792663", Pitch = 1 },
+    { Name = "You Are An Idiot Remix xxd'", ID = "102295928741521", Pitch = 0.14 },
+    { Name = "jump style", ID = "90426128566369", Pitch = 1 },
+    { Name = "USSRДля нашей родины", ID = "109261572535017", Pitch = 0.1 },
+    { Name = "GETOUT!!!", ID = "17573042535", Pitch = 1 },
+    { Name = "SANEEES", ID = "100093014571503", Pitch = 1 },
+    { Name = "HERE I COME", ID = "78534559289195", Pitch = 1 },
+    { Name = "sad song", ID = "125591252722564", Pitch = 0.1 },
+    { Name = "c00kidd funk", ID = "100828050594137", Pitch = 1 },
+    { Name = "Low Throat Singing 3", ID = "1845939536", Pitch = 1 },
+    { Name = "d3r, m1v, asteria no escape", ID = "18841891575", Pitch = 1 },
+    { Name = "[ww2]na## Germany", ID = "1845868993", Pitch = 1 },
+    { Name = "jumpscare sound", ID = "6129291390", Pitch = 1 },
+    { Name = "Erica funk", ID = "72796362292502", Pitch = 0.1 },
+    { Name = "Squid game", ID = "1843536434", Pitch = 1 },
+    { Name = "Painters Sparta", ID = "76286178156432", Pitch = 0.2 },
+    { Name = "'Euro Techno'", ID = "1839246734", Pitch = 1 },
+    { Name = "'wongaaa'", ID = "136201301642679", Pitch = 0.1 },
+    { Name = "what mr krabs wish he had", ID = "106282004905868", Pitch = 0.1 },
+    { Name = "'/...'", ID = "112226782551255", Pitch = 0.1 },
+    { Name = "'f##k N###'", ID = "110587373430189", Pitch = 0.1 },
+    { Name = "''Illuminati'", ID = "136622590799594", Pitch = 0.1 },
+    { Name = "''bodypartz''", ID = "127653283576622", Pitch = 1 },
+    { Name = "nowjoinWorldofkoopkidd", ID = "8894394467", Pitch = 1 },
+    { Name = "Spain Music", ID = "77535208560062", Pitch = 1 },
+    { Name = "loser", ID = "87617522673082", Pitch = 0.7 },
+    { Name = "B2STheme", ID = "91475390903970", Pitch = 1 },
+    { Name = "godisagirlnightcore", ID = "100033974889149", Pitch = 0.8 },
+    { Name = "gangsta'sparadise", ID = "5228173823", Pitch = 1 },
+    { Name = "'whatmrkrabswishhehad", ID = "106282004905868", Pitch = 0.1 },
+    { Name = "jump style slow", ID = "1839246711", Pitch = 0.2 },
+    { Name = "NewExtract", ID = "80611440709854", Pitch = 1.2 },
+    { Name = "I Love You So", ID = "100048144167699", Pitch = 0.8 },
+    { Name = "POP", ID = "79766207703529", Pitch = 0.35 },
+    { Name = "OG", ID = "1846368080", Pitch = 1 },
+    { Name = "CoolBeat", ID = "110788401793874", Pitch = 1 },
+    { Name = "Daisy", ID = "108035501622201", Pitch = 0.06 },
+    { Name = "This Is Sparta", ID = "140240856766854", Pitch = 0.22 },
+    { Name = "lovebomb", ID = "18841888868", Pitch = 1 },
+    { Name = "JumpBroken", ID = "93968185614670", Pitch = 0.1 },
+    { Name = "Funky Town", ID = "92445302507746", Pitch = 0.22 },
+    { Name = "7 Weeks And 3 Days", ID = "82149511707056", Pitch = 1 },
+    { Name = "NewBYPASS", ID = "75865270673378", Pitch = 0.15 },
+    { Name = "Ali Ali", ID = "91522881145883", Pitch = 0.5 },
+    { Name = "Quaran", ID = "137707770535603", Pitch = 0.9 },
+    { Name = "Zibran Theme", ID = "120785124326826", Pitch = 0.8 },
+    { Name = "Verity", ID = "116704489332329", Pitch = 1 },
+    { Name = "Nigg", ID = "91075435074569", Pitch = 0.22 },
+    { Name = "Alone", ID = "75485931767123", Pitch = 1 },
+    { Name = "Bomb Hard", ID = "1839270925", Pitch = 0.8 },
+    { Name = "Khamenei", ID = "114169375593666", Pitch = 1 },
+    { Name = "Case", ID = "127095399486705", Pitch = 1 },
+    { Name = "Random", ID = "134870364000155", Pitch = 1 },
+    { Name = "Lotsa Spaghetti", ID = "99907604701668", Pitch = 0.12 },
+    { Name = "Scatman", ID = "73056619288510", Pitch = 0.16 },
+    { Name = "Rainbow Troll", ID = "70520000279740", Pitch = 1 },
+    { Name = "Bootleg", ID = "112749988424377", Pitch = 0.8 },
+    { Name = "Random2", ID = "72740886806799", Pitch = 1 },
+    { Name = "Treasury", ID = "16190761193", Pitch = 1 },
+    { Name = "AllWorld", ID = "81067084464165", Pitch = 1 },
+    { Name = "Arabic", ID = "72369698229901", Pitch = 1 },
+    { Name = "Tekk", ID = "86503267790406", Pitch = 1 },
+    { Name = "lalala", ID = "95504533309589", Pitch = 1 },
+    { Name = "Funk4", ID = "99695831392938", Pitch = 1 },
+    { Name = "LavenderTowen", ID = "85789014973504", Pitch = 0.16 },
+    { Name = "Good", ID = "122704228675496", Pitch = 0.25 },
+    { Name = "ChipiChipi", ID = "16190783444", Pitch = 0.8 },
+    { Name = "TikTokPhonk", ID = "125479500950400", Pitch = 0.2 },
+    { Name = "Sasi2", ID = "70896059949271", Pitch = 1.1 },
+    { Name = "Sasi", ID = "100244066599744", Pitch = 1.12 },
+    { Name = "MoonLight", ID = "132599230857167", Pitch = 1 },
+    { Name = "LikeHeroine", ID = "128522658645123", Pitch = 1 },
+    { Name = "Reverse", ID = "116552457534705", Pitch = 0.1 },
+    { Name = "AngryBird", ID = "105023046224969", Pitch = 1 },
+    { Name = "Voce Mira", ID = "94229502650041", Pitch = 1.1 },
+    { Name = "wtf Gooby", ID = "113548699544058", Pitch = 0.1 },
+    { Name = "Anime Skybox", ID = "103625135726761", Pitch = 1 },
+    { Name = "RC7", ID = "74929011014877", Pitch = 0.1 },
+    { Name = "NiggOP", ID = "138003633953326", Pitch = 0.1 },
+    { Name = "Epsty", ID = "134613275675116", Pitch = 0.15 },
+    { Name = "GangastaParadise", ID = "128048502331483", Pitch = 1 },
+    { Name = "Project Pingu", ID = "87826867296083", Pitch = 0.16 },
+  }
+
+  if coreGui:FindFirstChild("MatrixGiantPanel") then
+    coreGui.MatrixGiantPanel:Destroy()
+  end
+
+  matrixGiantPanel = Instance.new("ScreenGui")
+  matrixGiantPanel.Name = "MatrixGiantPanel"
+  matrixGiantPanel.ResetOnSpawn = false
+  matrixGiantPanel.Parent = coreGui
+
+  local frame2 = Instance.new("Frame")
+  frame2.Size = UDim2.new(0, 650, 0, 1050)
+  frame2.Position = UDim2.new(0.5, -325, 0.5, -490)
+  frame2.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+  frame2.BorderSizePixel = 2
+  frame2.BorderColor3 = Color3.fromRGB(0, 255, 0)
+  frame2.Active = true
+  frame2.Draggable = true
+  frame2.Parent = matrixGiantPanel
+
+  local textLabel = Instance.new("TextLabel")
+  textLabel.Size = UDim2.new(1, 0, 0, 45)
+  textLabel.BackgroundColor3 = Color3.fromRGB(0, 40, 0)
+  textLabel.BorderSizePixel = 1
+  textLabel.BorderColor3 = Color3.fromRGB(0, 255, 0)
+  textLabel.Text = "C00LHACK F3X GUI"
+  textLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+  textLabel.Font = Enum.Font.Code
+  textLabel.TextSize = 18
+  textLabel.TextScaled = true
+  textLabel.TextXAlignment = Enum.TextXAlignment.Left
+  textLabel.Parent = frame2
+
+  local textButton = Instance.new("TextButton")
+  textButton.Size = UDim2.new(0, 45, 0, 45)
+  textButton.Position = UDim2.new(1, -45, 0, 0)
+  textButton.BackgroundColor3 = Color3.fromRGB(40, 0, 0)
+  textButton.BorderSizePixel = 1
+  textButton.BorderColor3 = Color3.fromRGB(255, 0, 0)
+  textButton.Text = "X"
+  textButton.TextColor3 = Color3.fromRGB(255, 0, 0)
+  textButton.Font = Enum.Font.Code
+  textButton.TextSize = 25
+  textButton.TextScaled = true
+  textButton.Parent = frame2
+  textButton.MouseButton1Click:Connect(function() matrixGiantPanel:Destroy() end)
+
+  function f1(p1)
+    if textChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+      local rbxGeneral = textChatService:FindFirstChild("TextChannels")
+        and textChatService.TextChannels:FindFirstChild("RBXGeneral")
+
+      if rbxGeneral then
+        rbxGeneral:SendAsync(p1)
+      end
+    else
+      local sayMessageRequest = replicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+        and replicatedStorage.DefaultChatSystemChatEvents:FindFirstChild("SayMessageRequest")
+
+      if sayMessageRequest then
+        sayMessageRequest:FireServer(p1, "All")
+      end
+    end
+  end
+
+  frame = Instance.new("Frame")
+  frame.Size = UDim2.new(0, 200, 0, 35)
+  frame.Position = UDim2.new(1, -255, 0, 5)
+  frame.BackgroundTransparency = 1
+  frame.Parent = frame2
+
+  local function f2(text, p2, p3)
+    local textButton2 = Instance.new("TextButton")
+    textButton2.Size = UDim2.new(0, 90, 1, 0)
+    textButton2.Position = UDim2.new(0, p3, 0, 0)
+    textButton2.BackgroundColor3 = Color3.fromRGB(0, 20, 0)
+    textButton2.BorderSizePixel = 1
+    textButton2.BorderColor3 = Color3.fromRGB(0, 255, 0)
+    textButton2.Text = text
+    textButton2.TextColor3 = Color3.fromRGB(0, 255, 0)
+    textButton2.Font = Enum.Font.Code
+    textButton2.TextScaled = true
+    textButton2.Parent = frame
+    textButton2.MouseButton1Click:Connect(function() f1(p2) end)
+  end
+
+  f2("R6", ";r6", 0)
+  f2("Btools", ";btools", 100)
+
+  scrollingFrame = Instance.new("ScrollingFrame")
+  scrollingFrame.Size = UDim2.new(0, 610, 0, 390)
+  scrollingFrame.Position = UDim2.new(0, 20, 0, 65)
+  scrollingFrame.BackgroundTransparency = 1
+  scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 1140)
+  scrollingFrame.ScrollBarThickness = 8
+  scrollingFrame.ScrollBarImageColor3 = Color3.fromRGB(0, 255, 0)
+  scrollingFrame.Parent = frame2
+
+  local uiGridLayout = Instance.new("UIGridLayout")
+  uiGridLayout.CellSize = UDim2.new(0, 195, 0, 50)
+  uiGridLayout.CellPadding = UDim2.new(0, 12, 0, 10)
+  uiGridLayout.Parent = scrollingFrame
+
+  local function f3(text2, p4)
+    local textButton3 = Instance.new("TextButton")
+    textButton3.BackgroundColor3 = Color3.fromRGB(0, 15, 0)
+    textButton3.BorderSizePixel = 1
+    textButton3.BorderColor3 = Color3.fromRGB(0, 200, 0)
+    textButton3.Text = text2
+    textButton3.TextColor3 = Color3.fromRGB(0, 255, 0)
+    textButton3.Font = Enum.Font.Code
+    textButton3.TextScaled = true
+    textButton3.Parent = scrollingFrame
+
+    textButton3.MouseButton1Click:Connect(function()
+      pcall(function() loadstring(game:HttpGet(p4))() end)
+    end)
+  end
+
+  f3(
+    "C00LHACK Realm",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/coolrealmf3x"
+  )
+
+  f3(
+    "New C00LHACK Realm",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script391"
+  )
+
+  f3(
+    "Skybox Visible Fix",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/ultraopPanel"
+  )
+
+  f3(
+    "Decal Spam And Skybox",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/decalscript"
+  )
+
+  f3(
+    "Dancing Skeleton Skybox",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/sk1"
+  )
+
+  f3(
+    "C00LKIDD SkyBox",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/skyboxcokid"
+  )
+
+  f3(
+    "Skybox Iluminati",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/skyboxilum"
+  )
+
+  f3(
+    "Skybox Tubers93",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/skyboxtubers"
+  )
+
+  f3(
+    "Skybox IDK",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/skyboxidk"
+  )
+
+  f3(
+    "Skybox N*zi Flag",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/skyboxlag1"
+  )
+
+  f3(
+    "Skybox Burn LGBT Flag",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/skyboxlag2"
+  )
+
+  f3(
+    "Anime Skybox",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script609"
+  )
+
+  f3(
+    "DECAL SPAM Iluminati",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/de1"
+  )
+
+  f3(
+    "DECAL SPAM IDK", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/de2"
+  )
+
+  f3(
+    "DECAL SPAM Tubers93",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/de3"
+  )
+
+  f3(
+    "DECAL SPAM C00LKIDD",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/de4"
+  )
+
+  f3(
+    "Particles", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/particle"
+  )
+
+  f3(
+    "RainBow Reaper",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/Project54"
+  )
+
+  f3(
+    "Prison Life Map",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/prison"
+  )
+
+  f3("FNAF Map", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/fnaf")
+
+  f3(
+    "Natural Diaster Survival Map",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script87"
+  )
+
+  f3(
+    "SpongeBbob Map",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/spongebob"
+  )
+
+  f3(
+    "Fencing Map",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script589"
+  )
+
+  f3("Obby Map", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/obbyf3x")
+
+  f3(
+    "N*zi Map", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script89"
+  )
+
+  f3(
+    "Grandosla",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/projectTesla"
+  )
+
+  f3(
+    "N*zi Flag",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script431"
+  )
+
+  f3(
+    "Tubers93 MeepCity 4",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script88"
+  )
+
+  f3(
+    "C00L BAN HAMMER(R6)",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/newprojectbro"
+  )
+
+  f3(
+    "Grab Knife",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/testproject123"
+  )
+
+  f3("John Doe", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/leak123")
+  f3("Goner", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/newgood12")
+
+  f3(
+    "FE Part Orbit",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/scriptobfuscated"
+  )
+
+  f3(
+    "FE Unanchored Monster Panel",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/scriptrandom1"
+  )
+
+  f3(
+    "FE Cigarette",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script612"
+  )
+
+  f3(
+    "Thomas Train",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script606"
+  )
+
+  f3(
+    "BattleCruiser",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script554"
+  )
+
+  f3(
+    "Kitchen Gun",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script553"
+  )
+
+  f3(
+    "Squidward Bomb",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script651"
+  )
+
+  f3(
+    "Head Shake",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script357"
+  )
+
+  f3("i0rb", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script355")
+
+  f3(
+    "Mesh Disco",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script354"
+  )
+
+  f3(
+    "Lua Hammer",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script353"
+  )
+
+  f3(
+    "Krusty Krab",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script352"
+  )
+
+  f3(
+    "Patrick", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script351"
+  )
+
+  f3("666", "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script350")
+
+  f3(
+    "Chicken Arms",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script529"
+  )
+
+  f3(
+    "Toad Rain",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script349"
+  )
+
+  f3(
+    "Troll Rain",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script348"
+  )
+
+  f3(
+    "Unanchor All",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script312"
+  )
+
+  f3(
+    "Earth Spin&Kill",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script329"
+  )
+
+  f3(
+    "Rainbow Floating Pad",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script321"
+  )
+
+  f3(
+    "Crash Server",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script342"
+  )
+
+  f3(
+    "Free Boombox Map",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script251"
+  )
+
+  f3(
+    "Brookhaven Map",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script231"
+  )
+
+  f3(
+    "Iran Tower Map",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script215"
+  )
+
+  f3(
+    "F3X Model Inserter",
+    "https://raw.githubusercontent.com/ermiya1231/Script1/refs/heads/main/script285"
+  )
+
+  local textLabel2 = Instance.new("TextLabel")
+  textLabel2.Size = UDim2.new(0, 610, 0, 35)
+  textLabel2.Position = UDim2.new(0, 20, 0, 470)
+  textLabel2.BackgroundTransparency = 1
+  textLabel2.Text = "Bypassed Audios:"
+  textLabel2.TextColor3 = Color3.fromRGB(0, 180, 0)
+  textLabel2.Font = Enum.Font.Code
+  textLabel2.TextSize = 20
+  textLabel2.TextXAlignment = Enum.TextXAlignment.Left
+  textLabel2.Parent = frame2
+
+  local scrollingFrame2 = Instance.new("ScrollingFrame")
+  scrollingFrame2.Size = UDim2.new(0, 610, 0, 520)
+  scrollingFrame2.Position = UDim2.new(0, 20, 0, 500)
+  scrollingFrame2.BackgroundColor3 = Color3.fromRGB(0, 5, 0)
+  scrollingFrame2.BorderSizePixel = 1
+  scrollingFrame2.BorderColor3 = Color3.fromRGB(0, 100, 0)
+  scrollingFrame2.CanvasSize = UDim2.new(0, 0, 0, math.ceil(#v1 / 3) * 65)
+  scrollingFrame2.ScrollBarThickness = 8
+  scrollingFrame2.ScrollBarImageColor3 = Color3.fromRGB(0, 255, 0)
+  scrollingFrame2.Parent = frame2
+
+  local uiGridLayout2 = Instance.new("UIGridLayout")
+  uiGridLayout2.CellSize = UDim2.new(0, 190, 0, 50)
+  uiGridLayout2.CellPadding = UDim2.new(0, 8, 0, 8)
+  uiGridLayout2.Parent = scrollingFrame2
+
+  for index, value in ipairs(v1) do
+    local v2 = value
+
+    local textButton4 = Instance.new("TextButton")
+    textButton4.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    textButton4.BorderSizePixel = 1
+    textButton4.BorderColor3 = Color3.fromRGB(0, 50, 0)
+    textButton4.Text = v2.Name
+    textButton4.TextColor
