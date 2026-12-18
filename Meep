@@ -43,15 +43,6 @@ end
 
 local RawData = [[
 
-Part 1:
- Position: (0.00, 0.00, 0.00)
- Rotation: (-0.00, 0.00, 0.00)
- Shape: Terrain
- Size: (2044.00, 252.00, 2044.00)
- Color: 0.6392157, 0.6352941, 0.6470588
- Material: Plastic
- Transparency: 0.00
-
 Part 2:
  Position: (110.95, 66.15, -3.33)
  Rotation: (-0.00, 0.00, 0.00)
