@@ -1,4 +1,4 @@
-local MyTargetID = "118295852241906" -- آیدی دکال
+local MyTargetID = "94633062646616" -- آیدی دکال
 
 local player = game.Players.LocalPlayer
 local tool
