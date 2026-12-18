@@ -6197,7 +6197,7 @@ local function BuildAndVerifyMap(data)
     print("مرحله ۳: ساخت آنی پارت‌ها...")
     local partsToBuild = {}
     
-    local cleanData = data:gsub("%-%- Part %d+", "|||")
+    local cleanData = data:gsub("Part%s+%d+:", "|||")
     for partBlock in cleanData:gmatch("([^|]+)") do
         local x, y, z = partBlock:match("Position:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
         if x and y and z then
