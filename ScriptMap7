@@ -1,0 +1,1489 @@
+
+local LIGHT_ALL_PARTS = false
+local GLOBAL_LIGHT_RANGE = 20
+local GLOBAL_LIGHT_BRIGHTNESS = 0.011
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Player = Players.LocalPlayer
+
+-- پیدا کردن سریع ابزار F3X
+local tool
+for _, v in ipairs(Player:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end
+if not tool then for _, v in ipairs(ReplicatedStorage:GetDescendants()) do if v.Name == "SyncAPI" then tool = v.Parent break end end end
+if not tool or not tool:FindFirstChild("SyncAPI") then warn("خطا: ابزار F3X پیدا نشد!") return end
+
+local remote = tool.SyncAPI.ServerEndpoint
+local ActiveSyncs = 0
+
+local function FireMassiveSync(action, dataArray, extraArg)
+    if not dataArray or #dataArray == 0 then return end
+    ActiveSyncs = ActiveSyncs + 1
+    task.spawn(function()
+        pcall(function()
+            if extraArg ~= nil then 
+                remote:InvokeServer(action, dataArray, extraArg)
+            else 
+                remote:InvokeServer(action, dataArray) 
+            end
+        end)
+        ActiveSyncs = ActiveSyncs - 1
+    end)
+end
+
+local function safeNum(val, default) return tonumber(val) or default or 0 end
+
+local function SetFreeze(state)
+    local char = Player.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        char.HumanoidRootPart.Anchored = state
+    end
+end
+
+local RawData = [[
+
+
+Part 2:
+ Position: (133.09, -36.55, 116.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 3:
+ Position: (133.09, -38.75, 117.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 4:
+ Position: (132.09, -37.95, 116.88)
+ Rotation: (-0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 5:
+ Position: (133.09, -38.75, 115.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 6:
+ Position: (131.09, -38.75, 117.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 7:
+ Position: (131.09, -38.75, 115.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 8:
+ Position: (-28.91, -36.55, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 9:
+ Position: (-27.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 10:
+ Position: (-28.91, -37.95, 33.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 11:
+ Position: (-29.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 12:
+ Position: (-27.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 13:
+ Position: (-29.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 14:
+ Position: (133.09, -36.55, 111.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 15:
+ Position: (133.09, -38.75, 112.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 16:
+ Position: (132.09, -37.95, 111.88)
+ Rotation: (-0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 17:
+ Position: (133.09, -38.75, 110.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 18:
+ Position: (131.09, -38.75, 112.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 19:
+ Position: (131.09, -38.75, 110.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 20:
+ Position: (133.09, -36.55, 121.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 21:
+ Position: (133.09, -38.75, 122.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 22:
+ Position: (132.09, -37.95, 121.88)
+ Rotation: (-0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 23:
+ Position: (133.09, -38.75, 120.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 24:
+ Position: (131.09, -38.75, 122.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 25:
+ Position: (131.09, -38.75, 120.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 26:
+ Position: (133.09, -36.55, 131.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 27:
+ Position: (133.09, -38.75, 132.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 28:
+ Position: (132.09, -37.95, 131.88)
+ Rotation: (-0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 29:
+ Position: (133.09, -38.75, 130.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 30:
+ Position: (131.09, -38.75, 132.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 31:
+ Position: (131.09, -38.75, 130.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 32:
+ Position: (-23.91, -36.55, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 33:
+ Position: (-22.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+
+Part 34:
+ Position: (-23.91, -37.95, 33.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 35:
+ Position: (-24.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 36:
+ Position: (-22.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 37:
+ Position: (-24.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 38:
+ Position: (-18.91, -36.55, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 39:
+ Position: (-17.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 40:
+ Position: (-18.91, -37.95, 33.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 41:
+ Position: (-19.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 42:
+ Position: (-17.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 43:
+ Position: (-19.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 44:
+ Position: (-33.91, -36.55, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 45:
+ Position: (-32.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 46:
+ Position: (-33.91, -37.95, 33.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 47:
+ Position: (-34.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 48:
+ Position: (-32.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 49:
+ Position: (-34.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 50:
+ Position: (-13.91, -36.55, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 51:
+ Position: (-12.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 52:
+ Position: (-13.91, -37.95, 33.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 53:
+ Position: (-14.91, -38.75, 32.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 54:
+ Position: (-12.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 55:
+ Position: (-14.91, -38.75, 34.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 56:
+ Position: (133.09, -36.55, 126.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 2.40, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 57:
+ Position: (133.09, -38.75, 127.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 58:
+ Position: (132.09, -37.95, 126.88)
+ Rotation: (-0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 0.40, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 59:
+ Position: (133.09, -38.75, 125.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 60:
+ Position: (131.09, -38.75, 127.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 61:
+ Position: (131.09, -38.75, 125.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 62:
+ Position: (-98.91, -19.95, 88.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (17.00, 13.20, 15.00)
+ Color: 0.156863, 0.498039, 0.278431
+ Material: Plastic
+ Transparency: 0.00
+ MeshId = 1290033
+ MeshScale = (14.00, 10.00, 14.00)
+
+Part 63:
+ Position: (-102.41, -39.55, 80.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.40, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 64:
+ Position: (-97.41, -39.35, 85.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.80, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 65:
+ Position: (-99.41, -32.55, 88.38)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (2.00, 12.00, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+ MeshId = 
+ MeshScale = (1.00, 1.30, 1.00)
+
+Part 66:
+ Position: (-98.91, -39.15, 86.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (3.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+
+Part 67:
+ Position: (-97.91, -39.35, 88.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.80, 3.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 68:
+ Position: (-99.91, -39.15, 88.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.20, 1.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 69:
+ Position: (-100.41, -39.55, 87.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.40, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 70:
+ Position: (-101.41, -39.35, 88.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.80, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 71:
+ Position: (-97.91, -39.35, 90.38)
+ Rotation: (-0.00, 179.99, 0.00)
+ Shape: Block
+ Size: (1.00, 0.80, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 72:
+ Position: (-104.41, -39.55, 95.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.40, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 73:
+ Position: (-104.91, -39.15, 96.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.40, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 74:
+ Position: (-104.91, -39.55, 97.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (1.00, 0.40, 2.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+
+Part 75:
+ Position: (-89.41, -37.75, 173.38)
+ Rotation: (0.00, -90.00, 180.00)
+ Shape: Ball
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.156863, 0.498039, 0.278431
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2052212
+ Decal.Front = 2052212
+ Decal.Bottom = 2052212
+ Decal.Back = 2052212
+ Decal.Right = 2052212
+ Decal.Top = 2052212
+ MeshId = 
+ MeshScale = (1.25, 1.25, 1.25)
+
+Part 76:
+ Position: (-88.91, -37.75, 147.88)
+ Rotation: (0.00, -90.00, 180.00)
+ Shape: Ball
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.156863, 0.498039, 0.278431
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2052212
+ Decal.Front = 2052212
+ Decal.Bottom = 2052212
+ Decal.Back = 2052212
+ Decal.Right = 2052212
+ Decal.Top = 2052212
+ MeshId = 
+ MeshScale = (1.25, 1.25, 1.25)
+
+Part 77:
+ Position: (-89.41, -37.75, 29.38)
+ Rotation: (0.00, -90.00, 180.00)
+ Shape: Ball
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.156863, 0.498039, 0.278431
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2052212
+ Decal.Front = 2052212
+ Decal.Bottom = 2052212
+ Decal.Back = 2052212
+ Decal.Right = 2052212
+ Decal.Top = 2052212
+ MeshId = 
+ MeshScale = (1.25, 1.25, 1.25)
+
+Part 78:
+ Position: (-88.91, -37.75, 3.88)
+ Rotation: (0.00, -90.00, 180.00)
+ Shape: Ball
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.156863, 0.498039, 0.278431
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2052212
+ Decal.Front = 2052212
+ Decal.Bottom = 2052212
+ Decal.Back = 2052212
+ Decal.Right = 2052212
+ Decal.Top = 2052212
+ MeshId = 
+ MeshScale = (1.25, 1.25, 1.25)
+
+Part 79:
+ Position: (-3.41, -39.95, -19.62)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (512.00, 0.40, 512.00)
+ Color: 0.156863, 0.498039, 0.278431
+ Material: Plastic
+ Transparency: 0.00
+
+Part 80:
+ Position: (52.09, -38.95, 104.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (4.00, 0.80, 4.00)
+ Color: 0.898039, 0.894118, 0.874510
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Top = 3532232
+
+Part 81:
+ Position: (-83.91, -19.35, 89.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (1.00, 40.00, 40.00)
+ Color: 0.898039, 0.894118, 0.874510
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 13341174
+
+Part 82:
+ Position: (177.59, -39.25, 100.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.00, 1.00, 4.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 83:
+ Position: (-22.41, -37.75, 90.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (76.00, 1.00, 76.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 84:
+ Position: (108.59, -37.75, 82.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 3.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 85:
+ Position: (108.59, -38.25, 159.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 2.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 86:
+ Position: (108.59, -38.25, 81.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 2.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 87:
+ Position: (108.59, -38.75, 160.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 88:
+ Position: (108.59, -38.75, 80.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 1.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 89:
+ Position: (108.59, -36.75, 156.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 5.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 90:
+ Position: (108.59, -37.25, 157.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 4.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 91:
+ Position: (108.59, -37.75, 158.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 3.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 92:
+ Position: (44.59, -39.55, 88.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (263.00, 0.40, 204.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 93:
+ Position: (108.59, -35.25, 87.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 8.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 94:
+ Position: (108.59, -37.25, 83.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 4.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 95:
+ Position: (108.59, -36.75, 84.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 5.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+
+Part 96:
+ Position: (108.59, -35.75, 86.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 7.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 97:
+ Position: (108.59, -36.25, 85.88)
+ Rotation: (-0.00, -90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 6.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 98:
+ Position: (-85.41, -34.25, 160.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.00, 10.00, 1.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 99:
+ Position: (43.59, 0.25, 189.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (260.00, 79.00, 2.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 100:
+ Position: (-85.41, 0.25, 88.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.00, 79.00, 129.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 101:
+ Position: (174.59, 0.25, 88.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.00, 79.00, 203.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 102:
+ Position: (-85.41, 5.25, 160.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.00, 69.00, 15.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 103:
+ Position: (-85.41, -34.25, 164.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (1.00, 10.00, 7.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.75
+
+Part 104:
+ Position: (43.59, 0.25, -11.62)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (260.00, 79.00, 2.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 105:
+ Position: (-85.41, 0.25, 178.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.00, 79.00, 20.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 106:
+ Position: (108.59, -35.75, 154.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 7.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 107:
+ Position: (64.59, -37.75, 34.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (19.00, 1.00, 19.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 108:
+ Position: (64.59, -36.75, 34.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (17.00, 1.00, 17.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 109:
+ Position: (108.59, -36.25, 155.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 6.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 110:
+ Position: (108.59, -35.25, 153.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (1.00, 8.00, 8.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 111:
+ Position: (64.59, -38.75, 34.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (21.00, 1.00, 21.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 112:
+ Position: (177.59, -39.25, 73.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (2.00, 1.00, 4.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 113:
+ Position: (-85.41, -34.25, 16.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (2.00, 10.00, 1.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 114:
+ Position: (-85.41, 0.25, -0.62)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (2.00, 79.00, 20.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 115:
+ Position: (-85.41, 5.25, 16.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (2.00, 69.00, 15.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+
+Part 116:
+ Position: (-85.41, -34.25, 12.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 10.00, 7.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.75
+
+Part 117:
+ Position: (-85.41, -34.25, 20.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (1.00, 10.00, 7.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.75
+
+Part 118:
+ Position: (-85.41, -34.25, 156.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (1.00, 10.00, 7.00)
+ Color: 0.050980, 0.411765, 0.674510
+ Material: Plastic
+ Transparency: 0.75
+
+Part 119:
+ Position: (56.09, -37.35, 150.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2868810
+ Decal.Top = 2868780
+ Decal.Back = 2868780
+ Decal.Right = 2868810
+ Decal.Front = 2868780
+ Decal.Bottom = 2868780
+
+Part 120:
+ Position: (56.09, -37.35, 155.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2868810
+ Decal.Top = 2868780
+ Decal.Back = 2868780
+ Decal.Right = 2868810
+ Decal.Front = 2868780
+ Decal.Bottom = 2868780
+
+Part 121:
+ Position: (60.09, -37.35, 152.88)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2868810
+ Decal.Top = 2868780
+ Decal.Back = 2868780
+ Decal.Right = 2868810
+ Decal.Front = 2868780
+ Decal.Bottom = 2868780
+
+Part 122:
+ Position: (57.09, -33.35, 152.88)
+ Rotation: (0.00, 90.00, 0.00)
+ Shape: Block
+ Size: (4.00, 4.00, 4.00)
+ Color: 0.411765, 0.250980, 0.156863
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Left = 2868810
+ Decal.Top = 2868780
+ Decal.Back = 2868780
+ Decal.Right = 2868810
+ Decal.Front = 2868780
+ Decal.Bottom = 2868780
+
+Part 123:
+ Position: (-22.41, -38.75, 90.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (80.00, 1.00, 80.00)
+ Color: 0.388235, 0.372549, 0.384314
+ Material: Plastic
+ Transparency: 0.00
+
+Part 124:
+ Position: (44.59, 40.35, 88.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (264.00, 1.20, 205.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Top = 2861466
+
+Part 125:
+ Position: (-22.41, -36.75, 90.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (72.00, 1.00, 72.00)
+ Color: 0.105882, 0.164706, 0.207843
+ Material: Plastic
+ Transparency: 0.00
+
+Part 126:
+ Position: (108.59, -34.85, 120.88)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (10.00, 9.00, 65.00)
+ Color: 0.105882, 0.164706, 0.207843
+ Material: Plastic
+ Transparency: 0.00
+
+Part 127:
+ Position: (64.59, -35.75, 34.38)
+ Rotation: (-0.00, 180.00, 0.00)
+ Shape: Block
+ Size: (15.00, 1.00, 15.00)
+ Color: 0.105882, 0.164706, 0.207843
+ Material: Plastic
+ Transparency: 0.00
+
+Part 128:
+ Position: (-120.77, -38.04, 20.82)
+ Rotation: (-0.00, 0.00, 0.00)
+ Shape: Block
+ Size: (12.00, 1.00, 12.00)
+ Color: 0.639216, 0.635294, 0.647059
+ Material: Plastic
+ Transparency: 0.00
+ Decal.Top = rbxasset://textures/SpawnLocation.png
+
+
+]]
+
+local function BuildAndVerifyMap(data)
+    print("مرحله ۳: ساخت آنی پارت‌ها...")
+    local partsToBuild = {}
+    
+    local cleanData = data:gsub("Part%s+%d+:", "|||")
+    for partBlock in cleanData:gmatch("([^|]+)") do
+        local x, y, z = partBlock:match("Position:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+        if x and y and z then
+            local rx, ry, rz = partBlock:match("Rotation:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+            local sx, sy, sz = partBlock:match("Size:%s*%(([^,]+),%s*([^,]+),%s*([^)]+)%)")
+            local shape = partBlock:match("Shape:%s*([%a%d]+)")
+            local r, g, b = partBlock:match("Color:%s*([^,]+),%s*([^,]+),%s*([^%s\r\n]+)")
+            local mat = partBlock:match("Material:%s*([%a%d]+)")
+            local trans = partBlock:match("Transparency:%s*([%d%.]+)")
+            local decalFace, decalId = partBlock:match("Decal%.(%a+)%s*=%s*(%d+)")
+            
+            local meshType = partBlock:match("MeshType:%s*(%a+)")
+            local meshId = partBlock:match("MeshId:%s*(%S+)") or partBlock:match("Mesh:%s*(%S+)")
+            local textureId = partBlock:match("TextureId:%s*(%S+)") or partBlock:match("Texture:%s*(%S+)")
+            
+            local msStr = partBlock:match("MeshScale:%s*([^\n\r]+)")
+            local msX, msY, msZ = 1, 1, 1
+            if msStr then
+                local ex, ey, ez = msStr:match("([%d%.]+)%s*,%s*([%d%.]+)%s*,%s*([%d%.]+)")
+                if ex and ey and ez then msX, msY, msZ = ex, ey, ez end
+            end
+            
+            local hasLight = partBlock:match("Light:%s*[Tt]rue") and true or false
+            local hasFire = partBlock:match("Fire:%s*[Tt]rue") and true or false
+            
+            local f3xShape = "Normal"
+            if partBlock:match("SpawnPoint:%s*[Tt]rue") then f3xShape = "Spawn"
+            elseif shape == "Cylinder" then f3xShape = "Cylinder"
+            elseif shape == "Ball" or shape == "Sphere" then f3xShape = "Ball"
+            elseif shape == "Wedge" then f3xShape = "Wedge" end
+            
+            local pColor = Color3.new(1, 1, 1)
+            if r and g and b then
+                local rn, gn, bn = safeNum(r), safeNum(g), safeNum(b)
+                if rn > 1 or gn > 1 or bn > 1 then pColor = Color3.fromRGB(rn, gn, bn)
+                else pColor = Color3.new(rn, gn, bn) end
+            end
+            
+            table.insert(partsToBuild, {
+                pos = Vector3.new(safeNum(x), safeNum(y), safeNum(z)),
+                rot = Vector3.new(safeNum(rx), safeNum(ry), safeNum(rz)),
+                shape = f3xShape, size = Vector3.new(safeNum(sx,1), safeNum(sy,1), safeNum(sz,1)),
+                color = pColor, material = mat or "Plastic", transparency = safeNum(trans),
+                decalFace = decalFace, decalId = decalId, 
+                meshType = meshType, meshId = meshId, textureId = textureId, 
+                meshScale = Vector3.new(safeNum(msX, 1), safeNum(msY, 1), safeNum(msZ, 1)),
+                hasLight = hasLight, hasFire = hasFire, collision = not (partBlock:match("CanCollide:%s*[Ff]alse"))
+            })
+        end
+    end
+    
+    local totalParts = #partsToBuild
+    if totalParts == 0 then warn("خطا: پارتی یافت نشد!") return end
+
+    local batches = {
+        resize = {}, color = {}, material = {}, anchor = {}, collision = {},
+        meshCreate = {}, meshSync = {}, decalCreate = {}, decalSync = {},
+        lightCreate = {}, lightSync = {}, decorationCreate = {}
+    }
+    
+    local completed = 0
+
+    for _, pData in ipairs(partsToBuild) do
+        task.spawn(function()
+            local success, p = pcall(function()
+                local baseCFrame = CFrame.new(pData.pos) * CFrame.fromOrientation(math.rad(pData.rot.X), math.rad(pData.rot.Y), math.rad(pData.rot.Z))
+                
+                if pData.meshType == "Cylinder" then
+                    baseCFrame = baseCFrame * CFrame.Angles(0, 0, math.rad(90))
+                    pData.size = Vector3.new(pData.size.Y, pData.size.X, pData.size.Z)
+                    pData.meshScale = Vector3.new(pData.meshScale.Y, pData.meshScale.X, pData.meshScale.Z)
+                end
+                
+                return remote:InvokeServer("CreatePart", pData.shape, baseCFrame, workspace)
+            end)
+            
+            if success and p and typeof(p) == "Instance" then
+                table.insert(batches.resize, {Part = p, CFrame = p.CFrame, Size = pData.size})
+                table.insert(batches.color, {Part = p, Color = pData.color})
+                table.insert(batches.anchor, {Part = p, Anchored = true})
+                table.insert(batches.collision, {Part = p, CanCollide = pData.collision})
+                
+                local matSuccess, matEnum = pcall(function() return Enum.Material[pData.material:gsub("%s+", "")] end)
+                table.insert(batches.material, {Part = p, Material = matSuccess and matEnum or Enum.Material.Plastic, Transparency = pData.transparency})
+                
+                if pData.hasLight or LIGHT_ALL_PARTS then
+                    local targetRange = pData.hasLight and 60 or tonumber(GLOBAL_LIGHT_RANGE) or 15
+                    local targetBright = pData.hasLight and 3 or tonumber(GLOBAL_LIGHT_BRIGHTNESS) or 3
+                    
+                    table.insert(batches.lightCreate, {Part = p, LightType = "PointLight"})
+                    table.insert(batches.lightSync, {
+                        Part = p, LightType = "PointLight", Range = targetRange, 
+                        Brightness = targetBright, Color = Color3.new(1, 1, 1), Shadows = false
+                    })
+                end
+                
+                if pData.hasFire then
+                    table.insert(batches.decorationCreate, {Part = p, DecorationType = "Fire"})
+                end
+                
+                if pData.meshId or pData.meshType then
+                    table.insert(batches.meshCreate, {Part = p})
+                    local mTypeEnum = Enum.MeshType.FileMesh
+                    if pData.meshType then
+                        local meshTypeMap = {
+                            File = "FileMesh", FileMesh = "FileMesh", Block = "Brick", Brick = "Brick",
+                            Head = "Head", Sphere = "Sphere", Wedge = "Wedge", Cylinder = "Cylinder"
+                        }
+                        local mappedType = meshTypeMap[pData.meshType] or pData.meshType
+                        local typeSuccess, typeEnum = pcall(function() return Enum.MeshType[mappedType] end)
+                        if typeSuccess and typeEnum then mTypeEnum = typeEnum end
+                    end
+                    
+                    local mId, tId = "", ""
+                    if pData.meshId then local x = pData.meshId:match("%d+") if x then mId = "rbxassetid://"..x end end
+                    if pData.textureId then local x = pData.textureId:match("%d+") if x then tId = "rbxassetid://"..x end end
+                    
+                    table.insert(batches.meshSync, {
+                        Part = p, MeshType = mTypeEnum, MeshId = mId, 
+                        TextureId = tId, Scale = pData.meshScale, Offset = Vector3.new(0, 0, 0)
+                    })
+                end
+                
+                if pData.decalFace and pData.decalId and pData.decalId:match("%d+") then
+                    local formattedFace = pData.decalFace:sub(1,1):upper() .. pData.decalFace:sub(2):lower()
+                    local faceSuccess, faceEnum = pcall(function() return Enum.NormalId[formattedFace] end)
+                    if faceSuccess and faceEnum then
+                        table.insert(batches.decalCreate, {Part = p, Face = faceEnum, TextureType = "Decal"})
+                        table.insert(batches.decalSync, {Part = p, Face = faceEnum, TextureType = "Decal", Texture = "rbxassetid://"..pData.decalId:match("%d+")})
+                    end
+                end
+            end
+            completed = completed + 1
+        end)
+    end
+    
+    while completed < totalParts do RunService.Heartbeat:Wait() end
+    print("پایه‌ها ایجاد شدند! تزریق استایل‌ها...")
+    
+    FireMassiveSync("SyncResize", batches.resize)
+    FireMassiveSync("SyncColor", batches.color)
+    FireMassiveSync("SyncMaterial", batches.material)
+    FireMassiveSync("SyncAnchor", batches.anchor)
+    FireMassiveSync("SyncCollision", batches.collision)
+    
+    if #batches.lightCreate > 0 then 
+        ActiveSyncs = ActiveSyncs + 1
+        task.spawn(function()
+            pcall(function() remote:InvokeServer("CreateLights", batches.lightCreate) end)
+            pcall(function() remote:InvokeServer("SyncLighting", batches.lightSync) end)
+            ActiveSyncs = ActiveSyncs - 1
+        end)
+    end
+    
+    if #batches.decorationCreate > 0 then
+        FireMassiveSync("CreateDecorations", batches.decorationCreate)
+    end
+    
+    if #batches.meshCreate > 0 then 
+        ActiveSyncs = ActiveSyncs + 1
+        task.spawn(function()
+            pcall(function() remote:InvokeServer("CreateMeshes", batches.meshCreate) end)
+            pcall(function() remote:InvokeServer("SyncMesh", batches.meshSync) end)
+            ActiveSyncs = ActiveSyncs - 1
+        end)
+    end
+
+    if #batches.decalCreate > 0 then 
+        ActiveSyncs = ActiveSyncs + 1
+        task.spawn(function()
+            pcall(function() remote:InvokeServer("CreateTextures", batches.decalCreate) end)
+            pcall(function() remote:InvokeServer("SyncTexture", batches.decalSync) end)
+            ActiveSyncs = ActiveSyncs - 1
+        end)
+    end
+
+    while ActiveSyncs > 0 do RunService.Heartbeat:Wait() end
+    print("تزریق اطلاعات با موفقیت در سرور ثبت شد!")
+end
+
+local function RemoveAllPlayers()
+    print("مرحله ۱: پاکسازی پلیرها...")
+    local playerParts = {}
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= Player and p.Character then
+            for _, child in ipairs(p.Character:GetDescendants()) do
+                if child:IsA("BasePart") then table.insert(playerParts, child) end
+            end
+        end
+    end
+    FireMassiveSync("SetLocked", playerParts, false)
+    FireMassiveSync("Remove", playerParts)
+end
+
+local function FastClearMap()
+    print("مرحله ۲: پاکسازی مپ...")
+    local mapParts = {}
+    for _, v in ipairs(workspace:GetDescendants()) do
+        if (v:IsA("BasePart") or v:IsA("UnionOperation")) and v.Name ~= "Terrain" then
+            if not (Player.Character and v:IsDescendantOf(Player.Character)) then
+                table.insert(mapParts, v)
+            end
+        end
+    end
+    FireMassiveSync("SetLocked", mapParts, false)
+    FireMassiveSync("Remove", mapParts)
+end
+
+task.spawn(function()
+    SetFreeze(true)             
+    RemoveAllPlayers()        
+    FastClearMap()
+    while ActiveSyncs > 0 do RunService.Heartbeat:Wait() end
+    BuildAndVerifyMap(RawData)
+    SetFreeze(false)
+    
+    local p, p2 = game.Players.LocalPlayer.Character, {}
+    for _, v in pairs(workspace:GetDescendants()) do 
+        if v:IsA("SpawnLocation") then table.insert(p2, v) end 
+    end
+    if p then
+        p:PivotTo(#p2 > 0 and p2[math.random(#p2)].CFrame + Vector3.new(0, 3, 0) or CFrame.new(0, 5, 0))
+    end
+    print("عملیات با نهایت سرعت و بدون هیچ پیامی به پایان رسید! 🚀")
+end)
