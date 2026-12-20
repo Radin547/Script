@@ -1,0 +1,194 @@
+--[[
+    ═══════════════════════════════════════════════════════════
+    MAP DUMPER - Workspace → .rbxlx (XML)
+    فقط مپ رو ذخیره می‌کنه، بدون اسکریپت/صدا/asset
+    ═══════════════════════════════════════════════════════════
+--]]
+
+local CONFIG = {
+    OUTPUT = "map.rbxlx",           -- نام فایل خروجی
+    INCLUDE_TERRAIN = true,
+    MAX_DEPTH = 50,
+    FILTER_SCRIPTS = true,          -- اسکریپت‌ها رو حذف کن
+    FILTER_SOUNDS = true,           -- صداها رو حذف کن
+    FILTER_DECALS = true,           -- دکال/تصاویر رو حذف کن
+}
+
+local HttpService = game:GetService("HttpService")
+
+local function log(m) print("[MAP] " .. tostring(m)) end
+local function err(m) warn("[MAP] " .. tostring(m)) end
+
+-- ═══════════════════════════════════════════════════════════
+--  فیلتر کردن آبجکت‌های ناخواسته
+-- ═══════════════════════════════════════════════════════════
+
+local function shouldSkip(inst)
+    local cn = inst.ClassName
+    if CONFIG.FILTER_SCRIPTS then
+        if cn == "Script" or cn == "LocalScript" or cn == "ModuleScript" then
+            return true
+        end
+    end
+    if CONFIG.FILTER_SOUNDS then
+        if cn == "Sound" or cn == "SoundGroup" then
+            return true
+        end
+    end
+    if CONFIG.FILTER_DECALS then
+        if cn == "Decal" or cn == "Texture" or cn == "SurfaceAppearance" then
+            return true
+        end
+    end
+    return false
+end
+
+-- ═══════════════════════════════════════════════════════════
+--  Serialize به XML (rbxlx)
+-- ═══════════════════════════════════════════════════════════
+
+local function escapeXml(s)
+    s = tostring(s)
+    s = s:gsub("&", "&amp;")
+    s = s:gsub("<", "&lt;")
+    s = s:gsub(">", "&gt;")
+    s = s:gsub('"', "&quot;")
+    s = s:gsub("'", "&apos;")
+    return s
+end
+
+local function serializeValue(v)
+    local t = typeof(v)
+    if t == "string" then
+        return ("<string>%s</string>"):format(escapeXml(v))
+    elseif t == "number" then
+        return ("<float>%s</float>"):format(tostring(v))
+    elseif t == "boolean" then
+        return ("<bool>%s</bool>"):format(tostring(v))
+    elseif t == "Vector3" then
+        return ("<Vector3><X>%s</X><Y>%s</Y><Z>%s</Z></Vector3>"):format(v.X, v.Y, v.Z)
+    elseif t == "Vector2" then
+        return ("<Vector2><X>%s</X><Y>%s</Y></Vector2>"):format(v.X, v.Y)
+    elseif t == "CFrame" then
+        local p = v.Position
+        return ("<CoordinateFrame><X>%s</X><Y>%s</Y><Z>%s</Z></CoordinateFrame>"):format(p.X, p.Y, p.Z)
+    elseif t == "Color3" then
+        return ("<Color3><R>%s</R><G>%s</G><B>%s</B></Color3>"):format(v.R, v.G, v.B)
+    elseif t == "BrickColor" then
+        return ("<BrickColor>%s</BrickColor>"):format(v.Name)
+    elseif t == "EnumItem" then
+        return ("<token>%d</token>"):format(v.Value)
+    else
+        return nil
+    end
+end
+
+local PROP_LIST = {
+    -- Name/Base
+    "Name",
+    -- Part
+    "Anchored", "CanCollide", "CanTouch", "CanQuery",
+    "CFrame", "Position", "Size", "Shape",
+    "Transparency", "Reflectance",
+    "Material", "Color", "BrickColor",
+    "TopSurface", "BottomSurface", "LeftSurface", "RightSurface",
+    "FrontSurface", "BackSurface",
+    "CastShadow",
+    -- Mesh
+    "MeshId", "MeshType", "Scale",
+    -- Model
+    "PrimaryPart", "WorldPivot",
+    -- Lighting
+    "Brightness", "Range", "Angle", "Face",
+    -- Humanoid
+    "WalkSpeed", "JumpPower", "Health", "MaxHealth",
+    -- UI
+    "Text", "Font", "TextSize", "TextColor3",
+    "BackgroundColor3", "BackgroundTransparency",
+    -- Misc
+    "Value", "Disabled", "Enabled", "Active",
+    "Ambient", "OutdoorAmbient", "FogColor", "FogStart", "FogEnd",
+    "ClockTime", "TimeOfDay", "Brightness",
+    "FieldOfView",
+}
+
+local function serializeInstance(inst, depth, out)
+    if depth > CONFIG.MAX_DEPTH then return end
+    if shouldSkip(inst) then return end
+    
+    local cn = inst.ClassName
+    local ref = ("RBX%d"):format(#out.refs + 1)
+    out.refs[inst] = ref
+    
+    table.insert(out.xml, ("<%s class=\"%s\" referent=\"%s\">"):format(
+        "Item", escapeXml(cn), ref))
+    
+    -- Properties
+    table.insert(out.xml, "<Properties>")
+    for _, prop in ipairs(PROP_LIST) do
+        local ok, val = pcall(function() return inst[prop] end)
+        if ok and val ~= nil then
+            local sv = serializeValue(val)
+            if sv then
+                table.insert(out.xml, ("<string name=\"%s\">%s</string>"):format(
+                    escapeXml(prop), sv))
+            end
+        end
+    end
+    table.insert(out.xml, "</Properties>")
+    
+    -- Children
+    for _, child in ipairs(inst:GetChildren()) do
+        serializeInstance(child, depth + 1, out)
+    end
+    
+    table.insert(out.xml, "</Item>")
+end
+
+-- ═══════════════════════════════════════════════════════════
+--  ساخت فایل rbxlx
+-- ═══════════════════════════════════════════════════════════
+
+local function dumpMap()
+    log("🔍 شروع serialize مپ...")
+    
+    local out = { xml = {}, refs = {} }
+    
+    table.insert(out.xml, '<?xml version="1.0" encoding="utf-8"?>')
+    table.insert(out.xml, '<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" '
+        .. 'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+        .. 'xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">')
+    table.insert(out.xml, '<Meta name="ExplicitAutoJoints">true</Meta>')
+    
+    -- فقط Workspace و Terrain
+    serializeInstance(workspace, 0, out)
+    
+    if CONFIG.INCLUDE_TERRAIN and workspace.Terrain then
+        serializeInstance(workspace.Terrain, 0, out)
+    end
+    
+    table.insert(out.xml, "</roblox>")
+    
+    local xml = table.concat(out.xml, "\n")
+    log(("📦 حجم XML: %d بایت"):format(#xml))
+    
+    if not writefile then
+        err("❌ writefile در دسترس نیست!")
+        return false
+    end
+    
+    local ok, e = pcall(writefile, CONFIG.OUTPUT, xml)
+    if not ok then
+        err("❌ ذخیره ناموفق: " .. tostring(e))
+        return false
+    end
+    
+    log("✅ ذخیره شد: " .. CONFIG.OUTPUT)
+    return true
+end
+
+-- ═══════════════════════════════════════════════════════════
+--  اجرا
+-- ═══════════════════════════════════════════════════════════
+
+dumpMap()
