@@ -1,0 +1,233 @@
+local CONFIG = {
+    MESH_ID = "111891702759441",
+    SKY_SIZE = Vector3.new(1000, 1000, 1000),
+}
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+local function findSyncAPI()
+    local tool
+    for _, v in ipairs(LocalPlayer:GetDescendants()) do
+        if v.Name == "SyncAPI" then tool = v.Parent; break end
+    end
+    if not tool then
+        for _, v in ipairs(ReplicatedStorage:GetDescendants()) do
+            if v.Name == "SyncAPI" then tool = v.Parent; break end
+        end
+    end
+    if not tool then
+        for _, v in ipairs(workspace:GetDescendants()) do
+            if v.Name == "SyncAPI" then tool = v.Parent; break end
+        end
+    end
+    if not tool then return nil end
+    local ep = tool:FindFirstChild("SyncAPI")
+    if ep then ep = ep:FindFirstChild("ServerEndpoint") end
+    return ep
+end
+
+local remote = findSyncAPI()
+
+local function _(args)
+    if not remote then return end
+    pcall(function() remote:InvokeServer(unpack(args)) end)
+end
+
+local function CreatePart(cf, parent)
+    _({ [1]="CreatePart", [2]="Normal", [3]=cf, [4]=parent })
+end
+local function SetAnchor(anchored, part)
+    _({ [1]="SyncAnchor", [2]={ [1]={ ["Part"]=part, ["Anchored"]=anchored } } })
+end
+local function AddMesh(part)
+    _({ [1]="CreateMeshes", [2]={ [1]={ ["Part"]=part } } })
+end
+local function SetMesh(part, meshid)
+    _({ [1]="SyncMesh", [2]={ [1]={ ["Part"]=part, ["MeshId"]="rbxassetid://"..meshid } } })
+end
+local function SetTexture(part, texid)
+    _({ [1]="SyncMesh", [2]={ [1]={ ["Part"]=part, ["TextureId"]="rbxassetid://"..texid } } })
+end
+local function SetName(part, name)
+    _({ [1]="SetName", [2]={ [1]=part }, [3]=name })
+end
+local function MeshResize(part, size)
+    _({ [1]="SyncMesh", [2]={ [1]={ ["Part"]=part, ["Scale"]=size } } })
+end
+local function SetLocked(part, locked)
+    _({ [1]="SetLocked", [2]={ [1]=part }, [3]=locked })
+end
+
+local skyPart = nil
+
+local function removeSkybox()
+    if skyPart and skyPart.Parent then
+        pcall(function() skyPart:Destroy() end)
+    end
+    skyPart = nil
+end
+
+local function createSkybox(textureId)
+    removeSkybox()
+    local char = LocalPlayer.Character
+    if not char then return end
+    local root = char:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+    local spawnPos = root.CFrame + Vector3.new(0, 6, 0)
+    CreatePart(spawnPos, workspace)
+    task.wait(0.2)
+    for _, v in ipairs(workspace:GetChildren()) do
+        if v:IsA("BasePart") and (v.Position - spawnPos.Position).magnitude < 5 then
+            skyPart = v
+            break
+        end
+    end
+    if not skyPart then return end
+    SetName(skyPart, "CustomSkybox")
+    AddMesh(skyPart)
+    SetMesh(skyPart, CONFIG.MESH_ID)
+    SetTexture(skyPart, textureId)
+    MeshResize(skyPart, CONFIG.SKY_SIZE)
+    SetLocked(skyPart, true)
+    SetAnchor(true, skyPart)
+end
+
+local function createUI()
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "SkyboxPanel"
+    screenGui.ResetOnSpawn = false
+    screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0, 280, 0, 190)
+    frame.Position = UDim2.new(0.5, -140, 0.5, -95)
+    frame.BackgroundColor3 = Color3.fromRGB(22, 22, 28)
+    frame.BorderSizePixel = 0
+    frame.Active = true
+    frame.Parent = screenGui
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 12)
+    corner.Parent = frame
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(60, 60, 75)
+    stroke.Thickness = 1
+    stroke.Parent = frame
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 36)
+    title.BackgroundTransparency = 1
+    title.Text = "Skybox"
+    title.TextColor3 = Color3.fromRGB(230, 230, 240)
+    title.TextSize = 15
+    title.Font = Enum.Font.GothamBold
+    title.Parent = frame
+
+    local textBox = Instance.new("TextBox")
+    textBox.Size = UDim2.new(1, -24, 0, 38)
+    textBox.Position = UDim2.new(0, 12, 0, 42)
+    textBox.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+    textBox.BorderSizePixel = 0
+    textBox.PlaceholderText = "Texture ID"
+    textBox.Text = ""
+    textBox.TextColor3 = Color3.fromRGB(240, 240, 245)
+    textBox.PlaceholderColor3 = Color3.fromRGB(120, 120, 140)
+    textBox.TextSize = 14
+    textBox.Font = Enum.Font.Gotham
+    textBox.Parent = frame
+
+    local boxCorner = Instance.new("UICorner")
+    boxCorner.CornerRadius = UDim.new(0, 8)
+    boxCorner.Parent = textBox
+
+    local applyBtn = Instance.new("TextButton")
+    applyBtn.Size = UDim2.new(1, -24, 0, 42)
+    applyBtn.Position = UDim2.new(0, 12, 0, 90)
+    applyBtn.BackgroundColor3 = Color3.fromRGB(70, 130, 220)
+    applyBtn.BorderSizePixel = 0
+    applyBtn.Text = "Apply"
+    applyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    applyBtn.TextSize = 15
+    applyBtn.Font = Enum.Font.GothamBold
+    applyBtn.Parent = frame
+
+    local applyCorner = Instance.new("UICorner")
+    applyCorner.CornerRadius = UDim.new(0, 8)
+    applyCorner.Parent = applyBtn
+
+    applyBtn.MouseButton1Click:Connect(function()
+        local id = textBox.Text:gsub("%D", "")
+        if id == "" or #id < 5 then
+            applyBtn.Text = "Invalid"
+            task.wait(1)
+            applyBtn.Text = "Apply"
+            return
+        end
+        createSkybox(id)
+        applyBtn.Text = "Done"
+        task.wait(1)
+        applyBtn.Text = "Apply"
+    end)
+
+    local removeBtn = Instance.new("TextButton")
+    removeBtn.Size = UDim2.new(1, -24, 0, 32)
+    removeBtn.Position = UDim2.new(0, 12, 0, 140)
+    removeBtn.BackgroundColor3 = Color3.fromRGB(200, 55, 55)
+    removeBtn.BorderSizePixel = 0
+    removeBtn.Text = "Remove"
+    removeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    removeBtn.TextSize = 14
+    removeBtn.Font = Enum.Font.GothamBold
+    removeBtn.Parent = frame
+
+    local removeCorner = Instance.new("UICorner")
+    removeCorner.CornerRadius = UDim.new(0, 8)
+    removeCorner.Parent = removeBtn
+
+    removeBtn.MouseButton1Click:Connect(function()
+        removeSkybox()
+        removeBtn.Text = "Removed"
+        task.wait(1)
+        removeBtn.Text = "Remove"
+    end)
+
+    -- ═══════════ Drag (درست) ═══════════
+    local dragging = false
+    local dragStart, startPos
+
+    title.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1
+           or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = frame.Position
+
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                end
+            end)
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if not dragging then return end
+        if input.UserInputType == Enum.UserInputType.MouseMovement
+           or input.UserInputType == Enum.UserInputType.Touch then
+            local delta = input.Position - dragStart
+            frame.Position = UDim2.new(
+                startPos.X.Scale, startPos.X.Offset + delta.X,
+                startPos.Y.Scale, startPos.Y.Offset + delta.Y
+            )
+        end
+    end)
+end
+
+if remote then
+    createUI()
+end
